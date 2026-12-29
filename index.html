@@ -1,0 +1,2350 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="description"
+        content="Sistema de Comunicación Social del Ejército Ecuatoriano: Plataforma táctica para publicación web en Joomla SP Page Builder, estructuración de boletines y tipografía militar.">
+    <title>Comunicación Social | Ejército Ecuatoriano</title>
+
+    <!-- Favicon institucional con colores del Ejército Ecuatoriano -->
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23CF0A2C'/%3E%3Cpath d='M0 70 L100 70 L100 100 L0 100 Z' fill='%2342783C'/%3E%3Cpath d='M0 60 L100 60 L100 70 L0 70 Z' fill='%230068AD'/%3E%3Ctext x='50' y='46' font-size='38' font-family='Arial,sans-serif' font-weight='900' fill='white' text-anchor='middle'%3EFF.AA%3C/text%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+            <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0b121e">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <!-- Estilos de la Plataforma Institucional -->
+    <link rel="stylesheet" href="css/styles.css?v=2.7.0">
+
+    <!-- Lucide Icons Library (Vector Icons) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- PDF.js, pdf-lib, pako & jsPDF (Procesamiento vectorial y local de PDF sin servidor) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pako/2.1.0/pako.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+
+<body>
+
+    <!-- BARRA SUPERIOR INSTITUCIONAL (COMUNICACIÓN SOCIAL) -->
+    <header class="app-header">
+        <div class="app-brand">
+            <!-- Botón Menú Hamburguesa para desplegar panel lateral -->
+            <button type="button" class="btn-hamburger" id="btnHamburger" title="Abrir Menú de Herramientas (Alt+M)" aria-label="Abrir Menú">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+            <div class="brand-badge">
+                <div class="tricolor-stripe" aria-hidden="true">
+                    <div class="stripe-red"></div>
+                    <div class="stripe-blue"></div>
+                    <div class="stripe-green"></div>
+                </div>
+                <div class="brand-info">
+                    <span class="brand-subtext">EJÉRCITO ECUATORIANO</span>
+                    <h2 class="brand-title">Comunicación Social</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="header-controls">
+            <!-- Pestañas de herramientas -->
+            <nav class="nav-tabs" aria-label="Herramientas disponibles">
+                <button type="button" class="tab-btn tab-joomla is-active" id="tabJoomla"
+                    title="Publicador Web para Joomla / SP Page Builder (Ctrl+Shift+1)">
+                    <svg class="tab-ico" viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+                    <span>Publicador Web Joomla</span>
+                </button>
+                <button type="button" class="tab-btn" id="tabHtmlNews"
+                    title="Formateador Rápido de Comunicados (Ctrl+Shift+2)">
+                    <svg class="tab-ico" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+                    <span>Formateador Boletines</span>
+                </button>
+                <button type="button" class="tab-btn tab-bold" id="tabBoldItalic"
+                    title="Transformador Bold Italic (Ctrl+Shift+3)">
+                    <svg class="tab-ico" viewBox="0 0 24 24"><path d="M6 4h8a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z"/><path d="M6 12h9a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z"/></svg>
+                    <span>Bold Italic</span>
+                </button>
+                <button type="button" class="tab-btn tab-video" id="tabVideoCompress"
+                    title="Compresor de Video a Menos de 1 MB (Ctrl+Shift+4)">
+                    <svg class="tab-ico" viewBox="0 0 24 24"><path d="m22 8-6 4 6 4V8Z"/><rect width="14" height="12" x="2" y="6" rx="2" ry="2"/></svg>
+                    <span>Compresor Video &lt;1MB</span>
+                </button>
+                <button type="button" class="tab-btn tab-image" id="tabImageCrop"
+                    title="Redimensionador y Encuadre Pro 1914x1350 / 1024x722 / Píxeles Libres (Ctrl+Shift+5)">
+                    <svg class="tab-ico" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                    <span>Redimensionador Pro</span>
+                </button>
+                <button type="button" class="tab-btn tab-download" id="tabMediaDownload"
+                    title="Descargador Universal de Video & Audio (YouTube, Facebook, Noticias) (Ctrl+Shift+6)">
+                    <svg class="tab-ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    <span>Descargador de Video</span>
+                </button>
+                <button type="button" class="tab-btn tab-pdfclean" id="tabPdfClean"
+                    title="Limpiador de Marca de Agua en Documentos PDF (Ctrl+Shift+7)">
+                    <svg class="tab-ico" viewBox="0 0 24 24"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><path d="m9.5 12.5 5 5"/><path d="m14.5 12.5-5 5"/></svg>
+                    <span>Limpiador PDF</span>
+                </button>
+            </nav>
+
+            <!-- Selector de Tema (Día Claro / Noche Gris Táctico) -->
+            <!-- Botón para instalar PWA en Windows -->
+            <button type="button" class="btn-shortcuts-header" id="btnInstallPWA" title="Instalar aplicación en Windows" style="display:none; color: #2dd4bf; border-color: rgba(45, 212, 191, 0.3);">
+                <svg class="btn-ico" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/><path d="M12 7v6m-3-3 3 3 3-3"/></svg><span>Instalar App</span>
+            </button>
+
+            <!-- Botón para ver atajos de teclado -->
+            <button type="button" class="btn-shortcuts-header" id="btnOpenShortcuts" title="Ver todos los atajos de teclado (?)">
+                <svg class="btn-ico" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2" ry="2"/><path d="M6 8h.001"/><path d="M10 8h.001"/><path d="M14 8h.001"/><path d="M18 8h.001"/><path d="M8 12h.001"/><path d="M12 12h.001"/><path d="M16 12h.001"/><path d="M7 16h10"/></svg><span>Atajos</span>
+            </button>
+
+            <!-- Indicador dinámico de herramienta activa -->
+            <div class="active-tool-pill" id="activeToolPill" title="Herramienta en uso actualmente">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span id="activeToolPillText">Publicador Web Joomla</span>
+            </div>
+
+            <!-- Selector de Tema (Día Claro / Noche Gris Táctico) -->
+            
+
+            <!-- Selector de Tema (Día Claro / Noche Gris Táctico) -->
+            <button type="button" class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">
+                <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round"></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- ============================================================== -->
+    <!-- MENÚ HAMBURGUESA LATERAL (DRAWER SUITE TÁCTICA)                -->
+    <!-- ============================================================== -->
+    <div class="drawer-overlay" id="drawerOverlay" aria-hidden="true">
+        <aside class="app-drawer" id="appDrawer" role="dialog" aria-modal="true" aria-label="Menú de Herramientas">
+            <div class="drawer-header">
+                <div class="drawer-brand">
+                    <div class="tricolor-stripe" aria-hidden="true" style="height: 24px;">
+                        <div class="stripe-red"></div>
+                        <div class="stripe-blue"></div>
+                        <div class="stripe-green"></div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.65rem; font-weight: 800; color: var(--ee-rojo); text-transform: uppercase; letter-spacing: 0.1em;">EJÉRCITO ECUATORIANO</div>
+                        <div style="font-size: 1rem; font-weight: 800; color: var(--text);">Comunicación Social</div>
+                    </div>
+                </div>
+                <button type="button" class="drawer-close-btn" id="btnCloseDrawer" title="Cerrar menú (Esc)" aria-label="Cerrar">×</button>
+            </div>
+
+            <div class="drawer-body">
+                <div>
+                    <!-- Buscador rápido dentro del menú -->
+                    <div class="drawer-search-wrapper">
+                        <input type="text" id="drawerSearchInput" class="drawer-search-input" placeholder="Buscar herramienta o atajo..." autocomplete="off">
+                    </div>
+                    <div class="drawer-section-title">SUITE DE HERRAMIENTAS</div>
+                    <nav class="drawer-nav-list" aria-label="Navegación principal">
+                        
+                        <!-- Herramienta 1 -->
+                        <button type="button" class="drawer-nav-item is-active" id="drawerNavJoomla" data-tool="joomla">
+                            <span class="drawer-nav-icon"><svg class="drawer-ico" viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg></span>
+                            <div class="drawer-nav-text">
+                                <span class="drawer-nav-name">Publicador Web Joomla</span>
+                                <span class="drawer-nav-desc">Generador SP Page Builder con metadatos y 24 provincias</span>
+                                <span class="drawer-nav-kbd">Ctrl + Shift + 1</span>
+                            </div>
+                        </button>
+
+                        <!-- Herramienta 2 -->
+                        <button type="button" class="drawer-nav-item" id="drawerNavHtml" data-tool="html">
+                            <span class="drawer-nav-icon"><svg class="drawer-ico" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span>
+                            <div class="drawer-nav-text">
+                                <span class="drawer-nav-name">Formateador de Boletines</span>
+                                <span class="drawer-nav-desc">Estructuración rápida HTML, viñetas y formato WhatsApp</span>
+                                <span class="drawer-nav-kbd">Ctrl + Shift + 2</span>
+                            </div>
+                        </button>
+
+                        <!-- Herramienta 3 -->
+                        <button type="button" class="drawer-nav-item" id="drawerNavBold" data-tool="bold">
+                            <span class="drawer-nav-icon"><svg class="drawer-ico" viewBox="0 0 24 24"><path d="M6 4h8a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z"/><path d="M6 12h9a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z"/></svg></span>
+                            <div class="drawer-nav-text">
+                                <span class="drawer-nav-name">Transformador Bold Italic</span>
+                                <span class="drawer-nav-desc">Fuentes matemáticas Unicode y normalizador bidireccional</span>
+                                <span class="drawer-nav-kbd">Ctrl + Shift + 3</span>
+                            </div>
+                        </button>
+
+                        <!-- Herramienta 4 -->
+                        <button type="button" class="drawer-nav-item" id="drawerNavVideo" data-tool="video">
+                            <span class="drawer-nav-icon"><svg class="drawer-ico" viewBox="0 0 24 24"><path d="m22 8-6 4 6 4V8Z"/><rect width="14" height="12" x="2" y="6" rx="2" ry="2"/></svg></span>
+                            <div class="drawer-nav-text">
+                                <span class="drawer-nav-name">Compresor de Video &lt; 1MB</span>
+                                <span class="drawer-nav-desc">Recorte de tiempo (10s, 15s) y compresión garantizada</span>
+                                <span class="drawer-nav-kbd">Ctrl + Shift + 4</span>
+                            </div>
+                        </button>
+
+                        <!-- Herramienta 5 -->
+                        <button type="button" class="drawer-nav-item" id="drawerNavImage" data-tool="image">
+                            <span class="drawer-nav-icon"><svg class="drawer-ico" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></span>
+                            <div class="drawer-nav-text">
+                                <span class="drawer-nav-name">Redimensionador y Encuadre Pro</span>
+                                <span class="drawer-nav-desc">1914 × 1350 px, 1024 × 722 px y formatos libres WEBP/JPG/PNG</span>
+                                <span class="drawer-nav-kbd">Ctrl + Shift + 5</span>
+                            </div>
+                        </button>
+
+                        <!-- Herramienta 6 -->
+                        <button type="button" class="drawer-nav-item" id="drawerNavMedia" data-tool="media">
+                            <span class="drawer-nav-icon"><svg class="drawer-ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+                            <div class="drawer-nav-text">
+                                <span class="drawer-nav-name">Descargador de Video & Audio</span>
+                                <span class="drawer-nav-desc">YouTube, Facebook, X, TikTok, Instagram y enlaces directos</span>
+                                <span class="drawer-nav-kbd">Ctrl + Shift + 6</span>
+                            </div>
+                        </button>
+
+                        <!-- Herramienta 7 -->
+                        <button type="button" class="drawer-nav-item" id="drawerNavPdfClean" data-tool="pdfclean">
+                            <span class="drawer-nav-icon"><svg class="drawer-ico" viewBox="0 0 24 24"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><path d="m9.5 12.5 5 5"/><path d="m14.5 12.5-5 5"/></svg></span>
+                            <div class="drawer-nav-text">
+                                <span class="drawer-nav-name">Limpiador de Marca de Agua PDF</span>
+                                <span class="drawer-nav-desc">Elimina marcas de agua rojas/diagonales preservando texto y escudos</span>
+                                <span class="drawer-nav-kbd">Ctrl + Shift + 7</span>
+                            </div>
+                        </button>
+
+                    </nav>
+                </div>
+            </div>
+
+            <div class="drawer-footer">
+                <div class="drawer-quick-actions">
+                    <button type="button" class="drawer-btn-secondary" id="drawerBtnShortcuts">
+                        <svg class="btn-ico" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2" ry="2"/><path d="M6 8h.001"/><path d="M10 8h.001"/><path d="M14 8h.001"/><path d="M18 8h.001"/><path d="M8 12h.001"/><path d="M12 12h.001"/><path d="M16 12h.001"/><path d="M7 16h10"/></svg><span>Atajos</span>
+                    </button>
+                    <button type="button" class="drawer-btn-secondary" id="drawerBtnTheme">
+                        <svg class="btn-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><span>Tema</span>
+                    </button>
+                </div>
+                <div class="drawer-legal">
+                    Dirección de Comunicación Social (DIRCOM)<br>
+                    <strong>Ejército Ecuatoriano</strong> • Sistema Táctico Digital
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- ============================================================== -->
+    <!-- MODAL DE ATAJOS DE TECLADO                                     -->
+    <!-- ============================================================== -->
+    <div class="modal-backdrop" id="shortcutsModal" aria-hidden="true" role="dialog" aria-modal="true">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <svg class="title-ico" style="width: 22px; height: 22px; margin-right: 0;" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2" ry="2"/><path d="M6 8h.001"/><path d="M10 8h.001"/><path d="M14 8h.001"/><path d="M18 8h.001"/><path d="M8 12h.001"/><path d="M12 12h.001"/><path d="M16 12h.001"/><path d="M7 16h10"/></svg>
+                    <h3>Atajos de Teclado del Sistema</h3>
+                </div>
+                <button type="button" class="drawer-close-btn" id="btnCloseShortcutsModal" aria-label="Cerrar">×</button>
+            </div>
+            <div class="modal-body">
+                <table class="shortcut-table">
+                    <tbody>
+                        <tr>
+                            <td>Publicador Web Joomla</td>
+                            <td><span class="kbd-key">Ctrl</span> + <span class="kbd-key">Shift</span> + <span class="kbd-key">1</span></td>
+                        </tr>
+                        <tr>
+                            <td>Formateador de Boletines</td>
+                            <td><span class="kbd-key">Ctrl</span> + <span class="kbd-key">Shift</span> + <span class="kbd-key">2</span></td>
+                        </tr>
+                        <tr>
+                            <td>Transformador Bold Italic</td>
+                            <td><span class="kbd-key">Ctrl</span> + <span class="kbd-key">Shift</span> + <span class="kbd-key">3</span></td>
+                        </tr>
+                        <tr>
+                            <td>Compresor de Video &lt; 1MB</td>
+                            <td><span class="kbd-key">Ctrl</span> + <span class="kbd-key">Shift</span> + <span class="kbd-key">4</span></td>
+                        </tr>
+                        <tr>
+                            <td>Redimensionador y Encuadre Pro</td>
+                            <td><span class="kbd-key">Ctrl</span> + <span class="kbd-key">Shift</span> + <span class="kbd-key">5</span></td>
+                        </tr>
+                        <tr>
+                            <td>Descargador Universal de Video & Audio</td>
+                            <td><span class="kbd-key">Ctrl</span> + <span class="kbd-key">Shift</span> + <span class="kbd-key">6</span></td>
+                        </tr>
+                        <tr>
+                            <td>Limpiador de Marca de Agua PDF</td>
+                            <td><span class="kbd-key">Ctrl</span> + <span class="kbd-key">Shift</span> + <span class="kbd-key">7</span></td>
+                        </tr>
+                        <tr>
+                            <td>Abrir / Cerrar Menú Lateral</td>
+                            <td><span class="kbd-key">Alt</span> + <span class="kbd-key">M</span></td>
+                        </tr>
+                        <tr>
+                            <td>Copiar Código / Exportar Resultado</td>
+                            <td><span class="kbd-key">Ctrl</span> + <span class="kbd-key">Enter</span></td>
+                        </tr>
+                        <tr>
+                            <td>Descargar Archivo HTML (Joomla)</td>
+                            <td><span class="kbd-key">Ctrl</span> + <span class="kbd-key">S</span></td>
+                        </tr>
+                        <tr>
+                            <td>Voltear Modo (Bold Italic)</td>
+                            <td><span class="kbd-key">Ctrl</span> + <span class="kbd-key">Shift</span> + <span class="kbd-key">F</span></td>
+                        </tr>
+                        <tr>
+                            <td>Cerrar Ventanas Emergentes</td>
+                            <td><span class="kbd-key">Esc</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-action-primary" id="btnConfirmShortcuts" style="padding: 6px 18px; font-size: 0.82rem;">
+                    <span>Entendido</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ÁREA PRINCIPAL DE TRABAJO (1260px PARA ESCRITORIO) -->
+    <main class="tools-wrapper">
+
+        <!-- ============================================================== -->
+        <!-- HERRAMIENTA 1: PUBLICADOR WEB JOOMLA (SP PAGE BUILDER)         -->
+        <!-- ============================================================== -->
+        <article class="tool-card joomla-card" id="cardJoomla">
+            <div class="card-topbar">
+                <div class="card-title-group">
+                    <h2><svg class="title-ico" viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>Publicador Web para Joomla (SP Page Builder)</h2>
+                    <p>Llena la información de la noticia al lado izquierdo y obtén al instante el código HTML completo
+                        con metadatos para SP Page Builder</p>
+                </div>
+
+
+            </div>
+
+            <!-- BARRA GUÍA DE PASOS INSTITUCIONAL -->
+            <div class="tool-stepper-header" aria-label="Progreso del comunicado">
+                <div class="stepper-chip is-active">
+                    <span class="step-dot">1</span>
+                    <span>Título & Metadatos</span>
+                </div>
+                <span class="stepper-divider">→</span>
+                <div class="stepper-chip">
+                    <span class="step-dot">2</span>
+                    <span>Redacción & 24 Provincias</span>
+                </div>
+                <span class="stepper-divider">→</span>
+                <div class="stepper-chip">
+                    <span class="step-dot">3</span>
+                    <span>Carpeta /images/NOT & Fotos</span>
+                </div>
+                <span class="stepper-divider">→</span>
+                <div class="stepper-chip">
+                    <span class="step-dot">4</span>
+                    <span>Código SP Page Builder</span>
+                </div>
+            </div>
+
+            <!-- WORKSPACE DE 2 COLUMNAS (IZQUIERDA: FORMULARIO | DERECHA: CÓDIGO FINAL) -->
+            <div class="workspace-grid">
+
+                <!-- COLUMNA 1: FORMULARIO DE ENTRADA ORGANIZADO POR PASOS -->
+                <div class="workspace-column">
+
+                    <!-- PASO 1: TÍTULO DEL COMUNICADO -->
+                    <div class="workflow-step-card step-title-card">
+                        <div class="step-card-header">
+                            <div class="step-title-group">
+                                <span class="step-number-badge badge-step-1">1</span>
+                                <div class="step-title-text">
+                                    <h3>Título de la Noticia</h3>
+                                    <div style="display: flex; align-items: center; gap: 8px; margin-top: 2px;">
+                                        <span class="step-subtitle">Encabezado principal visible en el portal</span>
+                                        <span class="military-style-badge" id="badgeTitleStatus">Titular Óptimo</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="display:flex; align-items:center; gap:4px;">
+                                <button type="button" class="btn-field-action" id="btnTitleNormal"
+                                    title="Normalizar fuentes matemáticas de WhatsApp a texto normal">Normalizar</button>
+                                <button type="button" class="btn-field-action" id="btnTitleUpper"
+                                    title="Convertir título a MAYÚSCULAS">MAYÚS</button>
+                                <button type="button" class="btn-field-action" id="btnTitleProper"
+                                    title="Convertir a Modo Título">Aa Título</button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="jmTitulo"
+                                placeholder="Ej: EJÉRCITO ECUATORIANO DESTRUYE MAQUINARIA DE MINERÍA ILÍCITA EN IMBABURA"
+                                spellcheck="false">
+                        </div>
+                    </div>
+
+                    <!-- PASO 2: CUERPO Y CONTENIDO DEL BOLETÍN -->
+                    <div class="workflow-step-card step-body-card">
+                        <div class="step-card-header">
+                            <div class="step-title-group">
+                                <span class="step-number-badge badge-step-2">2</span>
+                                <div class="step-title-text">
+                                    <h3>Cuerpo del Comunicado</h3>
+                                    <span class="step-subtitle">Pega el texto; se organizará automáticamente en párrafos
+                                        y listas</span>
+                                </div>
+                            </div>
+                            <span class="char-counter" id="jmCharCount"
+                                style="font-size: 0.74rem; color: var(--muted); font-weight: 600;">0 caracteres</span>
+                        </div>
+
+                        <!-- Barra de Provincias con selector de las 24 provincias y chips frecuentes -->
+                        <div class="province-quick-bar">
+                            <span class="province-quick-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                    <circle cx="12" cy="10" r="3"></circle>
+                                </svg>
+                                Provincia:
+                            </span>
+
+                            <!-- Desplegable completo: 24 Provincias del Ecuador -->
+                            <select id="selJmProvinceAll" class="province-dropdown"
+                                title="Seleccionar cualquiera de las 24 provincias del Ecuador">
+                                <option value="">Seleccionar Provincia (24)...</option>
+                                <optgroup label="Costa (Litoral)">
+                                    <option value="ElOro">#ElOro</option>
+                                    <option value="Esmeraldas">#Esmeraldas</option>
+                                    <option value="Guayas">#Guayas</option>
+                                    <option value="LosRios">#LosRíos</option>
+                                    <option value="Manabi">#Manabí</option>
+                                    <option value="SantaElena">#SantaElena</option>
+                                    <option value="SantoDomingo">#SantoDomingo</option>
+                                </optgroup>
+                                <optgroup label="Sierra (Interandina)">
+                                    <option value="Azuay">#Azuay</option>
+                                    <option value="Bolivar">#Bolívar</option>
+                                    <option value="Cañar">#Cañar</option>
+                                    <option value="Carchi">#Carchi</option>
+                                    <option value="Chimborazo">#Chimborazo</option>
+                                    <option value="Cotopaxi">#Cotopaxi</option>
+                                    <option value="Imbabura">#Imbabura</option>
+                                    <option value="Loja">#Loja</option>
+                                    <option value="Pichincha">#Pichincha</option>
+                                    <option value="Tungurahua">#Tungurahua</option>
+                                </optgroup>
+                                <optgroup label="Amazonía (Oriente)">
+                                    <option value="MoronaSantiago">#MoronaSantiago</option>
+                                    <option value="Napo">#Napo</option>
+                                    <option value="Orellana">#Orellana</option>
+                                    <option value="Pastaza">#Pastaza</option>
+                                    <option value="Sucumbios">#Sucumbíos</option>
+                                    <option value="ZamoraChinchipe">#ZamoraChinchipe</option>
+                                </optgroup>
+                                <optgroup label="Región Insular">
+                                    <option value="Galapagos">#Galápagos</option>
+                                </optgroup>
+                                <optgroup label="Ámbito Especial">
+                                    <option value="Nacional">#Nacional</option>
+                                    <option value="FronteraNorte">#FronteraNorte</option>
+                                    <option value="FronteraSur">#FronteraSur</option>
+                                </optgroup>
+                            </select>
+                        </div>
+
+                        <!-- Editor de texto -->
+                        <div class="editor-container">
+                            <textarea id="jmCuerpo"
+                                placeholder="Pega aquí el texto normal de la noticia. Se estructurará automáticamente en párrafos <p> y listas <ul><li>..."
+                                spellcheck="false"></textarea>
+                        </div>
+                        <!-- Auditoría de Redacción Militar y Provincias -->
+                        <div class="military-audit-box" id="jmAuditBox" style="display:none;">
+                            <div class="audit-header">
+                                <svg class="audit-ico" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                                <span>Auditoría de Redacción Militar:</span>
+                            </div>
+                            <div class="audit-items" id="jmAuditItems"></div>
+                        </div>
+
+                        <!-- Herramientas del editor -->
+                        <div class="panel-toolbar">
+                            <div class="toolbar-group">
+                                <button type="button" class="btn-tool is-paste" id="btnJmPaste"
+                                    title="Pegar del portapapeles">Pegar</button>
+                                <button type="button" class="btn-tool" id="btnJmFormatNumbers"
+                                    title="Poner punto de millar en cantidades (1.100)">Cifras Militares</button>
+                                <button type="button" class="btn-tool" id="btnJmCleanUnicode"
+                                    title="Limpiar fuentes matemáticas de WhatsApp">Normalizar</button>
+                            </div>
+                            <div class="toolbar-group">
+                                <button type="button" class="btn-tool is-trash" id="btnJmClear"
+                                    title="Limpiar todos los campos">Limpiar Todo</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PASO 3: MULTIMEDIA Y DIFUSIÓN (FECHA, FOTOS, RESUMEN) -->
+                    <div class="workflow-step-card step-meta-card">
+                        <div class="step-card-header">
+                            <div class="step-title-group">
+                                <span class="step-number-badge badge-step-3">3</span>
+                                <div class="step-title-text">
+                                    <h3>Metadatos y Galería Web</h3>
+                                    <span class="step-subtitle">Configura la fecha, la carpeta del servidor y el resumen
+                                        de WhatsApp</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 1. FECHA DE PUBLICACIÓN (ANCHO COMPLETO) -->
+                        <div class="form-group">
+                            <label class="form-label" for="jmFecha">
+                                <span><svg class="badge-ico" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg> Fecha de Publicación</span>
+                                <button type="button" class="btn-field-action" id="btnFechaHoy"
+                                    title="Poner fecha de hoy"><svg class="badge-ico" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg> Hoy</button>
+                            </label>
+                            <input type="text" id="jmFecha" placeholder="18 de noviembre de 2026">
+                        </div>
+
+                        <!-- 2. CARPETA DE FOTOGRAFÍAS (DEBAJO DE FECHA, ANCHO COMPLETO) -->
+                        <div class="form-group" style="margin-top: 10px;">
+                            <label class="form-label" for="jmCarpeta">
+                                <span><svg class="badge-ico" viewBox="0 0 24 24"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg> Carpeta Fotos (Servidor)</span>
+                                <div style="display:flex; align-items:center; gap:4px;">
+                                    <span style="font-size:0.68rem; color:var(--muted); font-weight:700;">N°:</span>
+                                                                        <select id="selJmNewsIndex" class="select-mini-badge"
+                                        title="Número de noticia del día (1 a 30)">
+                                        <option value="1">1</option>
+                                        <option value="2">2</option>
+                                        <option value="3">3</option>
+                                        <option value="4">4</option>
+                                        <option value="5">5</option>
+                                        <option value="6">6</option>
+                                        <option value="7">7</option>
+                                        <option value="8">8</option>
+                                        <option value="9">9</option>
+                                        <option value="10">10</option>
+                                        <option value="11">11</option>
+                                        <option value="12">12</option>
+                                        <option value="13">13</option>
+                                        <option value="14">14</option>
+                                        <option value="15">15</option>
+                                        <option value="16">16</option>
+                                        <option value="17">17</option>
+                                        <option value="18">18</option>
+                                        <option value="19">19</option>
+                                        <option value="20">20</option>
+                                        <option value="21">21</option>
+                                        <option value="22">22</option>
+                                        <option value="23">23</option>
+                                        <option value="24">24</option>
+                                        <option value="25">25</option>
+                                        <option value="26">26</option>
+                                        <option value="27">27</option>
+                                        <option value="28">28</option>
+                                        <option value="29">29</option>
+                                        <option value="30">30</option>
+                                    </select>
+                                    <button type="button" class="btn-field-action" id="btnAutoCarpeta"
+                                        title="Auto-generar carpeta con la fecha elegida">Auto</button>
+                                </div>
+                            </label>
+                            <input type="text" id="jmCarpeta" placeholder="/images/NOT026/NOV/18/1/">
+                        </div>
+                            
+
+                        <!-- 3. RESUMEN DE DIFUSIÓN (DEBAJO DE CARPETA, ANCHO COMPLETO) -->
+                        <div class="form-group" style="margin-top: 10px;">
+                            <label class="form-label" for="jmResumen">
+                                <span><svg class="badge-ico" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> Resumen de Difusión (WhatsApp / Meta)</span>
+                                <button type="button" class="btn-field-action is-highlight" id="btnAutoResumen"
+                                    title="Extraer automáticamente del primer párrafo">
+                                    Extraer del texto
+                                </button>
+                            </label>
+                            <input type="text" id="jmResumen"
+                                placeholder="Una frase completa que resuma la noticia (es lo que se ve al compartir por WhatsApp).">
+                        </div>
+
+                        <!-- Opciones avanzadas colapsables -->
+                        <!-- Enlace de retorno oficial fijo (sin control en pantalla a pedido del usuario) -->
+                        <input type="hidden" id="jmVolver" value="https://ejercitoecuatoriano.mil.ec/index.php/galeria/noticias">
+                    </div>
+
+                </div>
+
+                <!-- COLUMNA 2: SALIDA ESTRUCTURADA PARA JOOMLA -->
+                <div class="workspace-column">
+                    <div class="column-header">
+                        <span class="column-badge">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="16 18 22 12 16 6"></polyline>
+                                <polyline points="8 6 2 12 8 18"></polyline>
+                            </svg>
+                            Código Final Joomla (SP Page Builder)
+                        </span>
+                        <span id="jmFancyDetectedBadge"
+                            style="display:none; font-size:0.71rem; color:var(--ee-verde); font-weight:700; background:rgba(66,120,60,0.12); padding:2px 7px; border-radius:4px; border:1px solid rgba(66,120,60,0.25);"
+                            title="El texto decorativo/matemático fue normalizado automáticamente a texto estándar para la web">
+                            Normalizado a texto estándar
+                        </span>
+
+                        <!-- Pestañas de Vista -->
+                        <div class="output-view-tabs" role="tablist">
+                            <button type="button" class="btn-view-tab is-active" id="tabJmCode" role="tab">
+                                &lt;/&gt; Código Joomla
+                            </button>
+                            <button type="button" class="btn-view-tab" id="tabJmPreview" role="tab">
+                                <svg class="btn-ico" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg> Vista Previa Web
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Caja de Resultados -->
+                    <div class="result-box">
+                        <pre class="html-code-view" id="jmCodeOutput" role="status" aria-live="polite"></pre>
+
+                        <!-- Vista Previa Visual Web Joomla -->
+                        <div class="html-preview-view" id="jmVisualPreview" style="display: none;" role="status">
+                            <div class="joomla-web-preview">
+                                <div class="jw-header">
+                                    <h3 class="jw-title" id="prevTitle">TÍTULO DE LA NOTICIA</h3>
+                                    <div class="jw-meta">
+                                        <span id="prevFecha"><svg class="badge-ico" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg> 18 de noviembre de 2026</span>
+                                        <span id="prevCarpeta"><svg class="badge-ico" viewBox="0 0 24 24"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg> Galería: /images/...</span>
+                                    </div>
+                                </div>
+                                <div class="jw-summary-box" id="prevResumen">
+                                    Resumen de la noticia...
+                                </div>
+                                <div class="jw-body" id="prevCuerpo">
+                                    Cuerpo de la noticia...
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Barra de Acciones Final -->
+                    <div class="action-bar">
+                        <button type="button" class="btn-action-primary" id="btnJmCopy"
+                            title="Copiar todo el código listo para pegar en SP Page Builder">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="9" y="9" width="11" height="11" rx="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            <span id="btnJmCopyLabel">Copiar Código para Joomla</span>
+                        </button>
+
+                        <button type="button" class="btn-action-secondary" id="btnJmDownload"
+                            title="Descargar como archivo HTML listo para el portal">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            <span>Descargar .html</span>
+                        </button>
+
+                        <button type="button" class="btn-action-secondary" id="btnJmCopyWa"
+                            title="Copiar resumen y titular para compartir en WhatsApp">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z">
+                                </path>
+                            </svg>
+                            <span>WhatsApp</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </article>
+
+        
+
+        <!-- ============================================== -->
+        <!-- HERRAMIENTA 2: FORMATEADOR RÁPIDO BOLETINES     -->
+        <!-- ============================================== -->
+        <article class="tool-card html-card is-hidden" id="cardHtmlNews">
+            <div class="card-topbar">
+                <div class="card-title-group">
+                    <h2><svg class="title-ico" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>Formateador Rápido de Comunicados</h2>
+                    <p>Convierte texto plano en código HTML limpio con listas &lt;ul&gt;&lt;li&gt;, subtítulos y
+                        &lt;strong&gt;#Provincia&lt;/strong&gt;</p>
+                </div>
+
+                <div class="settings-bar">
+                    <label class="check-setting">
+                        <input type="checkbox" id="chkAutoCleanUnicode" checked>
+                        <span>Limpiar WhatsApp</span>
+                    </label>
+                    <label class="check-setting">
+                        <input type="checkbox" id="chkEnsurePeriod" checked>
+                        <span>Punto final en lista</span>
+                    </label>
+                    <label class="check-setting">
+                        <input type="checkbox" id="chkBoldTitle">
+                        <span>Negrita en subtítulo</span>
+                    </label>
+                    <div class="select-setting">
+                        <span>Separador:</span>
+                        <select id="selSeparator">
+                            <option value="|">| (Pleca)</option>
+                            <option value="-">- (Guion)</option>
+                            <option value=":">: (Dos puntos)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WORKSPACE DE 2 COLUMNAS -->
+            <div class="workspace-grid">
+                <div class="workspace-column">
+                    <div class="workflow-step-card step-body-card" style="border-left-color: var(--ee-azul); margin-bottom: 0;">
+                        <div class="step-card-header">
+                            <div class="step-title-group">
+                                <span class="step-number-badge" style="background: var(--ee-azul);">1</span>
+                                <div class="step-title-text">
+                                    <h3>Entrada del Comunicado Oficial</h3>
+                                    <span class="step-subtitle">Pega el texto original y asigna la provincia correspondiente</span>
+                                </div>
+                            </div>
+                            <span class="char-counter" id="htmlCharCount" style="font-size: 0.74rem; color: var(--muted); font-weight: 600;">0 caracteres</span>
+                        </div>
+                        
+
+                    <div class="province-bar">
+                        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                            <span class="province-quick-label">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                    <circle cx="12" cy="10" r="3"></circle>
+                                </svg>
+                                Provincia:
+                            </span>
+
+                            <!-- Selector desplegable de las 24 Provincias -->
+                            <select id="selHtmlProvinceAll" class="province-dropdown"
+                                title="Seleccionar cualquiera de las 24 provincias del Ecuador">
+                                <option value="">Seleccionar Provincia (24)...</option>
+                                <optgroup label="Costa (Litoral)">
+                                    <option value="ElOro">#ElOro</option>
+                                    <option value="Esmeraldas">#Esmeraldas</option>
+                                    <option value="Guayas">#Guayas</option>
+                                    <option value="LosRios">#LosRíos</option>
+                                    <option value="Manabi">#Manabí</option>
+                                    <option value="SantaElena">#SantaElena</option>
+                                    <option value="SantoDomingo">#SantoDomingo</option>
+                                </optgroup>
+                                <optgroup label="Sierra (Interandina)">
+                                    <option value="Azuay">#Azuay</option>
+                                    <option value="Bolivar">#Bolívar</option>
+                                    <option value="Cañar">#Cañar</option>
+                                    <option value="Carchi">#Carchi</option>
+                                    <option value="Chimborazo">#Chimborazo</option>
+                                    <option value="Cotopaxi">#Cotopaxi</option>
+                                    <option value="Imbabura">#Imbabura</option>
+                                    <option value="Loja">#Loja</option>
+                                    <option value="Pichincha">#Pichincha</option>
+                                    <option value="Tungurahua">#Tungurahua</option>
+                                </optgroup>
+                                <optgroup label="Amazonía (Oriente)">
+                                    <option value="MoronaSantiago">#MoronaSantiago</option>
+                                    <option value="Napo">#Napo</option>
+                                    <option value="Orellana">#Orellana</option>
+                                    <option value="Pastaza">#Pastaza</option>
+                                    <option value="Sucumbios">#Sucumbíos</option>
+                                    <option value="ZamoraChinchipe">#ZamoraChinchipe</option>
+                                </optgroup>
+                                <optgroup label="Región Insular">
+                                    <option value="Galapagos">#Galápagos</option>
+                                </optgroup>
+                                <optgroup label="Ámbito Especial">
+                                    <option value="Nacional">#Nacional</option>
+                                    <option value="FronteraNorte">#FronteraNorte</option>
+                                    <option value="FronteraSur">#FronteraSur</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="editor-container">
+                        <textarea id="htmlInput" placeholder="Pega aquí el comunicado oficial militar..."
+                            spellcheck="false"></textarea>
+                    </div>
+
+                    <div class="panel-toolbar">
+                        <div class="toolbar-group">
+                            <button type="button" class="btn-tool is-paste" id="btnHtmlPaste">Pegar</button>
+                            <button type="button" class="btn-tool" id="btnCleanUnicode">Normalizar</button>
+                        </div>
+                        <div class="toolbar-group">
+                            <button type="button" class="btn-tool is-trash" id="htmlClearBtn" disabled>Limpiar</button>
+                        </div>
+                    </div>
+                    </div> <!-- /workflow-step-card -->
+                </div>
+
+                <div class="workspace-column">
+                    <div class="workflow-step-card step-code-card" style="border-left-color: var(--ee-azul); margin-bottom: 0;">
+                        <div class="step-card-header">
+                            <div class="step-title-group">
+                                <span class="step-number-badge" style="background: var(--ee-azul);">2</span>
+                                <div class="step-title-text">
+                                    <h3>Estructura HTML Generada</h3>
+                                    <span class="step-subtitle">Código listo con viñetas automáticas y provincia destacada</span>
+                                </div>
+                            </div>
+                            <div class="output-view-tabs" role="tablist">
+                                <button type="button" class="btn-view-tab is-active" id="tabViewCode">Código HTML</button>
+                                <button type="button" class="btn-view-tab" id="tabViewPreview">Vista Previa</button>
+                                <button type="button" class="btn-view-tab" id="tabViewWhatsApp" style="color: #25D366; font-weight: 800;">WhatsApp Táctico</button>
+                            </div>
+                        </div>
+
+                    <div class="result-box">
+                        <pre class="html-code-view" id="htmlCodeOutput" role="status" aria-live="polite"></pre>
+                        <div class="html-preview-view" id="htmlVisualPreview" style="display: none;" role="status"></div>
+                        <div class="whatsapp-preview-box" id="htmlWhatsAppPreview" style="display: none;" role="status"></div>
+                    </div>
+
+                    <div class="action-bar">
+                        <button type="button" class="btn-action-primary" id="htmlCopyBtn" disabled>
+                            <span id="htmlCopyLabel">Copiar Código HTML</span>
+                        </button>
+                        <button type="button" class="btn-action-secondary" id="btnCopyWhatsApp" disabled title="Copiar con formato de WhatsApp con negritas y viñetas">
+                            <span>Copiar WhatsApp</span>
+                        </button>
+                        <button type="button" class="btn-action-secondary" id="btnCopyRich" disabled>
+                            <span>Word / Docs</span>
+                        </button>
+                    </div>
+                    </div> <!-- /workflow-step-card -->
+                </div>
+            </div>
+        </article>
+
+        
+
+        <!-- ============================================================== -->
+        <!-- HERRAMIENTA 3: TRANSFORMADOR BOLD ITALIC                       -->
+        <!-- ============================================================== -->
+        <article class="tool-card bold-card is-hidden" id="cardBoldItalic">
+            <div class="card-topbar">
+                <div class="card-title-group">
+                    <h1><svg class="title-ico" viewBox="0 0 24 24"><path d="M6 4h8a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z"/><path d="M6 12h9a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z"/></svg>Bold Italic Tool</h1>
+                    <p>Convierte texto normal a fuente matemática Unicode o traduce textos decorativos a estándar</p>
+                </div>
+
+                <div class="toolbar-group">
+                    <div class="select-setting" title="Estilo de tipografía matemática objetivo">
+                        <span style="font-size: 0.76rem; font-weight: 700;">Estilo:</span>
+                        <select id="selBoldStyle" style="font-weight: 700;">
+                            <option value="bold-italic">𝑩𝒐𝒍𝒅 𝑰𝒕𝒂𝒍𝒊𝒄 (Cursiva Negrita)</option>
+                            <option value="bold-sans">𝗕𝗼𝗹𝗱 𝗦𝗮𝗻𝘀 (Recta)</option>
+                            <option value="mono">𝙼𝚘𝚗𝚘𝚜𝚙𝚊𝚌𝚎 (Táctico)</option>
+                        </select>
+                    </div>
+
+                    <div class="flip-control-bar">
+                        <span style="font-size: 0.76rem; font-weight: 800;" id="modeStatus">
+                            Normal → Bold Italic
+                        </span>
+                        <button type="button" class="btn-flip-mode" id="btnFlipMode"
+                            title="Voltear modo de conversión (Ctrl+Shift+F)">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m21 16-4 4-4-4M17 20V4M3 8l4-4 4 4M7 4v16"></path>
+                            </svg>
+                            <span>Voltear modo</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="workspace-grid">
+                <!-- Columna Izquierda: Entrada -->
+                <div class="workspace-column is-normal-box" id="boxBoldLeft">
+                    <div class="column-header">
+                        <span class="column-badge" id="badgeLeft">
+                            <span id="badgeIconLeft"></span>
+                            <span id="badgeTextLeft">ENTRADA: TEXTO NORMAL</span>
+                        </span>
+                        <span class="char-counter" id="charCount"
+                            style="font-size: 0.74rem; color: var(--muted); font-weight: 600;">0 caracteres</span>
+                    </div>
+
+                    <div class="editor-container">
+                        <textarea id="input" placeholder="Escribe o pega aquí texto normal estándar en castellano..."
+                            spellcheck="false"></textarea>
+                    </div>
+
+                    <div class="panel-toolbar">
+                        <div class="toolbar-group">
+                            <button type="button" class="btn-tool is-paste" id="btnApplySelectedOnly" title="Convertir solo el texto que tengas seleccionado">Solo Selección</button>
+                            <button type="button" class="btn-tool" id="btnUpper">MAYÚS</button>
+                            <button type="button" class="btn-tool" id="btnLower">minús</button>
+                            <button type="button" class="btn-tool" id="btnTitle">Título</button>
+                            <button type="button" class="btn-tool" id="btnSpaces">Espacios</button>
+                            <button type="button" class="btn-tool is-paste" id="btnPasteQuick">Pegar</button>
+                        </div>
+                        <div class="toolbar-group">
+                            <button type="button" class="btn-tool is-trash" id="clearBtn" disabled>Limpiar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Salida -->
+                <div class="workspace-column is-bold-box" id="boxBoldRight">
+                    <div class="column-header">
+                        <span class="column-badge" id="badgeRight">
+                            <span id="badgeIconRight">𝑩</span>
+                            <span id="badgeTextRight">SALIDA: BOLD ITALIC</span>
+                        </span>
+                        <div class="stats-row" id="statsPanel" style="display: none;">
+                            <span class="stat-pill"><strong id="statChars">0</strong> caracteres</span>
+                            <span class="stat-pill"><strong id="statWords">0</strong> palabras</span>
+                        </div>
+                    </div>
+
+                    <div class="result-box">
+                        <div id="output" role="status" aria-live="polite"></div>
+                    </div>
+
+                    <div class="action-bar">
+                        <button type="button" class="btn-action-primary" id="copyBtn" disabled>
+                            <span id="copyLabel">Copiar Resultado</span>
+                        </button>
+                        <button type="button" class="btn-action-secondary" id="btnSwapBold" disabled>
+                            <span>Intercambiar</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        
+
+        <!-- ============================================================== -->
+        <!-- HERRAMIENTA 4: COMPRESOR DE VIDEO (< 1 MB)                    -->
+        <!-- ============================================================== -->
+        <article class="tool-card video-card is-hidden" id="cardVideoCompress">
+            <div class="card-topbar">
+                <div class="card-title-group">
+                    <h2><svg class="title-ico" viewBox="0 0 24 24"><path d="m22 8-6 4 6 4V8Z"/><rect width="14" height="12" x="2" y="6" rx="2" ry="2"/></svg>Compresor de Video a Menos de 1 MB</h2>
+                    <p>Reduce videos pesados a menos de 1 Mega (&lt; 1000 KB) garantizado, optimizado para portales web, Joomla y WhatsApp</p>
+                </div>
+
+                <div class="toolbar-group" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                    <label for="selTopbarMaxLimit" style="display:flex; align-items:center; gap:6px; font-size: 0.74rem; font-weight: 700; color: var(--muted); margin: 0; cursor: pointer;">
+                        <svg class="badge-ico" viewBox="0 0 24 24" style="color: #D84315;"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                        <span>Límite Máximo:</span>
+                    </label>
+                    <select id="selTopbarMaxLimit" class="select-mini-badge" style="border-color: #D84315; color: #D84315; font-weight: 800; padding: 5px 10px; cursor: pointer; background: var(--card);">
+                        <option value="950" selected>&lt; 1.00 MB (Recomendado)</option>
+                        <option value="480">&lt; 500 KB (Ultra Ligero)</option>
+                        <option value="1900">&lt; 2.00 MB</option>
+                        <option value="4800">&lt; 5.00 MB</option>
+                        <option value="9800">&lt; 10.00 MB</option>
+                        <option value="15500">&lt; 16.00 MB (WhatsApp HD)</option>
+                        <option value="24500">&lt; 25.00 MB (Correo)</option>
+                        <option value="custom">Personalizado...</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- WORKSPACE DE 2 COLUMNAS (IZQUIERDA: ENTRADA Y CONFIGURACIÓN | DERECHA: PROGRESO Y DESCARGA) -->
+            <div class="workspace-grid">
+
+                <!-- COLUMNA 1: SUBIR VIDEO Y AJUSTES -->
+                <div class="workspace-column">
+                    <div class="column-header">
+                        <span class="column-badge" style="border-left: 3px solid #D84315;">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M23 7l-7 5 7 5V7z"></path>
+                                <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+                            </svg>
+                            1. Seleccionar Video Original
+                        </span>
+                        <span id="videoSourceStatus" style="font-size: 0.74rem; color: var(--muted); font-weight: 600;">MP4, WebM, MOV, MKV</span>
+                    </div>
+
+                    <!-- Drop zone -->
+                    
+                    <!-- Carrusel de videos en lote -->
+                    <div class="batch-thumbnails-bar" id="batchVideoThumbnailsBar" style="display: none;">
+                        <div style="display: flex; align-items: center; justify-content: space-between;">
+                            <span style="font-size: 0.7rem; font-weight: 700; color: var(--muted); text-transform: uppercase;">Videos del Lote:</span>
+                            <span id="lblBatchVideoCount" style="font-size: 0.68rem; font-weight: 800; color: #FF7043;">0 videos</span>
+                        </div>
+                        <div class="batch-video-list" id="batchVideoList"></div>
+                    </div>
+
+                    <div class="video-drop-zone" id="videoDropZone">
+                        <input type="file" id="videoFileInput" accept="video/*,.mp4,.webm,.mov,.mkv,.avi" multiple style="display: none;">
+                        <div class="drop-zone-icon">
+                            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                        </div>
+                        <h4 class="drop-zone-title">Arrastra tu video aquí o haz clic para buscarlo</h4>
+                        <p class="drop-zone-desc">Soporta videos de cualquier peso o resolución (1080p, 4K, 720p). Se transformará automáticamente a menos de 1 MB.</p>
+                        <button type="button" class="btn-action-secondary" id="btnSelectVideo" style="margin-top: 8px;">
+                            <svg class="btn-ico" viewBox="0 0 24 24"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg><span>Seleccionar Video desde tu equipo</span>
+                        </button>
+                    </div>
+
+                    <!-- Tarjeta de Detalles del Video Seleccionado (Oculta al inicio) -->
+                    <div class="video-meta-card" id="videoMetaCard" style="display: none;">
+                        <div class="video-meta-header">
+                            <div class="video-meta-title-group">
+                                <span class="video-file-icon"><svg class="title-ico" viewBox="0 0 24 24"><path d="m22 8-6 4 6 4V8Z"/><rect width="14" height="12" x="2" y="6" rx="2" ry="2"/></svg></span>
+                                <div style="overflow: hidden;">
+                                    <h4 id="videoFileName" class="video-file-name" title="nombre_video.mp4">video.mp4</h4>
+                                    <span id="videoFileFormat" class="video-file-sub">video/mp4</span>
+                                </div>
+                            </div>
+                            <button type="button" class="btn-tool is-trash" id="btnRemoveVideo" title="Quitar video">Cambiar</button>
+                        </div>
+
+                        <!-- Mini reproductor de entrada -->
+                        <div class="video-preview-wrapper">
+                            <video id="videoOriginalElement" controls playsinline preload="metadata" style="max-height: 180px; width: 100%; border-radius: var(--radius-sm); background: #000;"></video>
+                        </div>
+
+                        <!-- Estadísticas del video original -->
+                        <div class="video-stats-grid">
+                            <div class="v-stat-box">
+                                <span class="v-stat-label">Peso Original:</span>
+                                <span class="v-stat-val is-heavy" id="statOrigSize">0 MB</span>
+                            </div>
+                            <div class="v-stat-box">
+                                <span class="v-stat-label">Duración Total:</span>
+                                <span class="v-stat-val" id="statOrigDuration">00:00</span>
+                            </div>
+                            <div class="v-stat-box">
+                                <span class="v-stat-label">Resolución:</span>
+                                <span class="v-stat-val" id="statOrigRes">--</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Configuración de Duración y Recorte (SIEMPRE VISIBLE) -->
+                    <div class="workflow-step-card step-meta-card" style="border-left-color: #FF7043; margin-top: 12px;" id="videoTrimSectionCard">
+                        <div class="step-card-header">
+                            <div class="step-title-group">
+                                <span class="step-number-badge" style="background: #FF7043;">2</span>
+                                <div class="step-title-text">
+                                    <h3>Duración y Recorte de Video</h3>
+                                    <span class="step-subtitle">Elige qué fragmento o segundos deseas comprimir a menos de 1 MB</span>
+                                </div>
+                            </div>
+                            <span class="trim-badge-info" id="trimDurationBadge">
+                                Segmento: Todo el video
+                            </span>
+                        </div>
+
+                        <!-- Botones rápidos de selección permanente -->
+                        <div style="margin-top: 8px;">
+                            <span style="font-size: 0.7rem; font-weight: 700; color: var(--muted); text-transform: uppercase;">Selección rápida de tiempo:</span>
+                            <div class="trim-chips-row" style="margin-top: 6px;">
+                                <button type="button" class="chip-trim is-active" data-trim="all" id="chipTrimAll">Todo el video</button>
+                                <button type="button" class="chip-trim" data-trim="10" id="chipTrim10"><svg class="btn-ico" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Primeros 10s</button>
+                                <button type="button" class="chip-trim" data-trim="15" id="chipTrim15"><svg class="btn-ico" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Primeros 15s</button>
+                                <button type="button" class="chip-trim" data-trim="30" id="chipTrim30"><svg class="btn-ico" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Primeros 30s</button>
+                                <button type="button" class="chip-trim" data-trim="custom" id="chipTrimCustom">Personalizado</button>
+                            </div>
+                        </div>
+
+                        <!-- Inputs Desde / Hasta -->
+                        <div class="trim-inputs-grid" style="margin-top: 10px;">
+                            <div class="trim-input-group">
+                                <label class="trim-input-label">
+                                    <span>Desde (segundos):</span>
+                                    <span id="labelStartTimeFormat" style="font-size: 0.68rem; color: var(--ee-azul); font-weight: 700;">00:00</span>
+                                </label>
+                                <div class="trim-input-wrap">
+                                    <input type="number" id="inputTrimStart" class="trim-input-number" min="0" step="0.5" value="0">
+                                    <button type="button" class="btn-time-sync" id="btnSyncStart" title="Capturar segundo actual del reproductor">Fijar Posición</button>
+                                </div>
+                            </div>
+                            <div class="trim-input-group">
+                                <label class="trim-input-label">
+                                    <span>Hasta (segundos):</span>
+                                    <span id="labelEndTimeFormat" style="font-size: 0.68rem; color: var(--ee-azul); font-weight: 700;">00:00</span>
+                                </label>
+                                <div class="trim-input-wrap">
+                                    <input type="number" id="inputTrimEnd" class="trim-input-number" min="0.5" step="0.5" value="0">
+                                    <button type="button" class="btn-time-sync" id="btnSyncEnd" title="Capturar segundo actual del reproductor">Fijar Posición</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Barra de prueba de fragmento -->
+                        <div class="trim-preview-bar" style="margin-top: 10px;">
+                            <button type="button" class="btn-preview-fragment" id="btnPreviewFragment">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block;vertical-align:-1px;margin-right:4px;"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>Probar solo este fragmento</span>
+                            </button>
+                            <button type="button" class="btn-preview-fragment" id="btnCaptureVideoCover" style="border-color: rgba(0, 137, 123, 0.4); color: #2dd4bf; background: rgba(0, 137, 123, 0.12);">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="display:inline-block;vertical-align:-1px;margin-right:4px;"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                                <span>Capturar Portada (1914 × 1350 WebP)</span>
+                            </button>
+                            <span style="font-size: 0.69rem; color: var(--muted);">Al recortar a 10s o 15s, la calidad y nitidez visual a &lt; 1 MB es máxima</span>
+                        </div>
+                    </div>
+
+                    <!-- Configuración de Compresión -->
+                    <div class="workflow-step-card step-meta-card" style="border-left-color: #D84315; margin-top: 12px;">
+                        <div class="step-card-header">
+                            <div class="step-title-group">
+                                <span class="step-number-badge" style="background: #D84315;">3</span>
+                                <div class="step-title-text">
+                                    <h3>Ajustes de Optimización</h3>
+                                    <span class="step-subtitle">Configurado por defecto para garantizar menos de 1 MB</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Selector de Límite Máximo con Presets y Modo Personalizado -->
+                        <div style="margin-top: 6px;">
+                            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+                                <label class="form-label" style="margin-bottom: 0;">
+                                    <span>Límite Máximo de Peso:</span>
+                                </label>
+                                <span id="lblCurrentLimitBadge" style="font-size: 0.76rem; font-weight: 800; color: #D84315; background: rgba(216, 67, 21, 0.12); padding: 3px 8px; border-radius: var(--radius-sm); border: 1px solid rgba(216, 67, 21, 0.3);">&lt; 1.00 MB</span>
+                            </div>
+
+                            <!-- Chips de selección rápida de límite -->
+                            <div class="province-chips" id="limitPresetChips" style="margin-bottom: 8px;">
+                                <button type="button" class="chip-prov is-active" data-limit="950" id="chipLimit1MB">1 MB (Recomendado)</button>
+                                <button type="button" class="chip-prov" data-limit="480" id="chipLimit500KB">500 KB</button>
+                                <button type="button" class="chip-prov" data-limit="1900" id="chipLimit2MB">2 MB</button>
+                                <button type="button" class="chip-prov" data-limit="4800" id="chipLimit5MB">5 MB</button>
+                                <button type="button" class="chip-prov" data-limit="9800" id="chipLimit10MB">10 MB</button>
+                                <button type="button" class="chip-prov" data-limit="15500" id="chipLimit16MB">16 MB (WhatsApp)</button>
+                                <button type="button" class="chip-prov" data-limit="24500" id="chipLimit25MB">25 MB</button>
+                                <button type="button" class="chip-prov" data-limit="custom" id="chipLimitCustom">Personalizado...</button>
+                            </div>
+
+                            <!-- Fila de Entrada Manual para Límite Personalizado -->
+                            <div id="rowCustomLimit" style="display: none; align-items: center; gap: 8px; margin-bottom: 10px; padding: 8px 12px; background: var(--card-subtle); border: 1px dashed var(--border); border-radius: var(--radius-sm); flex-wrap: wrap;">
+                                <span style="font-size: 0.74rem; font-weight: 700; color: var(--text);">Definir límite exacto:</span>
+                                <input type="number" id="inputCustomLimitVal" value="1.0" min="0.1" max="500" step="0.1" style="width: 80px; padding: 4px 8px; font-size: 0.82rem; font-weight: 800; text-align: center;">
+                                <select id="selCustomLimitUnit" class="select-mini-badge" style="padding: 4px 8px; font-size: 0.78rem;">
+                                    <option value="MB" selected>Megas (MB)</option>
+                                    <option value="KB">Kilobytes (KB)</option>
+                                </select>
+                                <button type="button" class="btn-field-action is-highlight" id="btnApplyCustomLimit" style="padding: 4px 10px;">Aplicar Límite</button>
+                            </div>
+                        </div>
+
+                        <!-- Configuración de Resolución y Audio -->
+                        <div class="form-group" style="margin-top: 8px;">
+                            <label class="form-label" for="selTargetRes">
+                                <span>Resolución de Video:</span>
+                            </label>
+                            <select id="selTargetRes" class="select-mini-badge" style="width: 100%; padding: 6px 10px; font-size: 0.8rem;">
+                                <option value="auto" selected>Auto (Mejor balance para el límite seleccionado)</option>
+                                <option value="720">720p (Videos cortos &lt; 15s)</option>
+                                <option value="480">480p (Estándar Web)</option>
+                                <option value="360">360p (Videos largos &gt; 30s)</option>
+                                <option value="240">240p (Máxima compresión)</option>
+                            </select>
+                        </div>
+
+                        <!-- Opción de audio -->
+                        <div style="margin-top: 10px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+                            <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+                                <label class="check-setting" style="margin: 0;">
+                                    <input type="checkbox" id="chkKeepAudio" checked>
+                                    <span>Conservar audio</span>
+                                </label>
+                                <div style="display: flex; align-items: center; gap: 4px;">
+                                    <span style="font-size: 0.7rem; font-weight: 700; color: var(--muted);">Formato:</span>
+                                    <select id="selVideoFormatTarget" class="select-mini-badge" style="padding: 2px 6px; font-size: 0.74rem;">
+                                        <option value="mp4" selected>MP4 (Universal)</option>
+                                        <option value="webm">WebM (Ultra Ligero)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <span style="font-size: 0.7rem; color: var(--muted);">Desactivar audio reduce aún más el peso</span>
+                        </div>
+
+                        <!-- Botón principal de Iniciar Compresión -->
+                        <div style="margin-top: 14px;">
+                            <button type="button" class="btn-action-primary" id="btnStartCompress" style="width: 100%; height: 42px; font-size: 0.88rem; background: linear-gradient(135deg, #D84315, #BF360C); box-shadow: 0 3px 8px rgba(216, 67, 21, 0.3);" disabled>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                </svg>
+                                <span id="btnStartCompressLabel">Comprimir Video a Menos de 1 MB</span>
+                            </button>
+                            <button type="button" class="btn-action-primary" id="btnCompressBatchAll" style="display: none; width: 100%; height: 42px; font-size: 0.88rem; margin-top: 8px; background: linear-gradient(135deg, #0284c7, #0369a1); box-shadow: 0 3px 8px rgba(2, 132, 199, 0.35);">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="m22 8-6 4 6 4V8Z"/><rect width="14" height="12" x="2" y="6" rx="2" ry="2"/>
+                                </svg>
+                                <span id="btnCompressBatchAllLabel">Comprimir Todo el Lote (0 videos)</span>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- COLUMNA 2: PROGRESO Y RESULTADO FINAL (< 1 MB) -->
+                <div class="workspace-column">
+                    <div class="column-header">
+                        <span class="column-badge" style="border-left: 3px solid var(--ee-verde);">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            2. Video Optimizado (&lt; 1 MB)
+                        </span>
+                        <span id="compressStatusBadge" class="stat-pill" style="display: none; border-color: var(--ee-verde); color: var(--ee-verde);">
+                            Listo para descargar
+                        </span>
+                    </div>
+
+                    <!-- Estado Inicial / Vacío -->
+                    <div class="result-box" id="compressIdleBox" style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-height: 380px;">
+                        <div style="margin-bottom: 12px; opacity: 0.7;"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+                        <h4 style="margin: 0 0 6px; color: var(--text);">Esperando video para comprimir</h4>
+                        <p style="font-size: 0.82rem; color: var(--muted); max-width: 320px; margin: 0;">
+                            Carga un video a la izquierda y presiona <strong>Comprimir</strong>. El video final pesará estrictamente menos de 1 MB sin perder la visibilidad.
+                        </p>
+                    </div>
+
+                    <!-- Estado: Compresión en Curso (Progreso) -->
+                    <div class="result-box" id="compressProgressBox" style="display: none; flex-direction: column; justify-content: center; min-height: 380px; padding: 24px;">
+                        <div style="text-align: center; margin-bottom: 16px;">
+                            <div class="compress-spinner" style="margin-bottom: 8px;"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="spin-icon"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg></div>
+                            <h4 style="margin: 0 0 4px; font-size: 1.05rem;" id="compressStepText">Procesando fotogramas...</h4>
+                            <p style="font-size: 0.78rem; color: var(--muted); margin: 0;" id="compressDetailText">Ajustando tasa de bits para asegurar &lt; 1 MB</p>
+                        </div>
+
+                        <!-- Barra de progreso con porcentaje -->
+                        <div class="compress-progress-container">
+                            <div class="compress-progress-bar" id="compressProgressBar" style="width: 0%;"></div>
+                        </div>
+
+                        <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-secondary); margin-top: 8px; font-weight: 700;">
+                            <span id="compressPercentText">0%</span>
+                            <span id="compressTimeText">Tiempo estimado: calculando...</span>
+                        </div>
+
+                        <div style="margin-top: 20px; text-align: center;">
+                            <button type="button" class="btn-tool is-trash" id="btnCancelCompress">
+                                Cancelar Proceso
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Estado: Video Comprimido Listo -->
+                    <div class="result-box" id="compressResultBox" style="display: none; flex-direction: column; gap: 14px; min-height: 380px; padding: 18px;">
+                        <div class="success-banner" style="background: rgba(66, 120, 60, 0.12); border: 1px solid var(--ee-verde); border-radius: var(--radius-sm); padding: 10px 14px; display: flex; align-items: center; gap: 10px;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            <div>
+                                <h4 style="margin: 0; font-size: 0.88rem; color: var(--ee-verde); font-weight: 800;">¡Video comprimido con éxito!</h4>
+                                <span style="font-size: 0.74rem; color: var(--text-secondary);" id="successSubText">El video ahora pesa menos de 1 MB y está listo para descargar</span>
+                            </div>
+                        </div>
+
+                        <!-- Reproductor del video comprimido -->
+                        <div class="video-preview-wrapper" style="border-radius: var(--radius-md); overflow: hidden; background: #000;">
+                            <video id="videoCompressedElement" controls playsinline style="width: 100%; max-height: 240px; display: block;"></video>
+                        </div>
+
+                        <!-- Cuadro comparativo de reducción -->
+                        <div class="comparison-card">
+                            <div class="comp-col">
+                                <span class="comp-label">Original:</span>
+                                <span class="comp-val is-bad" id="compOriginalSize">12.5 MB</span>
+                            </div>
+                            <div class="comp-arrow">→</div>
+                            <div class="comp-col">
+                                <span class="comp-label">Comprimido:</span>
+                                <span class="comp-val is-good" id="compFinalSize">840 KB</span>
+                            </div>
+                            <div class="comp-col">
+                                <span class="comp-label">Ahorro:</span>
+                                <span class="comp-val is-badge" id="compSavings">-93%</span>
+                            </div>
+                        </div>
+
+                        <!-- Barra de acciones de descarga -->
+                        <div class="action-bar" style="margin-top: auto;">
+                            
+                            <button type="button" class="btn-action-primary" id="btnDownloadBatchAllVideos" style="display: none; flex: 2; height: 40px; background: linear-gradient(135deg, #0284c7, #0369a1); box-shadow: 0 3px 8px rgba(2, 132, 199, 0.35);">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                                <span id="btnDownloadBatchAllVideosLabel">Descargar Lote de Videos</span>
+                            </button>
+                            <button type="button" class="btn-action-primary" id="btnDownloadCompressed" style="flex: 2; height: 40px; background: linear-gradient(135deg, var(--ee-verde), #2e5527); box-shadow: 0 3px 8px rgba(66, 120, 60, 0.35);">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                                <span id="btnDownloadCompressedLabel">Descargar Video (&lt; 1 MB)</span>
+                            </button>
+
+                            <button type="button" class="btn-action-secondary" id="btnCompressAnother" title="Comprimir otro video">
+                                <span>Comprimir Otro Video</span>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </article>
+
+        <!-- ============================================================== -->
+        <!-- HERRAMIENTA 5: ENCUADRE Y REDIMENSIONADOR PRO                   -->
+        <!-- ============================================================== -->
+        <article class="tool-card crop-card is-hidden" id="cardImageCrop">
+            <div class="card-topbar">
+                <div class="card-title-group">
+                    <h2><svg class="title-ico" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>Redimensionador y Encuadre de Fotos Pro</h2>
+                    <p>Exporta a <strong>1914 × 1350 px</strong> (alta resolución), <strong>1024 × 722 px</strong> o cualquier tamaño personalizado con control de píxeles, encuadre interactivo y formatos WEBP, JPG o PNG.</p>
+                </div>
+                <div class="topbar-actions" style="display: flex; gap: 6px; flex-wrap: wrap;">
+                    <span class="badge-tag" style="background: rgba(0, 137, 123, 0.15); color: #00897B; border-color: rgba(0, 137, 123, 0.35);">
+                        <svg class="badge-ico" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>1914 × 1350 px (HD Noticia)
+                    </span>
+                    <span class="badge-tag" style="background: rgba(0, 104, 173, 0.12); color: var(--ee-azul); border-color: rgba(0, 104, 173, 0.3);">
+                        <svg class="badge-ico" viewBox="0 0 24 24"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>WEBP / JPG / PNG
+                    </span>
+                </div>
+            </div>
+
+            <!-- WORKSPACE DE 2 COLUMNAS -->
+            <div class="workspace-grid">
+                
+                <!-- COLUMNA 1: CONTROLES, PÍXELES, POSICIÓN Y FORMATOS -->
+                <div class="workspace-column">
+                    <div class="column-header">
+                        <span class="column-badge">1. FOTO Y CONTROLES PRO</span>
+                        <span id="cropSourceStatus" style="font-size: 0.74rem; color: var(--muted); font-weight: 600;">JPG, PNG, WEBP, AVIF</span>
+                    </div>
+
+                    
+                    <!-- Carrusel de fotos en lote -->
+                    <div class="batch-thumbnails-bar" id="batchThumbnailsBar" style="display: none;">
+                        <div style="display: flex; align-items: center; justify-content: space-between;">
+                            <span style="font-size: 0.7rem; font-weight: 700; color: var(--muted); text-transform: uppercase;">Fotografías del Lote:</span>
+                            <span id="lblBatchCount" style="font-size: 0.68rem; font-weight: 800; color: var(--ee-azul);">0 fotos</span>
+                        </div>
+                        <div class="batch-thumbnails-list" id="batchThumbnailsList"></div>
+                    </div>
+
+                    <!-- Drop zone para imagen -->
+                    <div class="video-drop-zone" id="imgDropZone" style="min-height: 130px; padding: 16px;">
+                        <input type="file" id="imgFileInput" accept="image/*,.webp,.jpg,.jpeg,.png,.avif,.bmp,.svg" multiple style="display: none;">
+                        <div class="drop-zone-icon" style="background: rgba(0, 137, 123, 0.1); color: #00897B; width: 44px; height: 44px;">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                <polyline points="21 15 16 10 5 21"></polyline>
+                            </svg>
+                        </div>
+                        <h4 class="drop-zone-title" style="font-size: 0.88rem;">Arrastra tu foto aquí o haz clic para buscarla</h4>
+                        <p class="drop-zone-desc">Soporta JPG, PNG, WEBP, AVIF de cualquier cámara, drone o celular.</p>
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; justify-content: center;">
+                            <button type="button" class="btn-action-secondary" id="btnSelectImg">
+                                <svg class="btn-ico" viewBox="0 0 24 24"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg><span>Seleccionar Fotografía</span>
+                            </button>
+                            <button type="button" class="btn-tool" id="btnLoadExampleImg" title="Cargar foto de referencia (1914 × 1350)">
+                                <svg class="btn-ico" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>Cargar Foto de Muestra</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Detalles de la foto cargada -->
+                    <div class="video-meta-card" id="imgMetaCard" style="display: none; padding: 10px 12px; margin-top: 0;">
+                        <div class="video-meta-header">
+                            <div class="video-meta-title-group">
+                                <span class="video-file-icon" style="background: rgba(0, 137, 123, 0.15); color: #00897B;"><svg class="title-ico" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></span>
+                                <div style="overflow: hidden;">
+                                    <h4 id="imgFileName" class="video-file-name" title="foto.jpg">foto.jpg</h4>
+                                    <span id="imgFileSub" class="video-file-sub">1914 × 1350 • 132 KB</span>
+                                </div>
+                            </div>
+                            <button type="button" class="btn-tool is-trash" id="btnRemoveImg" title="Cambiar foto">Cambiar</button>
+                        </div>
+                    </div>
+
+                    <!-- PASO 2: DIMENSIONES Y RESOLUCIÓN (LIBERTAD TOTAL DE PÍXELES) -->
+                    <div class="workflow-step-card step-meta-card" style="border-left-color: #00897B; margin-top: 10px;">
+                        <div class="step-card-header">
+                            <div class="step-title-group">
+                                <span class="step-number-badge" style="background: #00897B;">1</span>
+                                <div class="step-title-text">
+                                    <h3>Dimensiones y Resolución de Píxeles</h3>
+                                    <span class="step-subtitle">Elige una resolución recomendada o ingresa tus propios números</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Presets de resolución rápida -->
+                        <div style="margin-top: 6px;">
+                            <span style="font-size: 0.68rem; font-weight: 700; color: var(--muted); text-transform: uppercase;">Resoluciones frecuentes:</span>
+                            <div class="dim-presets-row" id="dimPresetsRow">
+                                <button type="button" class="btn-dim-preset is-active" data-w="1914" data-h="1350" id="preset1914"><svg class="tab-ico" style="width:13px;height:13px;display:inline-block;vertical-align:-1px;margin-right:4px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>1914 × 1350 (HD Noticia)</button>
+                                <button type="button" class="btn-dim-preset" data-w="1024" data-h="722" id="preset1024">1024 × 722 (Web)</button>
+                                <button type="button" class="btn-dim-preset" data-w="1080" data-h="1080" id="preset1080sq">1080 × 1080 (1:1)</button>
+                                <button type="button" class="btn-dim-preset" data-w="1920" data-h="1080" id="preset1920">1920 × 1080 (16:9)</button>
+                                <button type="button" class="btn-dim-preset" data-w="1080" data-h="1920" id="presetStory">1080 × 1920 (9:16)</button>
+                                <button type="button" class="btn-dim-preset" data-w="original" data-h="original" id="presetOrig">Original</button>
+                            </div>
+                        </div>
+
+                        <!-- Inputs Numéricos de Píxeles Personalizados -->
+                        <div class="custom-dim-box">
+                            <div class="dim-input-col">
+                                <label for="inputTargetW">Ancho (px):</label>
+                                <input type="number" id="inputTargetW" class="dim-number-input" value="1914" min="50" max="8000" step="1">
+                            </div>
+                            <span style="color: var(--muted); font-size: 0.9rem; font-weight: 800; align-self: flex-end; padding-bottom: 7px;">×</span>
+                            <div class="dim-input-col">
+                                <label for="inputTargetH">Alto (px):</label>
+                                <input type="number" id="inputTargetH" class="dim-number-input" value="1350" min="50" max="8000" step="1">
+                            </div>
+                            <button type="button" class="btn-dim-tool" id="btnLockRatio" title="Bloquear o desbloquear proporción de aspecto">
+                                <span id="iconLockRatio">Libre</span>
+                            </button>
+                            <button type="button" class="btn-dim-tool" id="btnSwapDim" title="Invertir orientación (Horizontal / Vertical)">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
+                            </button>
+                        </div>
+
+                        <!-- Multiplicadores de Escala Rápida -->
+                        <div style="display: flex; gap: 6px; margin-top: 8px; align-items: center;">
+                            <span style="font-size: 0.68rem; color: var(--muted); font-weight: 700;">Escalar resolución:</span>
+                            <button type="button" class="btn-crop-pos" data-scale-dim="0.5" style="padding: 3px 8px; font-size: 0.7rem;">0.5x</button>
+                            <button type="button" class="btn-crop-pos is-active" data-scale-dim="1" style="padding: 3px 8px; font-size: 0.7rem;">1x</button>
+                            <button type="button" class="btn-crop-pos" data-scale-dim="1.5" style="padding: 3px 8px; font-size: 0.7rem;">1.5x</button>
+                            <button type="button" class="btn-crop-pos" data-scale-dim="2" style="padding: 3px 8px; font-size: 0.7rem;">2x</button>
+                        </div>
+                    </div>
+
+                    <!-- PASO 3: CONTROL DE ENCUADRE, POSICIÓN Y AJUSTES -->
+                    <div class="workflow-step-card step-meta-card" style="border-left-color: #00897B; margin-top: 10px;">
+                        <div class="step-card-header">
+                            <div class="step-title-group">
+                                <span class="step-number-badge" style="background: #00897B;">2</span>
+                                <div class="step-title-text">
+                                    <h3>Encuadre y Posición de la Foto</h3>
+                                    <span class="step-subtitle">Ajusta altura, posición horizontal, zoom y rotación</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Modo de Ajuste (Cover vs Contain) -->
+                        <div style="display: flex; gap: 8px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-top: 4px;">
+                            <span style="font-size: 0.7rem; font-weight: 700; color: var(--muted); text-transform: uppercase;">Modo de relleno:</span>
+                            <div class="crop-quick-btns">
+                                <button type="button" class="btn-crop-pos is-active" id="btnModeCover">Rellenar (Cover - Sin bordes)</button>
+                                <button type="button" class="btn-crop-pos" id="btnModeContain">Contener (Completa con fondo)</button>
+                            </div>
+                        </div>
+
+                        <!-- Selector de fondo si está en modo Contain -->
+                        <div id="rowContainBg" style="display: none; align-items: center; justify-content: space-between; margin-top: 8px; padding: 6px 10px; background: var(--card-subtle); border-radius: var(--radius-sm);">
+                            <span style="font-size: 0.7rem; font-weight: 700; color: var(--text);">Color de fondo para bordes:</span>
+                            <select id="selContainBg" class="select-mini-badge" style="padding: 3px 8px; font-size: 0.75rem;">
+                                <option value="#000000" selected>Negro (#000000)</option>
+                                <option value="#ffffff">Blanco (#FFFFFF)</option>
+                                <option value="#181818">Gris Táctico (#181818)</option>
+                                <option value="#42783C">Verde Militar (#42783C)</option>
+                                <option value="transparent">Transparente (PNG / WEBP)</option>
+                            </select>
+                        </div>
+
+                        <!-- Deslizador de Posición en Altura (Y) -->
+                        <div class="crop-slider-control" style="margin-top: 10px;">
+                            <div class="crop-slider-header">
+                                <span>Posición Vertical (Altura / Y):</span>
+                                <div class="crop-quick-btns">
+                                    <button type="button" class="btn-crop-pos" id="btnAlignTop" style="padding: 2px 7px; font-size: 0.68rem;">Arriba</button>
+                                    <button type="button" class="btn-crop-pos is-active" id="btnAlignCenterY" style="padding: 2px 7px; font-size: 0.68rem;">Centro</button>
+                                    <button type="button" class="btn-crop-pos" id="btnAlignBottom" style="padding: 2px 7px; font-size: 0.68rem;">Abajo</button>
+                                </div>
+                                <span class="crop-slider-val" id="cropPosYVal">50%</span>
+                            </div>
+                            <input type="range" id="cropRangeY" class="crop-range-input" min="0" max="100" value="50" step="1">
+                        </div>
+
+                        <!-- Deslizador de Posición Horizontal (X) -->
+                        <div class="crop-slider-control" style="margin-top: 8px;">
+                            <div class="crop-slider-header">
+                                <span>Posición Horizontal (Ancho / X):</span>
+                                <div class="crop-quick-btns">
+                                    <button type="button" class="btn-crop-pos" id="btnAlignLeft" style="padding: 2px 7px; font-size: 0.68rem;">Izquierda</button>
+                                    <button type="button" class="btn-crop-pos is-active" id="btnAlignCenterX" style="padding: 2px 7px; font-size: 0.68rem;">Centro</button>
+                                    <button type="button" class="btn-crop-pos" id="btnAlignRight" style="padding: 2px 7px; font-size: 0.68rem;">Derecha</button>
+                                </div>
+                                <span class="crop-slider-val" id="cropPosXVal">50%</span>
+                            </div>
+                            <input type="range" id="cropRangeX" class="crop-range-input" min="0" max="100" value="50" step="1">
+                        </div>
+
+                        <!-- Deslizador de Zoom / Escala -->
+                        <div class="crop-slider-control" style="margin-top: 8px;">
+                            <div class="crop-slider-header">
+                                <span>Zoom / Escala:</span>
+                                <span class="crop-slider-val" id="cropZoomVal">100%</span>
+                            </div>
+                            <input type="range" id="cropRangeZoom" class="crop-range-input" min="100" max="300" value="100" step="1">
+                        </div>
+
+                        <!-- Opción de Cintilla Militar Oficial -->
+                        <div style="margin-top: 10px; padding: 8px 10px; background: var(--card-subtle); border: 1px solid var(--border); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: space-between;">
+                            <label class="check-setting" style="margin: 0; font-size: 0.74rem; cursor: pointer;">
+                                <input type="checkbox" id="chkWatermarkBanner">
+                                <span>Añadir Cintilla Militar Oficial (Pie de Foto)</span>
+                            </label>
+                            <span style="font-size: 0.68rem; font-weight: 700; color: var(--ee-rojo);">Tricolor + Identidad</span>
+                        </div>
+
+                        <!-- Herramientas de rotación, espejo y guías -->
+                        <div style="display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; align-items: center;">
+                            <button type="button" class="btn-tool" id="btnRotateLeft" title="Girar 90° a la izquierda">Girar 90° Izq</button>
+                            <button type="button" class="btn-tool" id="btnRotateRight" title="Girar 90° a la derecha">Girar 90° Der</button>
+                            <button type="button" class="btn-tool" id="btnFlipH" title="Voltear horizontalmente (espejo)">Espejo H</button>
+                            <button type="button" class="btn-tool" id="btnFlipV" title="Voltear verticalmente">Espejo V</button>
+                            <label class="check-setting" style="margin-left: auto; font-size: 0.72rem;">
+                                <input type="checkbox" id="chkShowGuides" checked>
+                                <span>Guías</span>
+                            </label>
+                        </div>
+
+                        <!-- Ajustes Tácticos de Imagen (Brillo / Contraste / Saturación) -->
+                        <div style="margin-top: 12px; padding-top: 8px; border-top: 1px dashed var(--border);">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <span style="font-size: 0.7rem; font-weight: 700; color: var(--muted); text-transform: uppercase;">Ajustes de imagen (Filtros):</span>
+                                <button type="button" class="btn-tool" id="btnResetFilters" style="padding: 2px 7px; font-size: 0.68rem;">Restablecer Filtros</button>
+                            </div>
+                            <div class="filters-grid-row">
+                                <div class="crop-slider-control">
+                                    <div class="crop-slider-header" style="font-size: 0.68rem;">
+                                        <span>Brillo:</span>
+                                        <span id="valBrightness">0%</span>
+                                    </div>
+                                    <input type="range" id="rangeBrightness" class="crop-range-input" min="-50" max="50" value="0" step="1">
+                                </div>
+                                <div class="crop-slider-control">
+                                    <div class="crop-slider-header" style="font-size: 0.68rem;">
+                                        <span>Contraste:</span>
+                                        <span id="valContrast">0%</span>
+                                    </div>
+                                    <input type="range" id="rangeContrast" class="crop-range-input" min="-50" max="50" value="0" step="1">
+                                </div>
+                                <div class="crop-slider-control">
+                                    <div class="crop-slider-header" style="font-size: 0.68rem;">
+                                        <span>Saturación:</span>
+                                        <span id="valSaturation">100%</span>
+                                    </div>
+                                    <input type="range" id="rangeSaturation" class="crop-range-input" min="0" max="200" value="100" step="2">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PASO 4: FORMATO Y CALIDAD DE EXPORTACIÓN (WEBP / JPG / PNG) -->
+                    <div class="workflow-step-card step-meta-card" style="border-left-color: var(--ee-azul); margin-top: 10px;">
+                        <div class="step-card-header">
+                            <div class="step-title-group">
+                                <span class="step-number-badge" style="background: var(--ee-azul);">3</span>
+                                <div class="step-title-text">
+                                    <h3>Formato y Calidad de Exportación</h3>
+                                    <span class="step-subtitle">Elige el formato de salida deseado con compresión optimizada</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Chips directos de formato -->
+                        <div style="margin-top: 6px;">
+                            <span style="font-size: 0.68rem; font-weight: 700; color: var(--muted); text-transform: uppercase;">Formato de salida:</span>
+                            <div class="format-chips-row">
+                                <button type="button" class="chip-format-btn is-active" data-format="image/webp" id="btnFmtWebp">
+                                    <span>WEBP</span>
+                                    <small style="opacity: 0.85; font-size: 0.65rem;">(Recomendado / ~132 KB)</small>
+                                </button>
+                                <button type="button" class="chip-format-btn" data-format="image/jpeg" id="btnFmtJpg">
+                                    <span>JPG</span>
+                                    <small style="opacity: 0.85; font-size: 0.65rem;">(Universal Web)</small>
+                                </button>
+                                <button type="button" class="chip-format-btn" data-format="image/png" id="btnFmtPng">
+                                    <span>PNG</span>
+                                    <small style="opacity: 0.85; font-size: 0.65rem;">(Sin compresión)</small>
+                                </button>
+                            </div>
+                        </div>
+
+
+                        <!-- Selector de Peso Objetivo Estricto -->
+                        <div style="display: flex; gap: 10px; align-items: center; justify-content: space-between; margin-top: 8px;">
+                            <label class="form-label" for="selTargetFileSize" style="margin-bottom: 0;">
+                                <span>Peso Objetivo Estricto:</span>
+                            </label>
+                            <select id="selTargetFileSize" class="select-mini-badge" style="padding: 5px 10px; font-size: 0.78rem;">
+                                <option value="auto" selected>Automático (~132 KB)</option>
+                                <option value="150">Estricto &lt; 150 KB (Portal Web)</option>
+                                <option value="100">Ultraligero &lt; 100 KB</option>
+                                <option value="200">Ligero &lt; 200 KB</option>
+                            </select>
+                        </div>
+                        <!-- Selector de Calidad -->
+                        <div style="display: flex; gap: 10px; align-items: center; justify-content: space-between; margin-top: 10px;" id="rowQualitySelector">
+                            <label class="form-label" for="selExportQuality" style="margin-bottom: 0;">
+                                <span>Compresión / Calidad:</span>
+                            </label>
+                            <select id="selExportQuality" class="select-mini-badge" style="padding: 5px 10px; font-size: 0.78rem;">
+                                <option value="0.90" selected>90% (Excelente calidad / ~132 KB como tu muestra)</option>
+                                <option value="0.95">95% (Alta definición fotográfica)</option>
+                                <option value="1.0">100% (Máxima calidad)</option>
+                                <option value="0.80">80% (Ultraligero)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- COLUMNA 2: LIENZO EN TIEMPO REAL Y DESCARGA -->
+                <div class="workspace-column">
+                    <div class="column-header">
+                        <span class="column-badge">2. VISTA PREVIA Y ENCUADRE INTERACTIVO</span>
+                        <span id="cropResultBadge" style="font-size: 0.74rem; color: var(--ee-verde); font-weight: 700;">1914 × 1350 px</span>
+                    </div>
+
+                    <!-- Contenedor del Lienzo Interactivo -->
+                    <div class="crop-canvas-container" id="cropCanvasContainer">
+                        <canvas id="cropCanvas" width="1914" height="1350" class="crop-canvas"></canvas>
+                        <div class="crop-overlay-guides" id="cropGuides">
+                            <div></div><div></div><div></div>
+                            <div></div><div></div><div></div>
+                            <div></div><div></div><div></div>
+                        </div>
+                        <span class="crop-badge-dim" id="badgeCanvasDim">1914 × 1350 px</span>
+                        <div class="crop-drag-hint" id="cropDragHint">Arrastra con el mouse para encuadrar la fotografía</div>
+                    </div>
+
+                    <!-- Barra de Métricas en Vivo -->
+                    <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 10px; flex-wrap: wrap; gap: 8px;">
+                        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                            <span style="font-size: 0.76rem; font-weight: 700; color: var(--text);">Salida:</span>
+                            <span class="tag-province" id="tagLiveDim">1914 × 1350 px</span>
+                            <span class="badge-tag" id="tagLiveFormat" style="background: rgba(0, 137, 123, 0.15); color: #00897B; border-color: rgba(0, 137, 123, 0.3);">WEBP</span>
+                            <span id="cropEstimatedSize" style="font-size: 0.74rem; color: var(--ee-verde); font-weight: 700;">Estimado: ~132 KB</span>
+                        </div>
+                    </div>
+
+                    <!-- Botones de Acción de Descarga -->
+                    <div class="action-bar" style="margin-top: 14px;">
+                        
+                        <button type="button" class="btn-action-primary" id="btnDownloadBatchAll" style="display: none; flex: 2; height: 42px; background: linear-gradient(135deg, #0284c7, #0369a1); box-shadow: 0 3px 8px rgba(2, 132, 199, 0.35);">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            <span id="btnDownloadBatchAllLabel">Descargar Lote (1.webp, 2.webp...)</span>
+                        </button>
+                        <button type="button" class="btn-action-primary" id="btnDownloadCropped" style="flex: 2; height: 42px; background: linear-gradient(135deg, #00897B, #00695C); box-shadow: 0 3px 8px rgba(0, 137, 123, 0.35);">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            <span id="btnDownloadCroppedLabel">Descargar Foto WEBP (1914 × 1350 px)</span>
+                        </button>
+
+                        <button type="button" class="btn-action-secondary" id="btnCopyCropped" title="Copiar imagen al portapapeles">
+                            <span>Copiar Imagen</span>
+                        </button>
+                    </div>
+
+                    <!-- Ayuda de uso rápido -->
+                    <div style="margin-top: 12px; padding: 10px 14px; background: var(--card-subtle); border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 0.74rem; color: var(--muted); line-height: 1.5;">
+                        <strong style="color: var(--text);">Libertad Total de Píxeles y Formatos:</strong>
+                        <ul style="margin: 4px 0 0 18px; padding: 0;">
+                            <li><strong>1914 × 1350 px (HD Noticia)</strong>: Resolución oficial en alta definición en formato <strong>WEBP (~132 KB)</strong> para portales institucionales.</li>
+                            <li><strong>Píxeles Libres</strong>: Puedes escribir cualquier ancho o alto numérico exacto en los campos de píxeles.</li>
+                            <li><strong>Arrastre Total</strong>: Haz clic y arrastra directamente sobre la foto para encuadrar en cualquier dirección.</li>
+                            <li><strong>Formatos</strong>: Exporta en <strong>WEBP</strong> (ultraligero), <strong>JPG</strong> o <strong>PNG</strong> sin pérdida.</li>
+                        </ul>
+                    </div>
+
+                </div>
+
+            </div>
+        </article>
+
+        
+
+    
+        <!-- ============================================================== -->
+        <!-- HERRAMIENTA 6: DESCARGADOR UNIVERSAL DE VIDEO & AUDIO          -->
+        <!-- ============================================================== -->
+        <article class="tool-card download-card is-hidden" id="cardMediaDownload">
+            <div class="card-topbar">
+                <div class="card-title-group">
+                    <h2><svg class="title-ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Descargador Universal de Video & Audio</h2>
+                    <p>Descarga videos o extrae pistas de audio desde <strong>YouTube, Facebook, X/Twitter, TikTok, Instagram</strong> o enlaces directos de portales web y noticias en alta resolución o formato optimizado.</p>
+                </div>
+                <div class="topbar-actions" style="display: flex; gap: 6px; flex-wrap: wrap;">
+                    <span class="badge-tag" style="background: rgba(227, 24, 59, 0.15); color: #e3183b; border-color: rgba(227, 24, 59, 0.35);">
+                        <svg class="badge-ico" viewBox="0 0 24 24"><path d="m22 8-6 4 6 4V8Z"/><rect width="14" height="12" x="2" y="6" rx="2" ry="2"/></svg>YouTube & Shorts
+                    </span>
+                    <span class="badge-tag" style="background: rgba(0, 104, 173, 0.15); color: #0068AD; border-color: rgba(0, 104, 173, 0.35);">
+                        <svg class="badge-ico" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>Facebook Video
+                    </span>
+                    <span class="badge-tag" style="background: rgba(16, 185, 129, 0.15); color: #10b981; border-color: rgba(16, 185, 129, 0.35);">
+                        <svg class="badge-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 15 5-3-5-3v6Z"/></svg>Enlaces Directos Web
+                    </span>
+                </div>
+            </div>
+
+            <!-- WORKSPACE DE 2 COLUMNAS -->
+            <div class="workspace-grid">
+
+                <!-- COLUMNA 1: ENLACE Y AJUSTES DE DESCARGA -->
+                <div class="workspace-column">
+                    <div class="column-header">
+                        <span class="column-badge" style="border-color: #7c3aed; color: #7c3aed;">1. ENLACE Y CONFIGURACIÓN</span>
+                        <span id="mediaSourceStatus" style="font-size: 0.74rem; color: var(--muted); font-weight: 600;">YouTube, Facebook, X, TikTok, Web</span>
+                    </div>
+
+                    <!-- PASO 1: ENLACE MULTIMEDIA -->
+                    <div class="workflow-step-card" style="border-left-color: #7c3aed;">
+                        <div class="step-card-header">
+                            <div class="step-title-group">
+                                <span class="step-number-badge" style="background: #7c3aed;">1</span>
+                                <div class="step-title-text">
+                                    <h3>Enlace del Video o Noticia</h3>
+                                    <span class="step-subtitle">Pega la URL del video de redes sociales o link de noticia con video</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="media-url-wrapper" style="margin-top: 10px;">
+                            <span class="media-input-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                            </span>
+                            <input type="url" id="inputMediaUrl" class="media-url-input" placeholder="https://www.youtube.com/watch?v=... o https://fb.watch/..." autocomplete="off">
+                            <div class="media-input-actions">
+                                <button type="button" class="btn-input-action" id="btnClearMediaUrl" title="Limpiar enlace">
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                                </button>
+                                <button type="button" class="btn-input-action" id="btnPasteMediaUrl" title="Pegar del portapapeles">
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+                                    <span>Pegar</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Indicador de Plataforma Detectada en Vivo -->
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 8px;">
+                            <span class="media-platform-badge" id="badgeDetectedPlatform">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                                <span id="lblDetectedPlatform">Pega un enlace para detectar la plataforma</span>
+                            </span>
+                        </div>
+
+                        <!-- Botones de muestra rápida de enlaces oficiales -->
+                        <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px;">
+                            <span style="font-size: 0.68rem; font-weight: 700; color: var(--muted); align-self: center;">Ejemplos:</span>
+                            <button type="button" class="btn-tool btn-sample-url" data-sample="https://www.youtube.com/watch?v=dQw4w9WgXcQ" style="font-size: 0.68rem; padding: 2px 7px;">YouTube</button>
+                            <button type="button" class="btn-tool btn-sample-url" data-sample="https://www.facebook.com/watch/?v=123456789" style="font-size: 0.68rem; padding: 2px 7px;">Facebook</button>
+                            <button type="button" class="btn-tool btn-sample-url" data-sample="https://ejercitoecuatoriano.mil.ec/images/comunicados/video.mp4" style="font-size: 0.68rem; padding: 2px 7px;">Enlace Web Directo</button>
+                        </div>
+                    </div>
+
+                    <!-- PASO 2: AJUSTES DE FORMATO Y CALIDAD -->
+                    <div class="workflow-step-card" style="border-left-color: var(--ee-azul); margin-top: 10px;">
+                        <div class="step-card-header">
+                            <div class="step-title-group">
+                                <span class="step-number-badge" style="background: var(--ee-azul);">2</span>
+                                <div class="step-title-text">
+                                    <h3>Formato y Calidad Deseada</h3>
+                                    <span class="step-subtitle">Elige si deseas el video completo o extraer únicamente la pista de audio</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="media-settings-grid">
+                            <div class="media-setting-item">
+                                <label for="selMediaMode">Tipo de Descarga:</label>
+                                <select id="selMediaMode">
+                                    <option value="auto" selected>Video con Audio (MP4)</option>
+                                    <option value="audio">Solo Audio (MP3 / Extracción)</option>
+                                    <option value="mute">Video Silencioso (Sin Audio)</option>
+                                </select>
+                            </div>
+
+                            <div class="media-setting-item">
+                                <label for="selMediaQuality">Calidad de Video:</label>
+                                <select id="selMediaQuality">
+                                    <option value="1080">1080p Full HD (Máxima)</option>
+                                    <option value="720" selected>720p HD (Recomendado)</option>
+                                    <option value="480">480p SD (Ligero / Portales)</option>
+                                    <option value="360">360p Ultra Ligero (&lt; 5 MB)</option>
+                                    <option value="max">Mejor Calidad Disponible</option>
+                                </select>
+                            </div>
+
+                            <div class="media-setting-item">
+                                <label for="selAudioBitrate">Formato de Audio:</label>
+                                <select id="selAudioBitrate">
+                                    <option value="mp3" selected>MP3 (320 kbps Estéreo)</option>
+                                    <option value="m4a">M4A / AAC</option>
+                                    <option value="opus">Opus</option>
+                                    <option value="wav">WAV (Sin Pérdida)</option>
+                                </select>
+                            </div>
+
+                            <div class="media-setting-item">
+                                <label for="selExtractionEngine">Motor de Extracción:</label>
+                                <select id="selExtractionEngine">
+                                    <option value="auto" selected>Motor Inteligente Multi-Servidor</option>
+                                    <option value="cdn">Extracción Directa / CDN</option>
+                                    <option value="assisted">Pasarela Web Asistida</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Botón Principal de Descarga -->
+                        <div style="margin-top: 14px;">
+                            <button type="button" class="btn-action-primary" id="btnFetchMedia" style="width: 100%; height: 44px; font-size: 0.9rem; background: linear-gradient(135deg, #7c3aed, #5b21b6); box-shadow: 0 3px 10px rgba(124, 58, 237, 0.35);">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                                <span id="btnFetchMediaLabel">Analizar y Descargar Multimedia</span>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- COLUMNA 2: VISTA PREVIA, DESCARGA Y ACCIONES TÁCTICAS -->
+                <div class="workspace-column">
+                    <div class="column-header">
+                        <span class="column-badge" style="border-color: #10b981; color: #10b981;">2. VISTA PREVIA Y ACCIONES TÁCTICAS</span>
+                        <span id="mediaLiveBadge" style="font-size: 0.74rem; color: var(--muted); font-weight: 700;">MP4 / MP3</span>
+                    </div>
+
+                    <!-- ESTADO INICIAL / VACÍO -->
+                    <div id="mediaIdleBox" class="step-placeholder-box" style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 280px; padding: 24px; text-align: center;">
+                        <div style="width: 54px; height: 54px; border-radius: 50%; background: rgba(124, 58, 237, 0.12); color: #7c3aed; display: flex; align-items: center; justify-content: center; margin-bottom: 12px;">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                        </div>
+                        <h4 style="font-size: 0.95rem; font-weight: 800; color: var(--text); margin: 0 0 6px 0;">Listo para Extraer y Descargar</h4>
+                        <p style="font-size: 0.78rem; color: var(--muted); max-width: 380px; margin: 0 auto; line-height: 1.5;">
+                            Pega el enlace de YouTube, Facebook, X, TikTok, o de cualquier noticia institucional en la columna izquierda y presiona <strong>"Analizar y Descargar"</strong>.
+                        </p>
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 14px;">
+                            <span class="badge-tag" style="background: rgba(227, 24, 59, 0.1); color: #e3183b; font-size: 0.68rem;">YouTube</span>
+                            <span class="badge-tag" style="background: rgba(0, 104, 173, 0.1); color: #0068AD; font-size: 0.68rem;">Facebook Watch</span>
+                            <span class="badge-tag" style="background: rgba(15, 23, 42, 0.1); color: var(--text); font-size: 0.68rem;">X / Twitter</span>
+                            <span class="badge-tag" style="background: rgba(254, 44, 85, 0.1); color: #fe2c55; font-size: 0.68rem;">TikTok</span>
+                            <span class="badge-tag" style="background: rgba(16, 185, 129, 0.1); color: #10b981; font-size: 0.68rem;">Web Directo MP4</span>
+                        </div>
+                    </div>
+
+                    <!-- ESTADO DE PROGRESO / CARGA -->
+                    <div id="mediaProgressBox" class="step-placeholder-box" style="display: none; flex-direction: column; align-items: center; justify-content: center; min-height: 280px; padding: 24px; text-align: center;">
+                        <div class="spinner-pulse" style="width: 48px; height: 48px; border: 3px solid rgba(124, 58, 237, 0.2); border-top-color: #7c3aed; border-radius: 50%; animation: spin 0.8s linear infinite; margin-bottom: 14px;"></div>
+                        <h4 id="mediaProgressStep" style="font-size: 0.92rem; font-weight: 800; color: var(--text); margin: 0 0 6px 0;">Conectando con el servidor de medios...</h4>
+                        <p id="mediaProgressDetail" style="font-size: 0.76rem; color: var(--muted); margin: 0 0 12px 0;">Resolviendo enlace de alta velocidad...</p>
+                        <div style="width: 80%; height: 6px; background: var(--border); border-radius: 9999px; overflow: hidden;">
+                            <div id="mediaProgressBar" style="width: 45%; height: 100%; background: linear-gradient(90deg, #7c3aed, #a855f7); border-radius: 9999px; transition: width 0.3s ease;"></div>
+                        </div>
+                        <button type="button" class="btn-tool" id="btnCancelMediaFetch" style="margin-top: 14px; padding: 4px 12px;">Cancelar</button>
+                    </div>
+
+                    <!-- ESTADO DE RESULTADO Y DESCARGA -->
+                    <div id="mediaResultBox" style="display: none; flex-direction: column; gap: 12px;">
+                        <!-- Contenedor del Reproductor -->
+                        <div class="media-preview-container">
+                            <video id="mediaVideoPlayer" class="media-preview-video" controls playsinline style="display: none;"></video>
+                            <audio id="mediaAudioPlayer" class="media-preview-audio" controls style="display: none;"></audio>
+                        </div>
+
+                        <!-- Tarjeta de Metadatos del Archivo Obtenido -->
+                        <div style="padding: 10px 14px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-md); display: flex; flex-direction: column; gap: 4px;">
+                            <div id="mediaResultTitle" style="font-size: 0.85rem; font-weight: 800; color: var(--text); word-break: break-word;">video_descargado.mp4</div>
+                            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 4px;">
+                                <span class="badge-tag" id="mediaResultBadgePlatform" style="background: rgba(124, 58, 237, 0.15); color: #7c3aed;">Plataforma</span>
+                                <span class="badge-tag" id="mediaResultBadgeQuality" style="background: rgba(16, 185, 129, 0.15); color: #10b981;">720p HD</span>
+                                <span id="mediaResultSize" style="font-size: 0.74rem; color: var(--muted); font-weight: 600;">Archivo verificado</span>
+                            </div>
+                        </div>
+
+                        <!-- BOTONES DE ACCIÓN DE DESCARGA DIRECTA -->
+                        <div class="action-bar" style="margin-top: 2px;">
+                            <button type="button" class="btn-action-primary" id="btnDownloadMediaDirect" style="flex: 2; height: 42px; background: linear-gradient(135deg, #10b981, #059669); box-shadow: 0 3px 8px rgba(16, 185, 129, 0.35);">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                                <span id="btnDownloadMediaDirectLabel">Descargar Video MP4</span>
+                            </button>
+
+                            <button type="button" class="btn-action-secondary" id="btnCopyMediaLink" title="Copiar enlace de descarga directa">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                                <span>Copiar Enlace</span>
+                            </button>
+                        </div>
+
+                        <!-- BARRAS TÁCTICAS INSTITUCIONALES INTERCONECTADAS -->
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px;">
+                            <button type="button" class="btn-action-secondary" id="btnSendToCompressor" style="flex: 1; border-color: rgba(216, 67, 21, 0.4); color: #D84315;" title="Enviar directamente este video al Compresor para reducirlo a < 1 MB">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 8-6 4 6 4V8Z"/><rect width="14" height="12" x="2" y="6" rx="2" ry="2"/></svg>
+                                <span>Enviar a Compresor (&lt; 1 MB)</span>
+                            </button>
+
+                            <button type="button" class="btn-action-secondary" id="btnCaptureCoverFromMedia" style="flex: 1; border-color: rgba(0, 137, 123, 0.4); color: #00897B;" title="Descargar fotograma exacto a 1914 × 1350 px como portada oficial">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                                <span>Extraer Portada (1914×1350)</span>
+                            </button>
+                        </div>
+
+                        <!-- Botón para descargar otro -->
+                        <div style="text-align: center; margin-top: 4px;">
+                            <button type="button" class="btn-tool" id="btnDownloadAnotherMedia" style="padding: 4px 12px; font-size: 0.75rem;">Descargar Otro Video</button>
+                        </div>
+                    </div>
+
+                    <!-- PASARELAS DIRECTAS DE RESPALDO (WEB BRIDGES) -->
+                    <div class="media-bridges-box" id="mediaBridgesBox">
+                        <h4>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                            Pasarelas Web de Descarga Asistida (Respaldo Inmediato)
+                        </h4>
+                        <p style="font-size: 0.72rem; color: var(--muted); margin: 0 0 8px 0;">
+                            Si el video tiene restricciones de privacidad o geolocalización, haz clic en cualquiera de estas pasarelas preconfiguradas con tu enlace:
+                        </p>
+                        <div class="media-bridges-grid">
+                            <a href="https://cobalt.tools" target="_blank" rel="noopener noreferrer" class="btn-bridge" id="bridgeCobalt">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                                <span>Cobalt Web (Universal Sin Anuncios)</span>
+                            </a>
+                            <a href="https://snapsave.app" target="_blank" rel="noopener noreferrer" class="btn-bridge" id="bridgeSnapSave">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                                <span>SnapSave (Facebook HD / Reels)</span>
+                            </a>
+                            <a href="https://en.savefrom.net" target="_blank" rel="noopener noreferrer" class="btn-bridge" id="bridgeSaveFrom">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                <span>SaveFrom (YouTube)</span>
+                            </a>
+                            <a href="https://9xbuddy.com" target="_blank" rel="noopener noreferrer" class="btn-bridge" id="bridge9x">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m10 15 5-3-5-3v6Z"/></svg>
+                                <span>9xBuddy (Portales Web & Noticias)</span>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </article>
+
+    
+        <!-- ============================================================== -->
+        <!-- HERRAMIENTA 7: LIMPIADOR DE MARCA DE AGUA PDF                  -->
+        <!-- ============================================================== -->
+        <article class="tool-card pdfclean-card is-hidden" id="cardPdfClean">
+            <div class="card-topbar">
+                <div class="card-title-group">
+                    <h2><svg class="title-ico" viewBox="0 0 24 24"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><path d="m9.5 12.5 5 5"/><path d="m14.5 12.5-5 5"/></svg>Gestor de Marca de Agua PDF (Quitar / Crear)</h2>
+                    <p><strong>Elimina</strong> marcas de agua rojas/diagonales (Chasqui/Quipux) o <strong>incrusta tu propia marca de agua vectorial</strong> personalizada en documentos PDF, manteniendo 100% nítidos los textos, escudos y códigos QR.</p>
+                </div>
+                <div class="topbar-actions" style="display: flex; gap: 6px; flex-wrap: wrap;">
+                    <span class="badge-tag" style="background: rgba(2, 132, 199, 0.15); color: #0284c7; border-color: rgba(2, 132, 199, 0.35);">
+                        <svg class="badge-ico" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>100% Local y Privado
+                    </span>
+                    <span class="badge-tag" style="background: rgba(16, 185, 129, 0.15); color: #10b981; border-color: rgba(16, 185, 129, 0.35);">
+                        <svg class="badge-ico" viewBox="0 0 24 24"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>PDF Multi-Página
+                    </span>
+                </div>
+            </div>
+
+            <!-- WORKSPACE DE 2 COLUMNAS -->
+            <div class="workspace-grid">
+
+                <!-- COLUMNA 1: CARGA DE DOCUMENTO Y CONTROLES DE LIMPIEZA -->
+                <div class="workspace-column">
+                    <div class="column-header">
+                        <span class="column-badge" style="border-color: #0284c7; color: #0284c7;">1. DOCUMENTO Y AJUSTES</span>
+                        <span id="pdfCleanSourceStatus" style="font-size: 0.74rem; color: var(--muted); font-weight: 600;">PDF, PNG, JPG, WEBP</span>
+                    </div>
+
+                    <!-- Zona de carga Drag & Drop -->
+                    <div class="video-drop-zone" id="pdfCleanDropZone" style="min-height: 150px; padding: 20px;">
+                        <input type="file" id="pdfCleanFileInput" accept="application/pdf,.pdf,image/png,image/jpeg,image/webp" style="display: none;">
+                        <div class="drop-zone-icon" style="background: rgba(2, 132, 199, 0.12); color: #0284c7; width: 48px; height: 48px;">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="12" y1="18" x2="12" y2="12"></line>
+                                <polyline points="9 15 12 12 15 15"></polyline>
+                            </svg>
+                        </div>
+                        <div class="drop-zone-title">Arrastra tu documento PDF aquí</div>
+                        <div class="drop-zone-desc">Soporta oficios PDF de múltiples páginas o imágenes escaneadas</div>
+                        <button type="button" class="btn-action-secondary" id="btnSelectPdfClean" style="margin-top: 8px; border-color: rgba(2, 132, 199, 0.4); color: #0284c7;">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                            <span>Seleccionar Archivo PDF</span>
+                        </button>
+                    </div>
+
+                    <!-- Tarjeta de archivo cargado -->
+                    <div class="video-meta-card" id="pdfCleanMetaCard" style="display: none;">
+                        <div style="display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 10px;">
+                            <div style="display: flex; align-items: center; gap: 10px; overflow: hidden;">
+                                <div style="width: 38px; height: 38px; border-radius: var(--radius-sm); background: rgba(2, 132, 199, 0.14); color: #0284c7; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+                                </div>
+                                <div style="overflow: hidden;">
+                                    <div id="pdfCleanFileName" style="font-size: 0.84rem; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">documento.pdf</div>
+                                    <div id="pdfCleanFileInfo" style="font-size: 0.72rem; color: var(--muted);">0 páginas • 0 KB</div>
+                                </div>
+                            </div>
+                            <button type="button" class="btn-tool" id="btnRemovePdfClean" title="Quitar documento y cargar otro">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                                <span>Cambiar</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Selector de Operación: Quitar Marca vs Crear Marca -->
+                    <div class="pdfclean-action-tabs" role="tablist" aria-label="Modo de operación PDF">
+                        <button type="button" class="btn-pdf-action-tab is-active" id="btnModeRemoveWm">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>
+                            <span>Quitar Marca de Agua</span>
+                        </button>
+                        <button type="button" class="btn-pdf-action-tab tab-add-wm" id="btnModeAddWm">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                            <span>Crear Marca de Agua</span>
+                        </button>
+                    </div>
+
+                    <!-- PANEL A: QUITAR MARCA DE AGUA -->
+                    <div id="panelRemoveWatermark">
+                    <!-- PASO 1: MODO Y SENSIBILIDAD DE LIMPIEZA -->
+                    <div class="workflow-step-card" style="border-left-color: #0284c7; margin-top: 10px;">
+                        <div class="step-card-header">
+                            <div class="step-title-group">
+                                <span class="step-number-badge" style="background: #0284c7;">1</span>
+                                <div class="step-title-text">
+                                    <h3>Filtro Inteligente de Marca de Agua</h3>
+                                    <span class="step-subtitle">Detecta y elimina letras rojas/rosadas sin afectar texto ni escudos</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="media-settings-grid" style="grid-template-columns: 1fr;">
+                            <div class="media-setting-item">
+                                <label for="selPdfCleanEngine">Motor de Limpieza:</label>
+                                <select id="selPdfCleanEngine">
+                                    <option value="vector" selected>Vectorial Original (Sin pixelado — Mantiene textos vectoriales 100% nítidos)</option>
+                                    <option value="raster">Escaneado / Píxeles Ultra HD (Solo para PDFs escaneados o imágenes)</option>
+                                </select>
+                            </div>
+                            <div class="media-setting-item" id="rowPdfCleanMode">
+                                <label for="selPdfCleanMode">Modo de Eliminación (Píxeles):</label>
+                                <select id="selPdfCleanMode">
+                                    <option value="red-chasqui" selected>Marca de Agua Roja / Rosada (Chasqui / Quipux - Recomendado)</option>
+                                    <option value="all-light">Cualquier Marca de Agua Clara (Roja, Gris o Azul Claro)</option>
+                                    <option value="bw-clean">Documento Nítido Blanco y Negro (Sin Marcas)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div id="pdfCleanVectorInfo" style="margin-top: 10px; padding: 9px 12px; border-radius: var(--radius-sm); background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); font-size: 0.74rem; color: var(--text); line-height: 1.45;">
+                            <strong style="color: #10b981;">Modo Vectorial Activo:</strong> Elimina quirúrgicamente la capa/imagen de marca de agua directamente dentro de la estructura interna del PDF. <strong>Los textos siguen siendo 100% vectoriales, seleccionables y sin ningún pixelado al hacer zoom.</strong>
+                        </div>
+
+                        <!-- Controles solo para Modo Escaneado/Píxeles -->
+                        <div id="pdfCleanRasterControls" style="display: none;">
+                        <!-- Slider de sensibilidad -->
+                        <div class="crop-slider-control" style="margin-top: 12px;">
+                            <div class="crop-slider-header">
+                                <span class="crop-slider-label">Sensibilidad de Limpieza:</span>
+                                <span class="crop-slider-val" id="valPdfCleanSens">65%</span>
+                            </div>
+                            <input type="range" id="rangePdfCleanSens" class="crop-range-input" min="15" max="100" value="65" step="1">
+                            <div style="display: flex; justify-content: space-between; font-size: 0.66rem; color: var(--muted); margin-top: 2px;">
+                                <span>Suave (conserva tonos claros)</span>
+                                <span>Agresiva (borra marcas oscuras)</span>
+                            </div>
+                        </div>
+
+                        <!-- Protección de escudos a color -->
+                        <div style="margin-top: 12px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+                            <label class="check-setting" style="font-size: 0.78rem; font-weight: 600; cursor: pointer;">
+                                <input type="checkbox" id="chkProtectLogos" checked>
+                                <span>Proteger escudos, sellos y enlaces a color</span>
+                            </label>
+                            <button type="button" class="btn-tool" id="btnResetPdfCleanSettings" style="font-size: 0.7rem; padding: 3px 8px;">Valores Óptimos</button>
+                        </div>
+                        </div>
+                    </div>
+                    </div>
+
+                    <!-- PANEL B: CREAR E INCRUSTAR MARCA DE AGUA PERSONALIZADA -->
+                    <div id="panelAddWatermark" style="display: none;">
+                        <div class="workflow-step-card" style="border-left-color: var(--ee-rojo); margin-top: 10px;">
+                            <div class="step-card-header">
+                                <div class="step-title-group">
+                                    <span class="step-number-badge" style="background: var(--ee-rojo);">1</span>
+                                    <div class="step-title-text">
+                                        <h3>Texto y Estilo de tu Marca de Agua</h3>
+                                        <span class="step-subtitle">Se incrusta en formato vectorial 100% nítido sobre todas las páginas</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="media-settings-grid" style="grid-template-columns: 1fr; margin-top: 10px;">
+                                <div class="media-setting-item">
+                                    <label for="inputWmLine1">Texto Principal (Nombre / Entidad / Sello):</label>
+                                    <input type="text" id="inputWmLine1" class="wm-text-input" value="EJÉRCITO ECUATORIANO" placeholder="Ej: Mayor Juan Pérez / CONFIDENCIAL" autocomplete="off">
+                                </div>
+
+                                <div class="media-setting-item">
+                                    <div style="display: flex; align-items: center; justify-content: space-between;">
+                                        <label for="inputWmLine2" style="margin: 0;">Segunda Línea (Fecha / Cargo — Opcional):</label>
+                                        <button type="button" class="btn-tool" id="btnWmTodayDate" style="font-size: 0.68rem; padding: 2px 7px;">Insertar Fecha de Hoy</button>
+                                    </div>
+                                    <input type="text" id="inputWmLine2" class="wm-text-input" value="" placeholder="Ej: 2026-12-19 o Comunicación Social" autocomplete="off">
+                                </div>
+
+                                <div class="media-setting-item">
+                                    <label for="selWmLayout">Distribución en la Hoja:</label>
+                                    <select id="selWmLayout">
+                                        <option value="tiled" selected>Mosaico Diagonal Repetido (Estilo Chasqui / Institucional)</option>
+                                        <option value="center">Sello Diagonal Central Grande (Una marca al centro)</option>
+                                    </select>
+                                </div>
+
+                                <div class="media-setting-item">
+                                    <label>Color de la Marca de Agua:</label>
+                                    <div class="wm-color-row">
+                                        <input type="color" id="inputWmColor" value="#CF0A2C" style="width: 36px; height: 30px; border: 1px solid var(--border); border-radius: 4px; background: var(--card); cursor: pointer; padding: 2px;">
+                                        <button type="button" class="wm-color-swatch is-active" data-wm-color="#CF0A2C" style="background: #CF0A2C;" title="Rojo Institucional"></button>
+                                        <button type="button" class="wm-color-swatch" data-wm-color="#64748b" style="background: #64748b;" title="Gris Táctico"></button>
+                                        <button type="button" class="wm-color-swatch" data-wm-color="#0068AD" style="background: #0068AD;" title="Azul Institucional"></button>
+                                        <button type="button" class="wm-color-swatch" data-wm-color="#0f172a" style="background: #0f172a;" title="Negro Grafito"></button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="filters-grid-row" style="margin-top: 12px; grid-template-columns: repeat(2, 1fr);">
+                                <div class="crop-slider-control">
+                                    <div class="crop-slider-header" style="font-size: 0.7rem;">
+                                        <span>Opacidad:</span>
+                                        <span id="valWmOpacity">14%</span>
+                                    </div>
+                                    <input type="range" id="rangeWmOpacity" class="crop-range-input" min="5" max="60" value="14" step="1">
+                                </div>
+                                <div class="crop-slider-control">
+                                    <div class="crop-slider-header" style="font-size: 0.7rem;">
+                                        <span>Tamaño:</span>
+                                        <span id="valWmSize">10 pt</span>
+                                    </div>
+                                    <input type="range" id="rangeWmSize" class="crop-range-input" min="8" max="48" value="10" step="1">
+                                </div>
+                                <div class="crop-slider-control">
+                                    <div class="crop-slider-header" style="font-size: 0.7rem;">
+                                        <span>Ángulo:</span>
+                                        <span id="valWmAngle">38°</span>
+                                    </div>
+                                    <input type="range" id="rangeWmAngle" class="crop-range-input" min="-60" max="60" value="38" step="1">
+                                </div>
+                                <div class="crop-slider-control">
+                                    <div class="crop-slider-header" style="font-size: 0.7rem;">
+                                        <span>Separación:</span>
+                                        <span id="valWmSpacing">100%</span>
+                                    </div>
+                                    <input type="range" id="rangeWmSpacing" class="crop-range-input" min="75" max="180" value="100" step="5">
+                                </div>
+                            </div>
+
+                            <div style="margin-top: 12px;">
+                                <label class="check-setting" style="font-size: 0.76rem; font-weight: 600; cursor: pointer;">
+                                    <input type="checkbox" id="chkWmCleanBefore">
+                                    <span>Limpiar marca de agua anterior antes de aplicar la nueva</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PASO 2: CALIDAD Y EXPORTACIÓN -->
+                    <div class="workflow-step-card" style="border-left-color: #10b981; margin-top: 10px;">
+                        <div class="step-card-header">
+                            <div class="step-title-group">
+                                <span class="step-number-badge" style="background: #10b981;">2</span>
+                                <div class="step-title-text">
+                                    <h3>Calidad y Descarga del Documento Limpio</h3>
+                                    <span class="step-subtitle">Exporta todas las páginas del documento en formato PDF listo para compartir</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="media-settings-grid" id="rowPdfCleanDpi" style="grid-template-columns: 1fr; display: none;">
+                            <div class="media-setting-item">
+                                <label for="selPdfCleanDpi">Resolución de Salida (Modo Escaneado):</label>
+                                <select id="selPdfCleanDpi">
+                                    <option value="2.5">Alta Definición (250 DPI)</option>
+                                    <option value="3.2" selected>Ultra HD Sin Pérdida (300+ DPI - Recomendado)</option>
+                                    <option value="1.8">Ligero Web (180 DPI)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Barra de progreso de exportación -->
+                        <div class="pdfclean-progress-wrap" id="pdfCleanProgressWrap">
+                            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; font-weight: 700;">
+                                <span id="pdfCleanProgressText" style="color: var(--text);">Procesando página 1 de 2...</span>
+                                <span id="pdfCleanProgressPct" style="color: #0284c7;">0%</span>
+                            </div>
+                            <div class="pdfclean-progress-track">
+                                <div class="pdfclean-progress-fill" id="pdfCleanProgressFill"></div>
+                            </div>
+                        </div>
+
+                        <!-- Botones de descarga -->
+                        <div class="action-bar" style="margin-top: 14px;">
+                            <button type="button" class="btn-action-primary" id="btnExportCleanPdf" disabled style="flex: 2; height: 44px; font-size: 0.88rem; background: linear-gradient(135deg, #0284c7, #0369a1); box-shadow: 0 3px 10px rgba(2, 132, 199, 0.35);">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                                <span id="btnExportCleanPdfLabel">Descargar PDF Sin Marca de Agua</span>
+                            </button>
+
+                            <button type="button" class="btn-action-secondary" id="btnExportCleanPagePng" disabled title="Descargar solo la página visible en formato imagen PNG">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                                <span>PNG</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- COLUMNA 2: VISTA PREVIA EN VIVO Y COMPARADOR ANTES / DESPUÉS -->
+                <div class="workspace-column">
+                    <div class="column-header">
+                        <span class="column-badge" style="border-color: #10b981; color: #10b981;">2. VISTA PREVIA EN TIEMPO REAL</span>
+                        <span id="pdfCleanLiveStatus" style="font-size: 0.74rem; color: var(--muted); font-weight: 700;">Esperando documento</span>
+                    </div>
+
+                    <!-- Barra de navegación de páginas y comparador -->
+                    <div class="pdfclean-preview-toolbar" id="pdfCleanToolbar" style="display: none;">
+                        <div class="pdfclean-page-nav">
+                            <button type="button" class="btn-tool" id="btnPdfPrevPage" title="Página anterior">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
+                                <span>Anterior</span>
+                            </button>
+                            <span class="pdfclean-page-label" id="lblPdfPageCounter">Página 1 de 1</span>
+                            <button type="button" class="btn-tool" id="btnPdfNextPage" title="Página siguiente">
+                                <span>Siguiente</span>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+                            </button>
+                        </div>
+
+                        <div class="pdfclean-compare-group" role="group" aria-label="Comparar original y limpio">
+                            <button type="button" class="btn-compare-mode is-active" id="btnViewCleaned">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Sin Marca</span>
+                            </button>
+                            <button type="button" class="btn-compare-mode" id="btnViewOriginal">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                                <span>Original</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Estado vacío -->
+                    <div id="pdfCleanIdleBox" class="step-placeholder-box" style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 420px; padding: 24px; text-align: center;">
+                        <div style="width: 56px; height: 56px; border-radius: 50%; background: rgba(2, 132, 199, 0.12); color: #0284c7; display: flex; align-items: center; justify-content: center; margin-bottom: 12px;">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <path d="m9.5 12.5 5 5"></path>
+                                <path d="m14.5 12.5-5 5"></path>
+                            </svg>
+                        </div>
+                        <h4 style="font-size: 0.96rem; font-weight: 800; color: var(--text); margin: 0 0 6px 0;">Vista Previa del Documento Limpio</h4>
+                        <p style="font-size: 0.78rem; color: var(--muted); max-width: 390px; margin: 0 auto; line-height: 1.55;">
+                            Carga cualquier oficio o documento PDF en la columna izquierda. El sistema eliminará automáticamente las marcas de agua rojas diagonales y podrás comparar el <strong>Antes y Después</strong> página por página antes de descargar.
+                        </p>
+                    </div>
+
+                    <!-- Lienzo de vista previa -->
+                    <div class="pdfclean-canvas-stage" id="pdfCleanStage" style="display: none;">
+                        <canvas id="pdfCleanCanvas" class="pdfclean-canvas"></canvas>
+                    </div>
+
+                    <!-- Barra de métricas de limpieza -->
+                    <div class="pdfclean-stats-bar" id="pdfCleanStatsBar" style="display: none;">
+                        <span style="color: var(--muted); font-weight: 600;">Resultado en esta página:</span>
+                        <span id="lblPdfCleanedPixels" style="color: #10b981; font-weight: 800;">0 píxeles de marca eliminados</span>
+                    </div>
+                </div>
+
+            </div>
+        </article>
+
+    </main>
+
+    <!-- NOTIFICACIÓN TOAST -->
+    <div class="toast" id="toast">
+        <span id="toastIcon"></span>
+        <span id="toastMsg">¡Notificación!</span>
+    </div>
+
+    <span id="liveStatus" class="sr-only" role="status" aria-live="polite"></span>
+
+    
+
+
+    
+
+    <!-- Script Principal de la Plataforma Institucional -->
+    <script src="js/app.js?v=2.7.0"></script>
+</body>
+
+</html>

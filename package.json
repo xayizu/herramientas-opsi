@@ -1,0 +1,7 @@
+{
+  "name": "traductor-fuente-matematica",
+  "version": "1.0.0",
+  "scripts": {
+    "deploy": "npx wrangler pages deploy . --project-name=herramientas-opsic"
+  }
+}

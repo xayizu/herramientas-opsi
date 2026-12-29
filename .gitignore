@@ -1,0 +1,13 @@
+# Variables de entorno y credenciales (NUNCA subir a GitHub)
+.env
+.env.*
+*.bak
+
+# Caché de Cloudflare Wrangler y dependencias
+.wrangler/
+node_modules/
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,13 +1,13 @@
 {
   "name": "Sistema de Comunicación Social | Ejército Ecuatoriano",
   "short_name": "OPSIC Militar",
-  "description": "Plataforma institucional de publicación web en Joomla SP Page Builder, formateo de boletines, compresión y redimensionamiento pro de medios.",
+  "description": "Plataforma institucional de Comunicación Social del Ejército Ecuatoriano: Publicador Joomla, Boletines, Estudio de Mapa 3D del Ecuador, Redimensionador Pro, Video <1MB y Gestor PDF.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#0b121e",
-  "theme_color": "#0b121e",
+  "background_color": "#f3f4f6",
+  "theme_color": "#CF0A2C",
   "icons": [
     {
       "src": "icons/icon-192.png",

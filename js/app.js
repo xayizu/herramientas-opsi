@@ -16,7 +16,15 @@
             const STYLES_CONFIG = {
                 'bold-italic': { upper: 119847, lower: 119841, digit: 120734 },
                 'bold-sans': { upper: 120211, lower: 120205, digit: 120764 },
-                'mono': { upper: 120367, lower: 120361, digit: 120774 }
+                'mono': { upper: 120367, lower: 120361, digit: 120774 },
+                'bold-serif': { upper: 119743, lower: 119737, digit: 120734 },
+                'italic-serif': { upper: 119795, lower: 119789, digit: null, italicH: true }
+            };
+
+            const SMALL_CAPS_MAP = {
+                a: 'ᴀ', b: 'ʙ', c: 'ᴄ', d: 'ᴅ', e: 'ᴇ', f: 'ꜰ', g: 'ɢ', h: 'ʜ', i: 'ɪ',
+                j: 'ᴊ', k: 'ᴋ', l: 'ʟ', m: 'ᴍ', n: 'ɴ', o: 'ᴏ', p: 'ᴘ', q: 'ǫ', r: 'ʀ',
+                s: 'ꜱ', t: 'ᴛ', u: 'ᴜ', v: 'ᴠ', w: 'ᴡ', x: 'x', y: 'ʏ', z: 'ᴢ'
             };
 
             const UNICODE_TO_NORMAL = (function () {
@@ -55,6 +63,20 @@
             })();
 
             function convertToStyledUnicode(text, style = 'bold-italic') {
+                if (style === 'strikethrough' || style === 'underline') {
+                    const mark = style === 'strikethrough' ? '\u0336' : '\u0332';
+                    return [...text].map(ch => (/\s/.test(ch) ? ch : ch + mark)).join('');
+                }
+                if (style === 'small-caps') {
+                    let sc = '';
+                    for (const char of text) {
+                        const [baseChar, accent] = ACCENTS[char] || [char, ''];
+                        const lower = baseChar.toLowerCase();
+                        sc += (SMALL_CAPS_MAP[lower] || baseChar) + accent;
+                    }
+                    return sc;
+                }
+
                 let result = '';
                 const cfg = STYLES_CONFIG[style] || STYLES_CONFIG['bold-italic'];
 
@@ -63,7 +85,9 @@
                     const code = baseChar.charCodeAt(0);
                     let styledChar = baseChar;
 
-                    if (code >= 65 && code <= 90) {
+                    if (cfg.italicH && baseChar === 'h') {
+                        styledChar = 'ℎ';
+                    } else if (code >= 65 && code <= 90) {
                         styledChar = String.fromCodePoint(code + cfg.upper);
                     } else if (code >= 97 && code <= 122) {
                         styledChar = String.fromCodePoint(code + cfg.lower);
@@ -154,7 +178,7 @@
                     if (labelEl) labelEl.textContent = '¡Copiado!';
                     button.classList.add('is-success');
                     if (liveEl) liveEl.textContent = successMsg;
-                    showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#10b981"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>', successMsg);
+                    showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#42783C"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>', successMsg);
                     setTimeout(() => {
                         if (labelEl) labelEl.textContent = defaultLabel;
                         button.classList.remove('is-success');
@@ -187,6 +211,10 @@
             const cardMediaDownload = document.getElementById('cardMediaDownload');
             const tabPdfClean = document.getElementById('tabPdfClean');
             const cardPdfClean = document.getElementById('cardPdfClean');
+            const tabMapStudio = document.getElementById('tabMapStudio');
+            const cardMapStudio = document.getElementById('cardMapStudio');
+            const mapStudioFrame = document.getElementById('mapStudioFrame');
+            const toolsWrapperEl = document.querySelector('.tools-wrapper');
 
             // Referencias para drawer, pills y modal
             const btnHamburger = document.getElementById('btnHamburger');
@@ -207,17 +235,29 @@
                 video: document.getElementById('drawerNavVideo'),
                 image: document.getElementById('drawerNavImage'),
                 media: document.getElementById('drawerNavMedia'),
-                pdfclean: document.getElementById('drawerNavPdfClean')
+                pdfclean: document.getElementById('drawerNavPdfClean'),
+                mapstudio: document.getElementById('drawerNavMapStudio')
             };
+
+            let releaseDrawerTrap = null;
+            let releaseShortcutsTrap = null;
 
             function openDrawer() {
                 drawerOverlay.classList.add('is-open');
                 drawerOverlay.setAttribute('aria-hidden', 'false');
+                if (window.OPSIC && window.OPSIC.utils) {
+                    if (releaseDrawerTrap) releaseDrawerTrap();
+                    releaseDrawerTrap = window.OPSIC.utils.activateFocusTrap(document.getElementById('appDrawer'));
+                }
             }
 
             function closeDrawer() {
                 drawerOverlay.classList.remove('is-open');
                 drawerOverlay.setAttribute('aria-hidden', 'true');
+                if (releaseDrawerTrap) {
+                    releaseDrawerTrap();
+                    releaseDrawerTrap = null;
+                }
             }
 
             function toggleDrawer() {
@@ -232,11 +272,19 @@
                 closeDrawer();
                 shortcutsModal.classList.add('is-open');
                 shortcutsModal.setAttribute('aria-hidden', 'false');
+                if (window.OPSIC && window.OPSIC.utils) {
+                    if (releaseShortcutsTrap) releaseShortcutsTrap();
+                    releaseShortcutsTrap = window.OPSIC.utils.activateFocusTrap(shortcutsModal.querySelector('.modal-card'));
+                }
             }
 
             function closeShortcutsModal() {
                 shortcutsModal.classList.remove('is-open');
                 shortcutsModal.setAttribute('aria-hidden', 'true');
+                if (releaseShortcutsTrap) {
+                    releaseShortcutsTrap();
+                    releaseShortcutsTrap = null;
+                }
             }
 
             if (btnHamburger) btnHamburger.addEventListener('click', toggleDrawer);
@@ -273,7 +321,9 @@
                 }
             });
 
-            function switchTool(toolName) {
+            function switchTool(toolName, opts = {}) {
+                const silent = !!(opts && opts.silent);
+                const normalizedTool = (toolName === 'download') ? 'media' : toolName;
                 cardJoomla.classList.add('is-hidden');
                 cardHtmlNews.classList.add('is-hidden');
                 cardBoldItalic.classList.add('is-hidden');
@@ -281,6 +331,7 @@
                 cardImageCrop.classList.add('is-hidden');
                 if (cardMediaDownload) cardMediaDownload.classList.add('is-hidden');
                 if (cardPdfClean) cardPdfClean.classList.add('is-hidden');
+                if (cardMapStudio) cardMapStudio.classList.add('is-hidden');
 
                 tabJoomla.classList.remove('is-active');
                 tabHtmlNews.classList.remove('is-active');
@@ -289,59 +340,91 @@
                 tabImageCrop.classList.remove('is-active');
                 if (tabMediaDownload) tabMediaDownload.classList.remove('is-active');
                 if (tabPdfClean) tabPdfClean.classList.remove('is-active');
+                if (tabMapStudio) tabMapStudio.classList.remove('is-active');
+
+                if (toolsWrapperEl) {
+                    toolsWrapperEl.classList.toggle('is-mapstudio-wide', normalizedTool === 'mapstudio');
+                }
+                if (normalizedTool !== 'mapstudio' && mapStudioFrame && mapStudioFrame.contentWindow && mapStudioFrame.getAttribute('src')) {
+                    try { mapStudioFrame.contentWindow.postMessage({ type: 'opsic:pause' }, '*'); } catch (_) {}
+                }
 
                 // Actualizar selección en drawer
                 Object.values(drawerNavItems).forEach(item => {
                     if (item) item.classList.remove('is-active');
                 });
 
-                if (toolName === 'joomla') {
+                if (normalizedTool === 'joomla') {
                     cardJoomla.classList.remove('is-hidden');
                     tabJoomla.classList.add('is-active');
                     if (drawerNavItems.joomla) drawerNavItems.joomla.classList.add('is-active');
                     if (activeToolPillText) activeToolPillText.textContent = 'Publicador Web Joomla';
-                    showToast('<svg class="tab-ico" viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>', 'Ventana: Publicador Web Joomla (SP Page Builder)');
-                } else if (toolName === 'html') {
+                    if (!silent) showToast('<svg class="tab-ico" viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>', 'Ventana: Publicador Web Joomla (SP Page Builder)');
+                } else if (normalizedTool === 'html') {
                     cardHtmlNews.classList.remove('is-hidden');
                     tabHtmlNews.classList.add('is-active');
                     if (drawerNavItems.html) drawerNavItems.html.classList.add('is-active');
                     if (activeToolPillText) activeToolPillText.textContent = 'Formateador de Boletines';
-                    showToast('<svg class="tab-ico" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>', 'Ventana: Formateador Rápido de Boletines');
-                } else if (toolName === 'bold') {
+                    if (!silent) showToast('<svg class="tab-ico" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>', 'Ventana: Formateador Rápido de Boletines');
+                } else if (normalizedTool === 'bold') {
                     cardBoldItalic.classList.remove('is-hidden');
                     tabBoldItalic.classList.add('is-active');
                     if (drawerNavItems.bold) drawerNavItems.bold.classList.add('is-active');
                     if (activeToolPillText) activeToolPillText.textContent = 'Transformador Bold Italic';
-                    showToast('<svg class="tab-ico" viewBox="0 0 24 24"><path d="M6 4h8a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z"/><path d="M6 12h9a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z"/></svg>', 'Ventana: Transformador Bold Italic');
-                } else if (toolName === 'video') {
+                    if (!silent) showToast('<svg class="tab-ico" viewBox="0 0 24 24"><path d="M6 4h8a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z"/><path d="M6 12h9a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z"/></svg>', 'Ventana: Transformador Bold Italic');
+                } else if (normalizedTool === 'video') {
                     cardVideoCompress.classList.remove('is-hidden');
                     tabVideoCompress.classList.add('is-active');
                     if (drawerNavItems.video) drawerNavItems.video.classList.add('is-active');
                     if (activeToolPillText) activeToolPillText.textContent = 'Compresor de Video < 1MB';
-                    showToast('<svg class="tab-ico" viewBox="0 0 24 24"><path d="m22 8-6 4 6 4V8Z"/><rect width="14" height="12" x="2" y="6" rx="2" ry="2"/></svg>', 'Ventana: Compresor de Video (< 1 MB)');
-                } else if (toolName === 'image') {
+                    if (!silent) showToast('<svg class="tab-ico" viewBox="0 0 24 24"><path d="m22 8-6 4 6 4V8Z"/><rect width="14" height="12" x="2" y="6" rx="2" ry="2"/></svg>', 'Ventana: Compresor de Video (< 1 MB)');
+                } else if (normalizedTool === 'image') {
                     cardImageCrop.classList.remove('is-hidden');
                     tabImageCrop.classList.add('is-active');
                     if (drawerNavItems.image) drawerNavItems.image.classList.add('is-active');
                     if (activeToolPillText) activeToolPillText.textContent = 'Redimensionador Pro';
-                    showToast('<svg class="tab-ico" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>', 'Ventana: Redimensionador y Encuadre Pro');
-                    if (typeof renderCropCanvas === 'function') restoreDraftsIfAny();
-            renderCropCanvas();
-            if (window.lucide && typeof lucide.createIcons === 'function') lucide.createIcons();
-                } else if (toolName === 'media' || toolName === 'download') {
+                    if (!silent) showToast('<svg class="tab-ico" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>', 'Ventana: Redimensionador y Encuadre Pro');
+                    renderCropCanvas();
+                } else if (normalizedTool === 'media') {
                     if (cardMediaDownload) cardMediaDownload.classList.remove('is-hidden');
                     if (tabMediaDownload) tabMediaDownload.classList.add('is-active');
                     if (drawerNavItems.media) drawerNavItems.media.classList.add('is-active');
                     if (activeToolPillText) activeToolPillText.textContent = 'Descargador de Video';
-                    showToast('<svg class="tab-ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>', 'Ventana: Descargador Universal de Video & Audio');
-                    if (inputMediaUrl) inputMediaUrl.focus();
-                } else if (toolName === 'pdfclean') {
+                    if (!silent) showToast('<svg class="tab-ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>', 'Ventana: Descargador Universal de Video & Audio');
+                    if (inputMediaUrl && !silent) inputMediaUrl.focus();
+                } else if (normalizedTool === 'pdfclean') {
                     if (cardPdfClean) cardPdfClean.classList.remove('is-hidden');
                     if (tabPdfClean) tabPdfClean.classList.add('is-active');
                     if (drawerNavItems.pdfclean) drawerNavItems.pdfclean.classList.add('is-active');
-                    if (activeToolPillText) activeToolPillText.textContent = 'Limpiador PDF';
-                    showToast('<svg class="tab-ico" viewBox="0 0 24 24"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><path d="m9.5 12.5 5 5"/><path d="m14.5 12.5-5 5"/></svg>', 'Ventana: Limpiador de Marca de Agua PDF');
+                    if (activeToolPillText) activeToolPillText.textContent = 'Gestor PDF';
+                    if (!silent) showToast('<svg class="tab-ico" viewBox="0 0 24 24"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><path d="m9.5 12.5 5 5"/><path d="m14.5 12.5-5 5"/></svg>', 'Ventana: Gestor de Marca de Agua PDF');
+                    if (window.OPSIC && window.OPSIC.utils) {
+                        window.OPSIC.utils.ensurePdfLibs().catch(() => {});
+                    }
+                } else if (normalizedTool === 'mapstudio') {
+                    if (cardMapStudio) cardMapStudio.classList.remove('is-hidden');
+                    if (tabMapStudio) tabMapStudio.classList.add('is-active');
+                    if (drawerNavItems.mapstudio) drawerNavItems.mapstudio.classList.add('is-active');
+                    if (activeToolPillText) activeToolPillText.textContent = 'Estudio de Mapa 3D';
+                    if (mapStudioFrame && !mapStudioFrame.getAttribute('src') && mapStudioFrame.dataset.src) {
+                        mapStudioFrame.setAttribute('src', mapStudioFrame.dataset.src);
+                    }
+                    if (!silent) showToast('<svg class="tab-ico" viewBox="0 0 24 24"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>', 'Ventana: Estudio de Mapa 3D del Ecuador');
                 }
+
+                document.querySelectorAll('.tab-btn').forEach(btn => {
+                    btn.setAttribute('aria-pressed', btn.classList.contains('is-active') ? 'true' : 'false');
+                });
+                const activeTab = document.querySelector('.tab-btn.is-active');
+                if (activeTab && activeTab.scrollIntoView) activeTab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+
+                if (window.OPSIC && window.OPSIC.storage) {
+                    window.OPSIC.storage.saveLastTool(normalizedTool);
+                }
+                if (!opts.skipHash && location.hash !== '#' + normalizedTool) {
+                    try { history.replaceState(null, '', '#' + normalizedTool); } catch (_) {}
+                }
+                document.dispatchEvent(new CustomEvent('opsic:tool-switched', { detail: { tool: normalizedTool } }));
             }
 
             tabJoomla.addEventListener('click', () => switchTool('joomla'));
@@ -351,6 +434,7 @@
             tabImageCrop.addEventListener('click', () => switchTool('image'));
             if (tabMediaDownload) tabMediaDownload.addEventListener('click', () => switchTool('media'));
             if (tabPdfClean) tabPdfClean.addEventListener('click', () => switchTool('pdfclean'));
+            if (tabMapStudio) tabMapStudio.addEventListener('click', () => switchTool('mapstudio'));
 
             // ==============================================================
             // 3. TEMA CLARO / GRIS TÁCTICO NOCHE
@@ -368,21 +452,23 @@
                 if (theme === 'oled') {
                     themeIcon.innerHTML = OLED_PATH;
                     themeToggle.setAttribute('aria-label', 'Modo Negro OLED Militar activo');
-                    themeToggle.title = 'Modo Negro OLED Militar (Clic para cambiar a Día)';
+                    themeToggle.dataset.tip = 'Tema: negro OLED';
                 } else if (theme === 'dark') {
                     themeIcon.innerHTML = SUN_PATH;
                     themeToggle.setAttribute('aria-label', 'Modo Gris Táctico Noche activo');
-                    themeToggle.title = 'Modo Gris Táctico Noche (Clic para cambiar a OLED)';
+                    themeToggle.dataset.tip = 'Tema: gris táctico';
                 } else {
                     themeIcon.innerHTML = MOON_PATH;
                     themeToggle.setAttribute('aria-label', 'Modo Día Claro activo');
-                    themeToggle.title = 'Modo Día Claro (Clic para cambiar a Gris Táctico)';
+                    themeToggle.dataset.tip = 'Tema: día';
                 }
-                localStorage.setItem('opsic_theme', theme);
+                try { localStorage.setItem('opsic_theme_v3', theme); } catch (e) { }
             }
 
             // Inicialización inmediata del tema al arrancar
-            const savedTheme = localStorage.getItem('opsic_theme') || 'dark';
+            // v3: la línea gráfica del sitio usa superficies claras; el tema se elige de nuevo una sola vez
+            let savedTheme = 'light';
+            try { savedTheme = localStorage.getItem('opsic_theme_v3') || 'light'; } catch (e) { }
             setTheme(savedTheme);
 
             themeToggle.addEventListener('click', () => {
@@ -400,7 +486,7 @@
                     toastMsg = 'Modo Día Claro activado';
                 }
                 setTheme(next);
-                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#38bdf8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>', toastMsg);
+                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#0068AD"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>', toastMsg);
             });
 
             // ==============================================================
@@ -550,7 +636,7 @@
                 if (!code) return '';
                 const escapeHtml = str => str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
                 let safe = escapeHtml(code);
-                safe = safe.replace(/(&lt;\/?)(link|div|p|ul|li|strong|script)(&gt;|\s)/g, '<span class="token-tag">&lt;<span class="token-tagname">$1$2</span>$3</span>')
+                safe = safe.replace(/(&lt;\/?)(link|div|p|ul|li|strong|script)(&gt;|\s)/g, '<span class="token-tag">$1</span><span class="token-tagname">$2</span>$3')
                     .replace(/&lt;&lt;/g, '&lt;')
                     .replace(/&gt;&gt;/g, '&gt;');
                 safe = safe.replace(/(data-ee="[^"]*")/g, '<span class="token-attr">$1</span>')
@@ -624,7 +710,7 @@
 
                 textareaEl.value = text;
                 if (typeof callback === 'function') callback();
-                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#38bdf8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>', `Provincia: ${tag}`);
+                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#0068AD"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>', `Provincia: ${tag}`);
                 textareaEl.focus();
             }
 
@@ -678,17 +764,25 @@
                     .map(line => line.trim() ? '    ' + line : '')
                     .join('\n');
 
+                // Escapar metadatos HTML para evitar ruptura de etiquetas en Joomla SP Page Builder
+                const esc = (window.OPSIC && window.OPSIC.utils) ? window.OPSIC.utils.escapeHtml : (s => String(s || ''));
+                const safeTitulo = esc(titulo);
+                const safeFecha = esc(fecha);
+                const safeResumen = esc(resumen);
+                const safeVolver = esc(volver || 'https://ejercitoecuatoriano.mil.ec/index.php/galeria/noticias');
+                const safeCarpeta = esc(carpeta);
+
                 // Ensamblar la plantilla exacta de Joomla SP Page Builder
                 rawJoomlaCode = `<link rel="stylesheet" href="/media/ee-noticias/noticia.css?v=1.3.1">
 
 <div id="ee-noticia">
 
 <div style="display:none">
-  <div data-ee="titulo">${titulo}</div>
-  <div data-ee="fecha">${fecha}</div>
-  <div data-ee="resumen">${resumen}</div>
-  <div data-ee="volver">${volver || 'https://ejercitoecuatoriano.mil.ec/index.php/galeria/noticias'}</div>
-  <div data-ee="carpeta">${carpeta}</div>
+  <div data-ee="titulo">${safeTitulo}</div>
+  <div data-ee="fecha">${safeFecha}</div>
+  <div data-ee="resumen">${safeResumen}</div>
+  <div data-ee="volver">${safeVolver}</div>
+  <div data-ee="carpeta">${safeCarpeta}</div>
 </div>
 
   <div data-ee="cuerpo">
@@ -716,6 +810,21 @@ ${indentedBody}
                 btnJmCopy.disabled = !hasContent;
                 btnJmDownload.disabled = !hasContent;
                 btnJmCopyWa.disabled = !hasContent;
+
+                document.dispatchEvent(new CustomEvent('opsic:joomla-rendered', {
+                    detail: {
+                        rawJoomlaCode,
+                        titulo,
+                        fecha,
+                        resumen,
+                        carpeta,
+                        rawTitulo,
+                        rawFecha,
+                        rawResumen,
+                        rawBody,
+                        hasContent
+                    }
+                }));
             }
 
             
@@ -785,7 +894,7 @@ ${indentedBody}
                             });
                             jmCuerpo.value = updated;
                             renderJoomlaTool();
-                            showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#10b981"><polyline points="20 6 9 17 4 12"/></svg>', 'Siglas militares estandarizadas');
+                            showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#42783C"><polyline points="20 6 9 17 4 12"/></svg>', 'Siglas militares estandarizadas');
                         }
                     });
                 }
@@ -858,7 +967,7 @@ ${indentedBody}
             btnTitleUpper.addEventListener('click', () => {
                 jmTitulo.value = toNormalText(jmTitulo.value).toUpperCase();
                 renderJoomlaTool();
-                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#38bdf8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>', 'Título en mayúsculas normales');
+                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#0068AD"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>', 'Título en mayúsculas normales');
             });
 
             btnTitleProper.addEventListener('click', () => {
@@ -871,7 +980,7 @@ ${indentedBody}
             btnTitleNormal.addEventListener('click', () => {
                 jmTitulo.value = toNormalText(jmTitulo.value);
                 renderJoomlaTool();
-                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#38bdf8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>', 'Título normalizado a texto estándar');
+                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#0068AD"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>', 'Título normalizado a texto estándar');
             });
 
             btnFechaHoy.addEventListener('click', () => {
@@ -880,7 +989,7 @@ ${indentedBody}
                 jmFecha.value = getFormalDate(now);
                 jmCarpeta.value = getMilitaryFolder(now, num);
                 renderJoomlaTool();
-                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#38bdf8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>', 'Fecha y carpeta asignadas');
+                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#0068AD"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>', 'Fecha y carpeta asignadas');
             });
 
             selJmNewsIndex.addEventListener('change', () => {
@@ -888,7 +997,7 @@ ${indentedBody}
                 const now = new Date();
                 jmCarpeta.value = getMilitaryFolder(now, num);
                 renderJoomlaTool();
-                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#38bdf8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>', `Carpeta actualizada para Noticia #${num}`);
+                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#0068AD"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>', `Carpeta actualizada para Noticia #${num}`);
             });
 
             btnAutoCarpeta.addEventListener('click', () => {
@@ -896,7 +1005,7 @@ ${indentedBody}
                 const num = parseInt(selJmNewsIndex.value, 10) || 1;
                 jmCarpeta.value = getMilitaryFolder(now, num);
                 renderJoomlaTool();
-                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#38bdf8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>', 'Ruta de fotografías auto-generada');
+                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#0068AD"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>', 'Ruta de fotografías auto-generada');
             });
 
             function autoExtractResumenFromCuerpo(force = false) {
@@ -953,7 +1062,7 @@ ${indentedBody}
                     return;
                 }
                 autoExtractResumenFromCuerpo(true);
-                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#10b981"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>', 'Resumen extraído desde el primer párrafo con provincia');
+                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#42783C"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>', 'Resumen extraído desde el primer párrafo con provincia');
             });
 
             if (btnResetVolver) {
@@ -1021,7 +1130,7 @@ Resultados:
 El Ejército Ecuatoriano reafirma su compromiso de combatir la minería ilegal, proteger los recursos estratégicos del Estado y preservar el medio ambiente en beneficio de todos los ecuatorianos.`;
 
                 renderJoomlaTool();
-                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#10b981"><polyline points="20 6 9 17 4 12"/></svg>', 'Noticia militar completa cargada');
+                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#42783C"><polyline points="20 6 9 17 4 12"/></svg>', 'Noticia militar completa cargada');
             });
 
             btnJmPaste.addEventListener('click', async () => {
@@ -1032,9 +1141,9 @@ El Ejército Ecuatoriano reafirma su compromiso de combatir la minería ilegal, 
                         if (t) {
                             if (containsFancyText(t)) {
                                 t = toNormalText(t);
-                                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#10b981"><polyline points="20 6 9 17 4 12"/></svg>', 'Texto decorativo pegado y normalizado a estándar');
+                                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#42783C"><polyline points="20 6 9 17 4 12"/></svg>', 'Texto decorativo pegado y normalizado a estándar');
                             } else {
-                                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#10b981"><polyline points="20 6 9 17 4 12"/></svg>', 'Texto pegado en el cuerpo');
+                                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#42783C"><polyline points="20 6 9 17 4 12"/></svg>', 'Texto pegado en el cuerpo');
                             }
                             jmCuerpo.value = t;
                             autoExtractResumenFromCuerpo(true);
@@ -1047,7 +1156,7 @@ El Ejército Ecuatoriano reafirma su compromiso de combatir la minería ilegal, 
             btnJmFormatNumbers.addEventListener('click', () => {
                 jmCuerpo.value = jmCuerpo.value.replace(/\b(\d{1,3})(\d{3})\b/g, '$1.$2');
                 renderJoomlaTool();
-                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#38bdf8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>', 'Cifras formateadas (1.100)');
+                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#0068AD"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>', 'Cifras formateadas (1.100)');
             });
 
             btnJmCleanUnicode.addEventListener('click', () => {
@@ -1055,7 +1164,7 @@ El Ejército Ecuatoriano reafirma su compromiso de combatir la minería ilegal, 
                 jmTitulo.value = toNormalText(jmTitulo.value);
                 jmResumen.value = toNormalText(jmResumen.value);
                 renderJoomlaTool();
-                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#38bdf8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>', 'Todos los campos convertidos a texto normal');
+                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#0068AD"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>', 'Todos los campos convertidos a texto normal');
             });
 
             btnJmClear.addEventListener('click', () => {
@@ -1067,7 +1176,7 @@ El Ejército Ecuatoriano reafirma su compromiso de combatir la minería ilegal, 
                 const now = new Date();
                 jmCarpeta.value = getMilitaryFolder(now, 1);
                 renderJoomlaTool();
-                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#38bdf8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>', 'Campos vaciados');
+                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#0068AD"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>', 'Campos vaciados');
             });
 
             btnJmCopy.addEventListener('click', () => {
@@ -1092,7 +1201,7 @@ El Ejército Ecuatoriano reafirma su compromiso de combatir la minería ilegal, 
                 a.click();
                 document.body.removeChild(a);
                 URL.revokeObjectURL(url);
-                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#10b981"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>', 'Archivo HTML descargado');
+                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#42783C"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>', 'Archivo HTML descargado');
             });
 
             btnJmCopyWa.addEventListener('click', () => {
@@ -1113,7 +1222,6 @@ El Ejército Ecuatoriano reafirma su compromiso de combatir la minería ilegal, 
             [jmTitulo, jmFecha, jmResumen, jmVolver, jmCarpeta, jmCuerpo].forEach(el => {
                 el.addEventListener('input', () => {
                     renderJoomlaTool();
-                    triggerAutosave();
                 });
             });
 
@@ -1206,7 +1314,7 @@ El Ejército Ecuatoriano reafirma su compromiso de combatir la minería ilegal, 
                     const waText = getWhatsAppFormattedNews();
                     if (!waText) return;
                     await navigator.clipboard.writeText(waText);
-                    showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#25D366"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>', 'Texto formateado para WhatsApp copiado');
+                    showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#42783C"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>', 'Texto formateado para WhatsApp copiado');
                 });
             }
 
@@ -1268,7 +1376,7 @@ El Ejército Ecuatoriano reafirma su compromiso de combatir la minería ilegal, 
                         if (t) {
                             htmlInput.value = t;
                             renderSimpleHtml();
-                            showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#10b981"><polyline points="20 6 9 17 4 12"/></svg>', 'Texto pegado');
+                            showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#42783C"><polyline points="20 6 9 17 4 12"/></svg>', 'Texto pegado');
                         }
                     } catch (err) { }
                 }
@@ -1277,14 +1385,14 @@ El Ejército Ecuatoriano reafirma su compromiso de combatir la minería ilegal, 
             btnCleanUnicode.addEventListener('click', () => {
                 htmlInput.value = toNormalText(htmlInput.value);
                 renderSimpleHtml();
-                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#38bdf8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>', 'Texto normalizado');
+                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#0068AD"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>', 'Texto normalizado');
             });
 
             htmlClearBtn.addEventListener('click', () => {
                 htmlInput.value = '';
                 renderSimpleHtml();
                 htmlInput.focus();
-                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#38bdf8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>', 'Texto borrado');
+                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#0068AD"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>', 'Texto borrado');
             });
 
             htmlCopyBtn.addEventListener('click', () => {
@@ -1299,7 +1407,7 @@ El Ejército Ecuatoriano reafirma su compromiso de combatir la minería ilegal, 
                         const blobText = new Blob([htmlVisualPreview.innerText], { type: 'text/plain' });
                         const item = new ClipboardItem({ 'text/html': blobHtml, 'text/plain': blobText });
                         await navigator.clipboard.write([item]);
-                        showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#10b981"><polyline points="20 6 9 17 4 12"/></svg>', '¡Copiado para Word / Docs!');
+                        showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#42783C"><polyline points="20 6 9 17 4 12"/></svg>', '¡Copiado para Word / Docs!');
                         return;
                     } catch (err) { }
                 }
@@ -1358,7 +1466,7 @@ El Ejército Ecuatoriano reafirma su compromiso de combatir la minería ilegal, 
                     badgeTextRight.textContent = 'SALIDA: BOLD ITALIC';
                     output.classList.remove('normal-font');
 
-                    modeStatus.innerHTML = '<span style="color:var(--ee-azul)">Normal</span> → <span style="color:var(--ee-rojo)">Bold Italic</span>';
+                    modeStatus.innerHTML = '<span style="color:var(--muted)">Normal</span> → <span style="color:var(--red)">Bold Italic</span>';
                 } else {
                     boxBoldLeft.className = 'workspace-column is-bold-box';
                     badgeIconLeft.textContent = '𝑩';
@@ -1370,7 +1478,7 @@ El Ejército Ecuatoriano reafirma su compromiso de combatir la minería ilegal, 
                     badgeTextRight.textContent = 'SALIDA: TEXTO NORMAL';
                     output.classList.add('normal-font');
 
-                    modeStatus.innerHTML = '<span style="color:var(--ee-rojo)">Bold Italic</span> → <span style="color:var(--ee-azul)">Normal</span>';
+                    modeStatus.innerHTML = '<span style="color:var(--red)">Bold Italic</span> → <span style="color:var(--muted)">Normal</span>';
                 }
             }
 
@@ -1385,10 +1493,12 @@ El Ejército Ecuatoriano reafirma su compromiso de combatir la minería ilegal, 
                         return;
                     }
                     const selected = input.value.substring(start, end);
-                    const transformed = convertText(selected, selBoldStyle.value, isFlipped);
+                    const transformed = isFlipped
+                        ? toNormalText(selected)
+                        : convertToStyledUnicode(selected, selBoldStyle.value);
                     input.value = input.value.substring(0, start) + transformed + input.value.substring(end);
                     renderBoldItalic();
-                    showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#10b981"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>', 'Fragmento seleccionado transformado');
+                    showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#42783C"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>', 'Fragmento seleccionado transformado');
                 });
             }
 
@@ -1424,7 +1534,7 @@ El Ejército Ecuatoriano reafirma su compromiso de combatir la minería ilegal, 
                 btnFlipMode.classList.toggle('is-flipped', isFlipped);
                 updateContainersVisualDistinction();
                 if (showToastMsg) {
-                    showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#38bdf8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>', isFlipped ? 'Modo: Traducir a texto normal' : 'Modo: Convertir a Bold Italic');
+                    showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#0068AD"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>', isFlipped ? 'Modo: Traducir a texto normal' : 'Modo: Convertir a Bold Italic');
                 }
                 renderBoldItalic();
             }
@@ -1440,7 +1550,7 @@ El Ejército Ecuatoriano reafirma su compromiso de combatir la minería ilegal, 
                         if (t) {
                             input.value = t;
                             renderBoldItalic();
-                            showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#10b981"><polyline points="20 6 9 17 4 12"/></svg>', 'Texto pegado');
+                            showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#42783C"><polyline points="20 6 9 17 4 12"/></svg>', 'Texto pegado');
                         }
                     } catch (err) { }
                 }
@@ -1454,7 +1564,7 @@ El Ejército Ecuatoriano reafirma su compromiso de combatir la minería ilegal, 
                 btnFlipMode.classList.toggle('is-flipped', isFlipped);
                 updateContainersVisualDistinction();
                 renderBoldItalic();
-                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#38bdf8"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>', 'Textos intercambiados');
+                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#0068AD"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>', 'Textos intercambiados');
             });
 
             copyBtn.addEventListener('click', () => {
@@ -1465,7 +1575,7 @@ El Ejército Ecuatoriano reafirma su compromiso de combatir la minería ilegal, 
                 input.value = '';
                 renderBoldItalic();
                 input.focus();
-                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#38bdf8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>', 'Texto borrado');
+                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#0068AD"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>', 'Texto borrado');
             });
 
             btnUpper.addEventListener('click', () => { input.value = input.value.toUpperCase(); renderBoldItalic(); });
@@ -1583,7 +1693,7 @@ El Ejército Ecuatoriano reafirma su compromiso de combatir la minería ilegal, 
                     btnStartCompressLabel.textContent = 'Comprimir Video a Menos de ' + displayLabel.replace('< ', '');
                 }
 
-                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#D84315"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>', 'Límite Máximo fijado en: ' + displayLabel);
+                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#CF0A2C"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>', 'Límite Máximo fijado en: ' + displayLabel);
             }
 
             if (selTopbarMaxLimit) {
@@ -1872,7 +1982,7 @@ El Ejército Ecuatoriano reafirma su compromiso de combatir la minería ilegal, 
                         a.click();
                         document.body.removeChild(a);
                         setTimeout(() => URL.revokeObjectURL(coverUrl), 5000);
-                        showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#10b981"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>', '¡Portada 1914×1350 px exportada como portada_1914x1350.webp!');
+                        showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#42783C"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>', '¡Portada 1914×1350 px exportada como portada_1914x1350.webp!');
                     }, 'image/webp', 0.92);
                 });
             }
@@ -2071,9 +2181,9 @@ El Ejército Ecuatoriano reafirma su compromiso de combatir la minería ilegal, 
                 renderBatchVideoThumbnails();
 
                 if (batchVideoFiles.length > 1) {
-                    showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#10b981"><polyline points="20 6 9 17 4 12"/></svg>', '¡Lote de ' + batchVideoFiles.length + ' videos cargado! Configura el tiempo de cada uno o comprime el lote.');
+                    showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#42783C"><polyline points="20 6 9 17 4 12"/></svg>', '¡Lote de ' + batchVideoFiles.length + ' videos cargado! Configura el tiempo de cada uno o comprime el lote.');
                 } else {
-                    showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#10b981"><polyline points="20 6 9 17 4 12"/></svg>', 'Video cargado: ' + batchVideoFiles[0].name);
+                    showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#42783C"><polyline points="20 6 9 17 4 12"/></svg>', 'Video cargado: ' + batchVideoFiles[0].name);
                 }
             }
 
@@ -2222,14 +2332,21 @@ El Ejército Ecuatoriano reafirma su compromiso de combatir la minería ilegal, 
                         } catch (e) {}
                     }
 
-                    const candidateTypes = [
+                    const selFmtEl = document.getElementById('selVideoFormatTarget');
+                    const preferredFmt = videoItem.formatTarget || (selFmtEl ? selFmtEl.value : 'mp4');
+                    const mp4Types = [
                         'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
                         'video/mp4;codecs=avc1',
-                        'video/mp4',
+                        'video/mp4'
+                    ];
+                    const webmTypes = [
                         'video/webm;codecs=vp9,opus',
                         'video/webm;codecs=vp8,opus',
                         'video/webm'
                     ];
+                    const candidateTypes = preferredFmt === 'webm'
+                        ? [...webmTypes, ...mp4Types]
+                        : [...mp4Types, ...webmTypes];
                     let selectedMime = candidateTypes.find(t => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) || '';
 
                     let recorder = null;
@@ -2478,7 +2595,7 @@ El Ejército Ecuatoriano reafirma su compromiso de combatir la minería ilegal, 
                 }
 
                 loadVideoIntoUI(0);
-                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#10b981"><polyline points="20 6 9 17 4 12"/></svg>', '¡Lote completado! ' + completedCount + ' de ' + batchVideoFiles.length + ' videos comprimidos.');
+                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#42783C"><polyline points="20 6 9 17 4 12"/></svg>', '¡Lote completado! ' + completedCount + ' de ' + batchVideoFiles.length + ' videos comprimidos.');
             }
 
             // Descarga de todo el lote de videos con intervalo de 350ms
@@ -2489,7 +2606,7 @@ El Ejército Ecuatoriano reafirma su compromiso de combatir la minería ilegal, 
                     return;
                 }
 
-                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#10b981"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>', 'Descargando ' + doneItems.length + ' videos en lote...');
+                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#42783C"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>', 'Descargando ' + doneItems.length + ' videos en lote...');
 
                 doneItems.forEach((item, idx) => {
                     setTimeout(() => {
@@ -2545,7 +2662,7 @@ El Ejército Ecuatoriano reafirma su compromiso de combatir la minería ilegal, 
                     document.body.appendChild(a);
                     a.click();
                     document.body.removeChild(a);
-                    showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#10b981"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>', 'Descargando ' + downloadFileName);
+                    showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#42783C"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>', 'Descargando ' + downloadFileName);
                 };
 
                 compressProgressBox.style.display = 'none';
@@ -2553,9 +2670,9 @@ El Ejército Ecuatoriano reafirma su compromiso de combatir la minería ilegal, 
                 compressStatusBadge.style.display = 'inline-flex';
 
                 if (finalBytes < 1048576) {
-                    showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#10b981"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>', '¡Video listo! Pesa ' + finalKB + ' (Menor a 1 MB)');
+                    showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#42783C"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>', '¡Video listo! Pesa ' + finalKB + ' (Menor a 1 MB)');
                 } else {
-                    showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#10b981"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>', 'Video comprimido a ' + finalMB);
+                    showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#42783C"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>', 'Video comprimido a ' + finalMB);
                 }
             }
 
@@ -2724,8 +2841,9 @@ El Ejército Ecuatoriano reafirma su compromiso de combatir la minería ilegal, 
 
                 const fmtShort = getFormatShortName(exportFormat);
                 tagLiveFormat.textContent = fmtShort;
-                tagLiveFormat.style.background = exportFormat === 'image/webp' ? 'rgba(0, 137, 123, 0.15)' : (exportFormat === 'image/jpeg' ? 'rgba(0, 104, 173, 0.15)' : 'rgba(156, 39, 176, 0.15)');
-                tagLiveFormat.style.color = exportFormat === 'image/webp' ? '#00897B' : (exportFormat === 'image/jpeg' ? '#0068AD' : '#9C27B0');
+                tagLiveFormat.style.background = exportFormat === 'image/webp' ? 'var(--red-soft)' : (exportFormat === 'image/jpeg' ? 'var(--azul-soft)' : 'var(--mist)');
+                tagLiveFormat.style.color = exportFormat === 'image/webp' ? 'var(--red)' : (exportFormat === 'image/jpeg' ? 'var(--azul)' : 'var(--text)');
+                tagLiveFormat.style.borderColor = 'transparent';
 
                 if (!currentImg) {
                     // Estado inicial o sin foto
@@ -2855,6 +2973,10 @@ El Ejército Ecuatoriano reafirma su compromiso de combatir la minería ilegal, 
                 cropCtx.drawImage(currentImg, -renderW / 2, -renderH / 2, renderW, renderH);
                 cropCtx.restore();
 
+                if (chkWatermarkBanner && chkWatermarkBanner.checked) {
+                    drawMilitaryWatermarkBanner(cropCtx, targetW, targetH);
+                }
+
                 // Actualizar estimado de peso
                 const qual = parseFloat(selExportQuality.value) || 0.90;
                 cropCanvas.toBlob((blob) => {
@@ -2865,6 +2987,55 @@ El Ejército Ecuatoriano reafirma su compromiso de combatir la minería ilegal, 
             }
 
             
+            // Cintilla institucional al pie de la foto: franja gris 430 C + barra roja 186 C
+            // con franjas diagonales, nombre de la institución y el sitio web oficial.
+            function drawMilitaryWatermarkBanner(ctx, w, h) {
+                const bh = Math.max(18, Math.round(h * 0.036));
+                const grayH = Math.max(2, Math.round(bh * 0.16));
+                const y = h - bh;
+                const stripesW = Math.round(Math.min(w * 0.1, bh * 5));
+
+                ctx.save();
+                ctx.filter = 'none';
+                ctx.fillStyle = '#84898F';
+                ctx.fillRect(0, y - grayH, w, grayH);
+                ctx.fillStyle = '#CF0A2C';
+                ctx.fillRect(0, y, w, bh);
+
+                ctx.save();
+                ctx.beginPath();
+                ctx.rect(0, y, stripesW, bh);
+                ctx.clip();
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.28)';
+                const step = bh * 0.85;
+                const band = bh * 0.38;
+                for (let x = -bh; x < stripesW + bh; x += step) {
+                    ctx.beginPath();
+                    ctx.moveTo(x, y + bh);
+                    ctx.lineTo(x + band, y + bh);
+                    ctx.lineTo(x + band + bh * 0.55, y);
+                    ctx.lineTo(x + bh * 0.55, y);
+                    ctx.closePath();
+                    ctx.fill();
+                }
+                ctx.restore();
+
+                ctx.fillStyle = '#ffffff';
+                ctx.textBaseline = 'middle';
+                const fontSize = Math.round(bh * 0.52);
+                const leftInput = document.getElementById('inputBannerLeft');
+                const rightInput = document.getElementById('inputBannerRight');
+                const leftLabel = (leftInput && leftInput.value.trim()) ? leftInput.value.trim() : 'EJÉRCITO ECUATORIANO';
+                const rightLabel = (rightInput && rightInput.value.trim()) ? rightInput.value.trim() : 'www.ejercitoecuatoriano.mil.ec';
+                ctx.font = '800 ' + fontSize + 'px Outfit, Arial, sans-serif';
+                ctx.textAlign = 'left';
+                ctx.fillText(leftLabel, stripesW + bh * 0.5, y + bh / 2 + 1);
+                ctx.font = '600 ' + fontSize + 'px Outfit, Arial, sans-serif';
+                ctx.textAlign = 'right';
+                ctx.fillText(rightLabel, w - bh * 0.6, y + bh / 2 + 1);
+                ctx.restore();
+            }
+
             // --- MANEJO DE LOTE MULTI-FOTO & CONTROL DE PESO ESTRICTO ---
             let batchCropFiles = [];
             let activeBatchIndex = 0;
@@ -2933,7 +3104,7 @@ El Ejército Ecuatoriano reafirma su compromiso de combatir la minería ilegal, 
                         activeBatchIndex = idx;
                         activateImageInEditor(item.file, item.img);
                         renderBatchThumbnails();
-                        showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#38bdf8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>', `Editando Foto #${idx + 1} (${idx + 1}.webp)`);
+                        showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#0068AD"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>', `Editando Foto #${idx + 1} (${idx + 1}.webp)`);
                     });
                     batchThumbnailsList.appendChild(div);
                 });
@@ -2950,7 +3121,7 @@ El Ejército Ecuatoriano reafirma su compromiso de combatir la minería ilegal, 
                     const fmt = exportFormat;
                     const fmtExt = getFormatShortName(fmt).toLowerCase();
 
-                    showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#38bdf8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>', `Generando lote de ${batchCropFiles.length} fotos a ${targetW} × ${targetH} px...`);
+                    showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#0068AD"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>', `Generando lote de ${batchCropFiles.length} fotos a ${targetW} × ${targetH} px...`);
 
                     for (let i = 0; i < batchCropFiles.length; i++) {
                         const item = batchCropFiles[i];
@@ -2990,7 +3161,7 @@ El Ejército Ecuatoriano reafirma su compromiso de combatir la minería ilegal, 
                         await new Promise(r => setTimeout(r, 260));
                     }
 
-                    showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#10b981"><polyline points="20 6 9 17 4 12"/></svg>', `¡Lote de ${batchCropFiles.length} fotos descargado con éxito (1.${fmtExt}, 2.${fmtExt}...)!`);
+                    showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#42783C"><polyline points="20 6 9 17 4 12"/></svg>', `¡Lote de ${batchCropFiles.length} fotos descargado con éxito (1.${fmtExt}, 2.${fmtExt}...)!`);
                 });
             }
 
@@ -3008,7 +3179,7 @@ El Ejército Ecuatoriano reafirma su compromiso de combatir la minería ilegal, 
                     activeBatchIndex = 0;
                     let loadedCount = 0;
 
-                    showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#38bdf8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>', `Cargando lote de ${validFiles.length} fotos...`);
+                    showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#0068AD"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>', `Cargando lote de ${validFiles.length} fotos...`);
 
                     validFiles.forEach((file, idx) => {
                         const reader = new FileReader();
@@ -3021,7 +3192,7 @@ El Ejército Ecuatoriano reafirma su compromiso de combatir la minería ilegal, 
                                     batchCropFiles = batchCropFiles.filter(Boolean);
                                     renderBatchThumbnails();
                                     activateImageInEditor(batchCropFiles[0].file, batchCropFiles[0].img);
-                                    showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#10b981"><polyline points="20 6 9 17 4 12"/></svg>', `¡Lote de ${batchCropFiles.length} fotos cargado! Puedes encuadrar cada una o descargar todo.`);
+                                    showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#42783C"><polyline points="20 6 9 17 4 12"/></svg>', `¡Lote de ${batchCropFiles.length} fotos cargado! Puedes encuadrar cada una o descargar todo.`);
                                 }
                             };
                             img.src = e.target.result;
@@ -3037,7 +3208,7 @@ El Ejército Ecuatoriano reafirma su compromiso de combatir la minería ilegal, 
                         const img = new Image();
                         img.onload = () => {
                             activateImageInEditor(file, img);
-                            showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#38bdf8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>', `Foto cargada: ${file.name}`);
+                            showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#0068AD"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>', `Foto cargada: ${file.name}`);
                         };
                         img.src = e.target.result;
                     };
@@ -3080,10 +3251,10 @@ El Ejército Ecuatoriano reafirma su compromiso de combatir la minería ilegal, 
 
                     if (w === 'original' && currentImg) {
                         setDimensions(currentImg.width, currentImg.height, 'presetOrig');
-                        showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#38bdf8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>', `Resolución original: ${currentImg.width} × ${currentImg.height} px`);
+                        showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#0068AD"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>', `Resolución original: ${currentImg.width} × ${currentImg.height} px`);
                     } else if (w !== 'original') {
                         setDimensions(parseInt(w, 10), parseInt(h, 10), btn.id);
-                        showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#38bdf8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>', `Resolución cambiada a ${w} × ${h} px`);
+                        showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#0068AD"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>', `Resolución cambiada a ${w} × ${h} px`);
                     }
                 });
             }
@@ -3113,10 +3284,10 @@ El Ejército Ecuatoriano reafirma su compromiso de combatir la minería ilegal, 
                     const h = parseInt(inputTargetH.value, 10) || 1350;
                     lockedRatio = w / h;
                     iconLockRatio.textContent = 'Proporcional (Bloqueado)';
-                    showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#10b981"><polyline points="20 6 9 17 4 12"/></svg>', 'Proporción de aspecto bloqueada');
+                    showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#42783C"><polyline points="20 6 9 17 4 12"/></svg>', 'Proporción de aspecto bloqueada');
                 } else {
                     iconLockRatio.textContent = 'Libre (Desbloqueado)';
-                    showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#38bdf8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>', 'Proporción libre');
+                    showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#0068AD"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>', 'Proporción libre');
                 }
             });
 
@@ -3127,7 +3298,7 @@ El Ejército Ecuatoriano reafirma su compromiso de combatir la minería ilegal, 
                 inputTargetH.value = w;
                 if (isLockRatio) lockedRatio = parseFloat(h) / parseFloat(w);
                 renderCropCanvas();
-                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#38bdf8"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>', `Orientación invertida: ${inputTargetW.value} × ${inputTargetH.value} px`);
+                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#0068AD"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>', `Orientación invertida: ${inputTargetW.value} × ${inputTargetH.value} px`);
             });
 
             // Escalar resolución (0.5x, 1x, 1.5x, 2x)
@@ -3143,7 +3314,7 @@ El Ejército Ecuatoriano reafirma su compromiso de combatir la minería ilegal, 
                     const newW = Math.round(1914 * factor);
                     const newH = Math.round(1350 * factor);
                     setDimensions(newW, newH);
-                    showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#38bdf8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>', `Escalado a ${factor}x: ${newW} × ${newH} px`);
+                    showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#0068AD"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>', `Escalado a ${factor}x: ${newW} × ${newH} px`);
                 });
             });
 
@@ -3236,25 +3407,25 @@ El Ejército Ecuatoriano reafirma su compromiso de combatir la minería ilegal, 
             btnRotateLeft.addEventListener('click', () => {
                 cropRotation = (cropRotation + 270) % 360;
                 renderCropCanvas();
-                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#38bdf8"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>', `Rotación: ${cropRotation}°`);
+                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#0068AD"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>', `Rotación: ${cropRotation}°`);
             });
 
             btnRotateRight.addEventListener('click', () => {
                 cropRotation = (cropRotation + 90) % 360;
                 renderCropCanvas();
-                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#38bdf8"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>', `Rotación: ${cropRotation}°`);
+                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#0068AD"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>', `Rotación: ${cropRotation}°`);
             });
 
             btnFlipH.addEventListener('click', () => {
                 cropFlipH = !cropFlipH;
                 renderCropCanvas();
-                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#38bdf8"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>', cropFlipH ? 'Espejo H activado' : 'Espejo H desactivado');
+                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#0068AD"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>', cropFlipH ? 'Espejo H activado' : 'Espejo H desactivado');
             });
 
             btnFlipV.addEventListener('click', () => {
                 cropFlipV = !cropFlipV;
                 renderCropCanvas();
-                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#38bdf8"><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/></svg>', cropFlipV ? 'Espejo V activado' : 'Espejo V desactivado');
+                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#0068AD"><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/></svg>', cropFlipV ? 'Espejo V activado' : 'Espejo V desactivado');
             });
 
             chkShowGuides.addEventListener('change', () => {
@@ -3291,7 +3462,7 @@ El Ejército Ecuatoriano reafirma su compromiso de combatir la minería ilegal, 
                 valContrast.textContent = '0%';
                 valSaturation.textContent = '100%';
                 renderCropCanvas();
-                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#38bdf8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>', 'Filtros restablecidos');
+                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#0068AD"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>', 'Filtros restablecidos');
             });
 
             // Chips de Formato (WEBP, JPG, PNG)
@@ -3302,7 +3473,7 @@ El Ejército Ecuatoriano reafirma su compromiso de combatir la minería ilegal, 
                 btnFmtPng.classList.toggle('is-active', fmt === 'image/png');
                 rowQualitySelector.style.display = fmt === 'image/png' ? 'none' : 'flex';
                 renderCropCanvas();
-                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#10b981"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>', `Formato de exportación: ${getFormatShortName(fmt)}`);
+                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#42783C"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>', `Formato de exportación: ${getFormatShortName(fmt)}`);
             }
 
             btnFmtWebp.addEventListener('click', () => selectFormat('image/webp'));
@@ -3342,7 +3513,7 @@ El Ejército Ecuatoriano reafirma su compromiso de combatir la minería ilegal, 
                         updatePosDisplay();
 
                         renderCropCanvas();
-                        showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#10b981"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>', 'Foto de muestra (1914 × 1350 WEBP) cargada con éxito');
+                        showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#42783C"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>', 'Foto de muestra (1914 × 1350 WEBP) cargada con éxito');
                     };
                     img.src = 'ejemplo_referencia_1024x722.webp';
                 });
@@ -3460,7 +3631,7 @@ El Ejército Ecuatoriano reafirma su compromiso de combatir la minería ilegal, 
                     a.click();
                     document.body.removeChild(a);
                     URL.revokeObjectURL(url);
-                    showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#10b981"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>', `Descargando ${downloadName} (${formatBytes(blob.size)})`);
+                    showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#42783C"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>', `Descargando ${downloadName} (${formatBytes(blob.size)})`);
                 }, exportFormat, qual);
             });
 
@@ -3478,7 +3649,7 @@ El Ejército Ecuatoriano reafirma su compromiso de combatir la minería ilegal, 
                             await navigator.clipboard.write([
                                 new ClipboardItem({ 'image/png': blob })
                             ]);
-                            showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#10b981"><polyline points="20 6 9 17 4 12"/></svg>', `¡Imagen (${targetW} × ${targetH} px) copiada al portapapeles!`);
+                            showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#42783C"><polyline points="20 6 9 17 4 12"/></svg>', `¡Imagen (${targetW} × ${targetH} px) copiada al portapapeles!`);
                         } else {
                             showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#f59e0b"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>', 'Tu navegador no soporta copiar imágenes directamente');
                         }
@@ -3533,6 +3704,9 @@ El Ejército Ecuatoriano reafirma su compromiso de combatir la minería ilegal, 
                 } else if (e.ctrlKey && e.shiftKey && e.key === '7') {
                     e.preventDefault();
                     switchTool('pdfclean');
+                } else if (e.ctrlKey && e.shiftKey && e.key === '8') {
+                    e.preventDefault();
+                    switchTool('mapstudio');
                 } else if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'f') {
                     e.preventDefault();
                     toggleMode(true);
@@ -3581,56 +3755,27 @@ El Ejército Ecuatoriano reafirma su compromiso de combatir la minería ilegal, 
                 });
             }
 
-            // Plantillas Militares Predefinidas
-            const selMilitaryTemplate = document.getElementById('selMilitaryTemplate');
-            if (selMilitaryTemplate) {
-                selMilitaryTemplate.addEventListener('change', (e) => {
-                    const val = e.target.value;
-                    if (!val) return;
-
-                    const now = new Date();
-                    jmFecha.value = getFormalDate(now);
-                    jmCarpeta.value = getMilitaryFolder(now, 1);
-
-                    if (val === 'mineria') {
-                        jmTitulo.value = 'EJÉRCITO ECUATORIANO DESTRUYE MAQUINARIA Y MATERIAL EMPLEADO PARA MINERÍA ILEGAL EN ZAMORA CHINCHIPE';
-                        jmTexto.value = 'En una operación coordinada de seguridad territorial, efectivos del Ejército Ecuatoriano ejecutaron una incursión táctica en el sector minero de Zamora Chinchipe, desarticulando un campamento clandestino de extracción ilícita.\n\nDurante la intervención militar se logró la neutralización de retroexcavadoras, motobombas y combustible utilizado para actividades que vulneran la ley y degradan el medio ambiente en la Amazonía ecuatoriana.\n\nEl personal militar mantiene patrullajes constantes y vigilancia estricta en el área de operaciones, reafirmando el compromiso soberano de proteger los recursos estratégicos de la patria.\n\n#ZamoraChinchipe #EjércitoEcuatoriano #OperacionesMilitares';
-                        jmResumen.value = 'Efectivos militares ejecutaron operación contra la minería ilícita destruyendo campamento clandestino y maquinaria en Zamora Chinchipe.';
-                        selJmProvinceAll.value = 'ZamoraChinchipe';
-                        showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#10b981"><polyline points="20 6 9 17 4 12"/></svg>', 'Plantilla cargada: Minería Ilegal (Zamora Chinchipe)');
-                    } else if (val === 'inundacion') {
-                        jmTitulo.value = 'FUERZAS ARMADAS DESPLIEGAN CONTINGENTE HUMANITARIO Y APOYO LOGÍSTICO ANTE FUERTES LLUVIAS E INUNDACIONES';
-                        jmTexto.value = 'Ante la emergencia invernal registrada en las últimas horas, personal y medios logísticos del Ejército Ecuatoriano fueron movilizados de forma inmediata para brindar auxilio humanitario a las familias damnificadas.\n\nLos soldados de la patria, empleando camiones tácticos y botes de goma, realizaron la evacuación de personas en zonas de alto riesgo hacia albergues temporales seguros, además de facilitar la distribución de raciones alimenticias y víveres.\n\nLas unidades militares permanecen en alerta máxima para colaborar con los comités de operaciones de emergencia cantonales y provinciales.\n\n#GestiónDeRiesgos #ApoyoALaPoblación #EjércitoEcuatoriano';
-                        jmResumen.value = 'Contingente militar despliega camiones y botes para evacuar a familias damnificadas y distribuir víveres ante inundaciones.';
-                        selJmProvinceAll.value = 'Guayas';
-                        showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#10b981"><polyline points="20 6 9 17 4 12"/></svg>', 'Plantilla cargada: Ayuda Humanitaria');
-                    } else if (val === 'camex') {
-                        jmTitulo.value = 'SOLDADOS EJECUTAN OPERACIONES DE CONTROL DE ARMAS, MUNICIONES Y EXPLOSIVOS EN LA FRONTERA';
-                        jmTexto.value = 'En el marco de las directivas de seguridad nacional, unidades del Ejército Ecuatoriano intensificaron las operaciones de Control de Armas, Municiones y Explosivos (CAMEX) a lo largo de pasos fronterizos.\n\nMediante retenes móviles y patrullajes a pie y motorizados en vías principales y caminos de tercer orden, el personal militar inspeccionó vehículos y ciudadanos, garantizando la paz ciudadana y previniendo el tráfico ilícito.\n\nEstas acciones permanentes ratifican la presencia y control soberano de nuestras Fuerzas Armadas en todo el territorio ecuatoriano.\n\n#FronteraSegura #SeguridadNacional #CAMEX';
-                        jmResumen.value = 'Unidades militares intensifican operaciones de control de armas y vigilancia permanente en pasos fronterizos.';
-                        selJmProvinceAll.value = 'Esmeraldas';
-                        showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#10b981"><polyline points="20 6 9 17 4 12"/></svg>', 'Plantilla cargada: Operaciones CAMEX');
-                    } else if (val === 'ceremonia') {
-                        jmTitulo.value = 'SE REALIZÓ LA CEREMONIA MILITAR DE RELEVO DE MANDO EN EL FUERTE MILITAR';
-                        jmTexto.value = 'Con la solemnidad y disciplina características de la institución castrense, se llevó a cabo la ceremonia militar de relevo de mando de la unidad operativa.\n\nDurante el acto castrense, el comandante saliente agradeció el profesionalismo y lealtad demostrados por el personal bajo su mando, mientras que la nueva autoridad reafirmó su compromiso de continuar trabajando con honor y disciplina al servicio del Ecuador.\n\nLa ceremonia concluyó con el desfile de honor de las unidades formadas frente a las autoridades militares y civiles presentes.\n\n#CeremoniaMilitar #HonorYDisciplina #EjércitoEcuatoriano';
-                        jmResumen.value = 'Ceremonia de relevo de mando de la unidad operativa con la presencia de autoridades militares y civiles.';
-                        selJmProvinceAll.value = 'Pichincha';
-                        showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#10b981"><polyline points="20 6 9 17 4 12"/></svg>', 'Plantilla cargada: Ceremonia Militar');
-                    }
-
-                    renderJoomlaTool();
-                });
-            }
-
-
-            // --- REGISTRO DE SERVICE WORKER & INSTALACIÓN PWA ---
+            // --- REGISTRO DE SERVICE WORKER, ACTUALIZACIÓN EN VIVO & INSTALACIÓN PWA ---
             let deferredInstallPrompt = null;
             const btnInstallPWA = document.getElementById('btnInstallPWA');
 
             if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
                 window.addEventListener('load', () => {
-                    navigator.serviceWorker.register('./sw.js').then(() => {
+                    navigator.serviceWorker.register('./sw.js').then((reg) => {
                         console.log('OPSIC Service Worker registrado.');
+                        function notifyNewVersion(worker) {
+                            document.dispatchEvent(new CustomEvent('opsic:sw-update', { detail: { worker } }));
+                        }
+                        if (reg.waiting) notifyNewVersion(reg.waiting);
+                        reg.addEventListener('updatefound', () => {
+                            const newWorker = reg.installing;
+                            if (!newWorker) return;
+                            newWorker.addEventListener('statechange', () => {
+                                if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                                    notifyNewVersion(newWorker);
+                                }
+                            });
+                        });
                     }).catch(err => {
                         console.log('Nota SW:', err.message);
                     });
@@ -3648,13 +3793,13 @@ El Ejército Ecuatoriano reafirma su compromiso de combatir la minería ilegal, 
             if (btnInstallPWA) {
                 btnInstallPWA.addEventListener('click', async () => {
                     if (!deferredInstallPrompt) {
-                        showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#38bdf8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>', 'Usa el menú del navegador: Instalar aplicación');
+                        showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#0068AD"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>', 'Usa el menú del navegador: Instalar aplicación');
                         return;
                     }
                     deferredInstallPrompt.prompt();
                     const { outcome } = await deferredInstallPrompt.userChoice;
                     if (outcome === 'accepted') {
-                        showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#10b981"><polyline points="20 6 9 17 4 12"/></svg>', '¡Aplicación OPSIC instalada!');
+                        showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#42783C"><polyline points="20 6 9 17 4 12"/></svg>', '¡Aplicación OPSIC instalada!');
                         btnInstallPWA.style.display = 'none';
                     }
                     deferredInstallPrompt = null;
@@ -3827,7 +3972,7 @@ if (btnPasteMediaUrl) {
             if (clipText) {
                 inputMediaUrl.value = clipText.trim();
                 updateMediaPlatformUI();
-                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#10b981"><polyline points="20 6 9 17 4 12"/></svg>', 'Enlace pegado desde el portapapeles');
+                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#42783C"><polyline points="20 6 9 17 4 12"/></svg>', 'Enlace pegado desde el portapapeles');
             }
         } catch (e) {
             inputMediaUrl.focus();
@@ -3922,15 +4067,47 @@ async function executeMediaExtraction() {
         return;
     }
 
-    // Caso 2: Redes Sociales (YouTube, Facebook, Twitter, TikTok, Instagram)
-    if (mediaProgressBar) mediaProgressBar.style.width = '50%';
-    if (mediaProgressStep) mediaProgressStep.textContent = 'Consultando servidores de extracción de alta velocidad...';
+    // Caso 1.5: Resolver vía Cloudflare Pages Function (/api/resolve) si está disponible para portales web
+    const reqEngine = selExtractionEngine ? selExtractionEngine.value : 'auto';
+    if (reqEngine !== 'assisted' && location.protocol.startsWith('http') && detected.type === 'web') {
+        try {
+            if (mediaProgressBar) mediaProgressBar.style.width = '40%';
+            if (mediaProgressStep) mediaProgressStep.textContent = 'Extrayendo video del portal web (Cloudflare Edge)...';
+            const ctrl = new AbortController();
+            const tId = setTimeout(() => ctrl.abort(), 4500);
+            const apiRes = await fetch('/api/resolve', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ url: rawUrl }),
+                signal: ctrl.signal
+            });
+            clearTimeout(tId);
+            if (apiRes.ok) {
+                const apiData = await apiRes.json();
+                if (apiData && apiData.ok && apiData.url) {
+                    if (mediaProgressBar) mediaProgressBar.style.width = '100%';
+                    displayMediaResult({
+                        url: apiData.url,
+                        title: apiData.filename || apiData.title || 'video_portal.mp4',
+                        platform: 'Portal Web (Resuelto)',
+                        quality: 'Directo HD',
+                        format: apiData.isAudio ? 'MP3' : 'MP4',
+                        isAudio: !!apiData.isAudio
+                    });
+                    return;
+                }
+            }
+        } catch (_) {}
+    }
+
+    // Caso 2: Redes Sociales — consulta rápida en paralelo (máx. 3s) en lugar de esperar 28s en serie
+    if (mediaProgressBar) mediaProgressBar.style.width = '55%';
+    if (mediaProgressStep) mediaProgressStep.textContent = 'Consultando servidores en paralelo (máx. 3s)...';
     if (mediaProgressDetail) mediaProgressDetail.textContent = 'Procesando ' + detected.name + ' (' + reqQuality + 'p)...';
 
     const COBALT_SERVERS = [
         'https://api.cobalt.tools',
         'https://cobalt-api.kwiatekm.pl',
-        'https://co.wuk.sh',
         'https://cobalt.hyonsu.com'
     ];
 
@@ -3938,49 +4115,52 @@ async function executeMediaExtraction() {
     let downloadFilename = '';
     let success = false;
 
-    const postPayload = {
-        url: rawUrl,
-        videoQuality: reqQuality === 'max' ? 'max' : reqQuality,
-        audioFormat: reqAudio,
-        downloadMode: reqMode
-    };
+    if (reqEngine !== 'assisted') {
+        const postPayload = {
+            url: rawUrl,
+            videoQuality: reqQuality === 'max' ? 'max' : reqQuality,
+            audioFormat: reqAudio,
+            downloadMode: reqMode
+        };
 
-    for (let i = 0; i < COBALT_SERVERS.length; i++) {
-        if (mediaFetchCancelled) return;
-        const server = COBALT_SERVERS[i];
-        if (mediaProgressDetail) {
-            try {
-                mediaProgressDetail.textContent = 'Intentando servidor ' + (i + 1) + '/' + COBALT_SERVERS.length + ' (' + new URL(server).hostname + ')...';
-            } catch(e) {}
-        }
-
-        try {
+        const probeServer = async (server) => {
             const controller = new AbortController();
-            const timeoutId = setTimeout(() => controller.abort(), 7000);
-
-            const response = await fetch(server + '/', {
-                method: 'POST',
-                headers: {
-                    'Accept': 'application/json',
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify(postPayload),
-                signal: controller.signal
-            });
-
-            clearTimeout(timeoutId);
-
-            if (response.ok) {
+            const timeoutId = setTimeout(() => controller.abort(), 3000);
+            try {
+                const response = await fetch(server + '/', {
+                    method: 'POST',
+                    headers: {
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(postPayload),
+                    signal: controller.signal
+                });
+                clearTimeout(timeoutId);
+                if (!response.ok) throw new Error('HTTP ' + response.status);
                 const data = await response.json();
                 if (data && (data.url || (data.picker && data.picker.length > 0))) {
-                    downloadUrl = data.url || data.picker[0].url;
-                    downloadFilename = data.filename || ('video_' + detected.type + '_' + Date.now() + (reqMode === 'audio' ? '.mp3' : '.mp4'));
-                    success = true;
-                    break;
+                    return {
+                        url: data.url || data.picker[0].url,
+                        filename: data.filename || ('video_' + detected.type + '_' + Date.now() + (reqMode === 'audio' ? '.mp3' : '.mp4'))
+                    };
                 }
+                throw new Error('Sin URL');
+            } catch (err) {
+                clearTimeout(timeoutId);
+                throw err;
             }
-        } catch (e) {
-            // Intentar siguiente servidor
+        };
+
+        try {
+            const winner = await Promise.any(COBALT_SERVERS.map(probeServer));
+            if (winner && winner.url) {
+                downloadUrl = winner.url;
+                downloadFilename = winner.filename;
+                success = true;
+            }
+        } catch (_) {
+            success = false;
         }
     }
 
@@ -4003,11 +4183,11 @@ async function executeMediaExtraction() {
         if (mediaProgressBox) mediaProgressBox.style.display = 'none';
         if (mediaIdleBox) mediaIdleBox.style.display = 'flex';
 
-        showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#38bdf8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>', 'Usa las Pasarelas Web Asistidas abajo para descargar con 1 clic');
+        showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#0068AD"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>', 'Usa las Pasarelas Web Asistidas abajo para descargar con 1 clic');
         
         if (mediaBridgesBox) {
             mediaBridgesBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            mediaBridgesBox.style.borderColor = '#7c3aed';
+            mediaBridgesBox.style.borderColor = 'var(--red)';
             setTimeout(() => { if (mediaBridgesBox) mediaBridgesBox.style.borderColor = ''; }, 2000);
         }
     }
@@ -4050,7 +4230,7 @@ function displayMediaResult(item) {
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
-            showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#10b981"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>', 'Iniciando descarga: ' + item.title);
+            showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#42783C"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>', 'Iniciando descarga: ' + item.title);
         };
     }
 
@@ -4058,7 +4238,7 @@ function displayMediaResult(item) {
     if (btnCopyMediaLink) {
         btnCopyMediaLink.onclick = () => {
             navigator.clipboard.writeText(item.url).then(() => {
-                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#10b981"><polyline points="20 6 9 17 4 12"/></svg>', 'Enlace directo copiado al portapapeles');
+                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#42783C"><polyline points="20 6 9 17 4 12"/></svg>', 'Enlace directo copiado al portapapeles');
             }).catch(() => {
                 prompt('Copia el enlace de descarga:', item.url);
             });
@@ -4068,7 +4248,7 @@ function displayMediaResult(item) {
     // Botón interconectado: Enviar directamente a Compresor de Video (< 1 MB)
     if (btnSendToCompressor) {
         btnSendToCompressor.onclick = async () => {
-            showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#D84315"><path d="m22 8-6 4 6 4V8Z"/><rect width="14" height="12" x="2" y="6" rx="2" ry="2"/></svg>', 'Transfiriendo video a Compresor...');
+            showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#CF0A2C"><path d="m22 8-6 4 6 4V8Z"/><rect width="14" height="12" x="2" y="6" rx="2" ry="2"/></svg>', 'Transfiriendo video a Compresor...');
             try {
                 const res = await fetch(item.url);
                 const blob = await res.blob();
@@ -4126,12 +4306,12 @@ function displayMediaResult(item) {
                 a.click();
                 document.body.removeChild(a);
                 setTimeout(() => URL.revokeObjectURL(coverUrl), 5000);
-                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#10b981"><polyline points="20 6 9 17 4 12"/></svg>', '¡Portada oficial 1914×1350 px exportada!');
+                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#42783C"><polyline points="20 6 9 17 4 12"/></svg>', '¡Portada oficial 1914×1350 px exportada!');
             }, 'image/webp', 0.92);
         };
     }
 
-    showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#10b981"><polyline points="20 6 9 17 4 12"/></svg>', '¡Multimedia lista para descargar!');
+    showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#42783C"><polyline points="20 6 9 17 4 12"/></svg>', '¡Multimedia lista para descargar!');
 }
 
 if (btnFetchMedia) {
@@ -4981,6 +5161,9 @@ async function renderPdfCleanPage(pageNum) {
         if (lblPdfPageCounter) lblPdfPageCounter.textContent = 'Página ' + pdfCleanCurrentPage + ' de ' + pdfCleanTotalPages;
         if (btnPdfPrevPage) btnPdfPrevPage.disabled = (pdfCleanCurrentPage <= 1);
         if (btnPdfNextPage) btnPdfNextPage.disabled = (pdfCleanCurrentPage >= pdfCleanTotalPages);
+        document.dispatchEvent(new CustomEvent('opsic:pdf-rendered', {
+            detail: { page: pdfCleanCurrentPage, total: pdfCleanTotalPages, mode: pdfCleanActionMode }
+        }));
     } catch (err) {
         console.error('Error al renderizar página PDF:', err);
         showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#f59e0b"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/></svg>', 'No se pudo renderizar la página del PDF');
@@ -5018,7 +5201,20 @@ async function handlePdfCleanFile(file) {
 
     if (isPdf) {
         if (!window.pdfjsLib || !window.PDFLib) {
-            showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#f59e0b"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/></svg>', 'Motores PDF cargando... intenta nuevamente en 2 segundos');
+            if (pdfCleanLiveStatus) pdfCleanLiveStatus.textContent = 'Cargando motores PDF bajo demanda...';
+            try {
+                if (window.OPSIC && window.OPSIC.utils) {
+                    await window.OPSIC.utils.ensurePdfLibs();
+                }
+            } catch (loadErr) {
+                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#CF0A2C"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>', 'No se pudieron cargar los motores PDF. Verifica tu conexión.');
+                resetPdfCleanTool();
+                return;
+            }
+        }
+        if (!window.pdfjsLib || !window.PDFLib) {
+            showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#f59e0b"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/></svg>', 'Motores PDF no disponibles');
+            resetPdfCleanTool();
             return;
         }
 
@@ -5040,11 +5236,11 @@ async function handlePdfCleanFile(file) {
             if (vecResult.stats.totalRemoved > 0) {
                 pdfCleanVectorDoc = await window.pdfjsLib.getDocument({ data: pdfCleanVectorBytes.slice() }).promise;
                 if (selPdfCleanEngine) selPdfCleanEngine.value = 'vector';
-                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#10b981"><polyline points="20 6 9 17 4 12"/></svg>', '¡Marca eliminada en Modo Vectorial! Textos 100% nítidos sin pixelado.');
+                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#42783C"><polyline points="20 6 9 17 4 12"/></svg>', '¡Marca eliminada en Modo Vectorial! Textos 100% nítidos sin pixelado.');
             } else {
                 // Fallback automático a modo escaneado si el PDF es una imagen plana
                 if (selPdfCleanEngine) selPdfCleanEngine.value = 'raster';
-                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#38bdf8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>', 'PDF detectado como escaneado: activado filtro Ultra HD automático.');
+                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#0068AD"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>', 'PDF detectado como escaneado: activado filtro Ultra HD automático.');
             }
 
             updatePdfCleanEngineUI();
@@ -5059,7 +5255,7 @@ async function handlePdfCleanFile(file) {
             await renderPdfCleanPage(1);
         } catch (err) {
             console.error('Error al procesar PDF:', err);
-            showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#ef4444"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>', 'Error al leer el PDF. Verifica que no tenga contraseña.');
+            showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#CF0A2C"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>', 'Error al leer el PDF. Verifica que no tenga contraseña.');
             resetPdfCleanTool();
         }
     } else {
@@ -5077,7 +5273,7 @@ async function handlePdfCleanFile(file) {
                 if (btnExportCleanPdf) btnExportCleanPdf.disabled = false;
                 if (btnExportCleanPagePng) btnExportCleanPagePng.disabled = false;
                 renderPdfCleanPage(1);
-                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#10b981"><polyline points="20 6 9 17 4 12"/></svg>', 'Imagen cargada y marca de agua limpiada');
+                showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#42783C"><polyline points="20 6 9 17 4 12"/></svg>', 'Imagen cargada y marca de agua limpiada');
             };
             img.src = e.target.result;
         };
@@ -5115,6 +5311,22 @@ async function exportCleanedPdfDocument() {
 
     const engine = selPdfCleanEngine ? selPdfCleanEngine.value : 'vector';
     const baseName = ((pdfCleanFile && pdfCleanFile.name) || 'documento').replace(/\.[^/.]+$/, '');
+    const pageRangeEl = document.getElementById('inputPdfPageRange');
+    const pageRangeText = pageRangeEl ? pageRangeEl.value.trim() : '';
+    const selectedPages = (!pdfCleanImageObj && window.OPSIC && window.OPSIC.utils)
+        ? window.OPSIC.utils.parsePageRanges(pageRangeText, pdfCleanTotalPages || 1)
+        : Array.from({ length: pdfCleanTotalPages || 1 }, (_, i) => i + 1);
+    const isSubsetPages = !pdfCleanImageObj && pageRangeText && selectedPages.length < pdfCleanTotalPages;
+
+    async function slicePdfBytesByPages(srcBytes, pages1Based) {
+        if (!isSubsetPages || !window.PDFLib) return srcBytes;
+        const srcDoc = await window.PDFLib.PDFDocument.load(srcBytes, { ignoreEncryption: true });
+        const outDoc = await window.PDFLib.PDFDocument.create();
+        const zeroIdx = pages1Based.map(n => n - 1).filter(i => i >= 0 && i < srcDoc.getPageCount());
+        const copied = await outDoc.copyPages(srcDoc, zeroIdx);
+        copied.forEach(p => outDoc.addPage(p));
+        return await outDoc.save({ useObjectStreams: false });
+    }
 
     // EXPORTACIÓN CON MARCA DE AGUA PERSONALIZADA VECTORIAL
     if (pdfCleanActionMode === 'add') {
@@ -5122,8 +5334,9 @@ async function exportCleanedPdfDocument() {
             await generateCustomWatermarkedPdf(false);
         }
         if (pdfWatermarkBytes) {
-            const wmFileName = baseName + '_con_marca.pdf';
-            const blob = new Blob([pdfWatermarkBytes], { type: 'application/pdf' });
+            const finalBytes = await slicePdfBytesByPages(pdfWatermarkBytes, selectedPages);
+            const wmFileName = baseName + (isSubsetPages ? '_pags_sel' : '') + '_con_marca.pdf';
+            const blob = new Blob([finalBytes], { type: 'application/pdf' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
@@ -5132,16 +5345,17 @@ async function exportCleanedPdfDocument() {
             a.click();
             document.body.removeChild(a);
             setTimeout(() => URL.revokeObjectURL(url), 5000);
-            showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#10b981"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>', '¡PDF con marca de agua descargado: ' + wmFileName + '!');
+            showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#42783C"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>', '¡PDF con marca de agua descargado: ' + wmFileName + '!');
             return;
         }
     }
 
-    const outFileName = baseName + '_sin_marca.pdf';
+    const outFileName = baseName + (isSubsetPages ? '_pags_sel' : '') + '_sin_marca.pdf';
 
     // EXPORTACIÓN VECTORIAL INSTANTÁNEA (100% CALIDAD ORIGINAL, ZERO PIXELATION)
     if (engine === 'vector' && pdfCleanVectorBytes && !pdfCleanImageObj) {
-        const blob = new Blob([pdfCleanVectorBytes], { type: 'application/pdf' });
+        const finalBytes = await slicePdfBytesByPages(pdfCleanVectorBytes, selectedPages);
+        const blob = new Blob([finalBytes], { type: 'application/pdf' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
@@ -5150,11 +5364,14 @@ async function exportCleanedPdfDocument() {
         a.click();
         document.body.removeChild(a);
         setTimeout(() => URL.revokeObjectURL(url), 5000);
-        showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#10b981"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>', '¡PDF Vectorial descargado sin pérdida: ' + outFileName + '!');
+        showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#42783C"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>', '¡PDF Vectorial descargado sin pérdida: ' + outFileName + '!');
         return;
     }
 
     // EXPORTACIÓN MODO ESCANEADO ULTRA HD (PNG SIN PÉRDIDA EN PDF)
+    if ((!window.jspdf || !window.jspdf.jsPDF) && window.OPSIC && window.OPSIC.utils) {
+        try { await window.OPSIC.utils.ensurePdfLibs(); } catch (_) {}
+    }
     if (!window.jspdf || !window.jspdf.jsPDF) {
         showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#f59e0b"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/></svg>', 'Generador PDF no disponible. Recarga la página.');
         return;
@@ -5176,11 +5393,13 @@ async function exportCleanedPdfDocument() {
 
     try {
         let outPdf = null;
-        const total = pdfCleanImageObj ? 1 : pdfCleanTotalPages;
+        const pagesToRender = pdfCleanImageObj ? [1] : selectedPages;
+        const total = pagesToRender.length;
 
-        for (let p = 1; p <= total; p++) {
-            const pct = Math.round(((p - 1) / total) * 100);
-            if (pdfCleanProgressText) pdfCleanProgressText.textContent = 'Limpiando en Ultra HD página ' + p + ' de ' + total + '...';
+        for (let idx = 0; idx < total; idx++) {
+            const p = pagesToRender[idx];
+            const pct = Math.round((idx / total) * 100);
+            if (pdfCleanProgressText) pdfCleanProgressText.textContent = 'Limpiando en Ultra HD página ' + p + ' (' + (idx + 1) + '/' + total + ')...';
             if (pdfCleanProgressPct) pdfCleanProgressPct.textContent = pct + '%';
             if (pdfCleanProgressFill) pdfCleanProgressFill.style.width = pct + '%';
 
@@ -5241,10 +5460,10 @@ async function exportCleanedPdfDocument() {
         if (pdfCleanProgressFill) pdfCleanProgressFill.style.width = '100%';
 
         outPdf.save(outFileName);
-        showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#10b981"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>', '¡Descargado: ' + outFileName + '!');
+        showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#42783C"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>', '¡Descargado: ' + outFileName + '!');
     } catch (err) {
         console.error('Error al exportar PDF limpio:', err);
-        showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#ef4444"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>', 'Error al generar el PDF limpio: ' + err.message);
+        showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#CF0A2C"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>', 'Error al generar el PDF limpio: ' + err.message);
     } finally {
         pdfCleanIsExporting = false;
         if (btnExportCleanPdf) btnExportCleanPdf.disabled = false;
@@ -5318,7 +5537,7 @@ if (btnResetPdfCleanSettings) {
         if (valPdfCleanSens) valPdfCleanSens.textContent = '65%';
         if (chkProtectLogos) chkProtectLogos.checked = true;
         applyPdfCleanPreviewFilter();
-        showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#0284c7"><polyline points="20 6 9 17 4 12"/></svg>', 'Valores óptimos restaurados');
+        showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#0068AD"><polyline points="20 6 9 17 4 12"/></svg>', 'Valores óptimos restaurados');
     });
 }
 
@@ -5362,7 +5581,7 @@ if (btnExportCleanPagePng) {
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
-        showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#10b981"><polyline points="20 6 9 17 4 12"/></svg>', 'Página ' + pdfCleanCurrentPage + ' descargada como PNG');
+        showToast('<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="#42783C"><polyline points="20 6 9 17 4 12"/></svg>', 'Página ' + pdfCleanCurrentPage + ' descargada como PNG');
     });
 }
 
@@ -5621,6 +5840,51 @@ if (rangeWmSpacing) {
 }
 
 updatePdfCleanEngineUI();
+
+            // Exponer API interna limpia para módulos de mejoras (js/features/enhancements.js)
+            window.OPSIC = window.OPSIC || {};
+            window.OPSIC.api = {
+                switchTool,
+                showToast,
+                setTheme,
+                openDrawer,
+                closeDrawer,
+                openShortcutsModal,
+                closeShortcutsModal,
+                renderJoomlaTool,
+                renderSimpleHtml,
+                renderBoldItalic,
+                renderCropCanvas,
+                getFormalDate,
+                getMilitaryFolder,
+                setProvinceInField,
+                toNormalText,
+                getRawJoomlaCode: () => rawJoomlaCode,
+                getBatchCropFiles: () => batchCropFiles,
+                getCurrentImg: () => currentImg,
+                handleImageSelection,
+                handleVideoSelection,
+                drawMilitaryWatermarkBanner,
+                getStrictOptimizedBlob,
+                getExportFormat: () => exportFormat,
+                getFormatShortName,
+                getVideoDuration: () => (videoOriginalElement ? videoOriginalElement.duration || 0 : 0),
+                setTrimRange,
+                updateTrimUI,
+                getPdfState: () => ({
+                    originalDoc: pdfCleanOriginalDoc,
+                    vectorDoc: pdfCleanVectorDoc,
+                    watermarkDoc: pdfWatermarkDoc,
+                    imageObj: pdfCleanImageObj,
+                    currentPage: pdfCleanCurrentPage,
+                    totalPages: pdfCleanTotalPages,
+                    actionMode: pdfCleanActionMode,
+                    sourceCanvas: pdfCleanSourceCanvas,
+                    outputCanvas: pdfCleanCanvas
+                }),
+                renderPdfCleanPage,
+                scheduleWatermarkRefresh
+            };
 
             // Inicialización de arranque
             if (typeof renderJoomlaTool === 'function') renderJoomlaTool();

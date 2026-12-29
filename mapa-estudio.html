@@ -1060,7 +1060,7 @@ const DEF = {
   mode: 'provincia', sel: 'pichincha', seq: false, queue: [], loop: false, group: [], groupPreset: '', groupStagger: .12,
   sKick: '', sTitle: '', sSub: '', sData: '', dataText: '', dataKind: 'ambos', cLow: '#f6d3d9', cHigh: '#830617', barMax: 160, barStagger: .12, barOrder: 'valor', barLabels: true, legend: true, dUnit: '',
   points: '', routes: '', ptSize: 1, ptStagger: .35, ptLabels: true, rtDur: 2.6, rtSeq: true, rtColor: '#CF0A2C', zoomLayers: true,
-  neighbors: true, landColor: '#f3f4f6', countryLabels: true, oceanLabel: true, relief: .35, reliefTop: true, volcanoes: false, rivers: false, riverColor: '#0068AD', riverLabels: true, road: false, roadColor: '#b8860b', cities: false, cityLevel: 'principales', batch: '',
+  neighbors: true, landColor: '#e4e6eb', countryLabels: true, oceanLabel: true, relief: .55, reliefTop: true, volcanoes: true, rivers: true, riverColor: '#0068AD', riverLabels: true, road: true, roadColor: '#b8860b', cities: true, cityLevel: 'principales', batch: '',
   music: false, musicVol: .5, musicOffset: 0, musicFadeIn: .5, musicFadeOut: 1.5, duck: .35, multi: '1920x1080,1080x1920,1080x1080', waMB: 16, gifW: '480', gifFps: '12',
   targetDur: 0, tIntro: .6, zoom: true, zoomFit: .5, zoomMax: 5, zoomDur: 1.4, liftDur: 1.0, lift: 70, overshoot: 1.4,
   textDur: .8, hold: 3, outDur: 1, outroLast: true, pulse: true, tTail: .5, mapIntro: 'ninguna', introDur: 1.8,
@@ -1070,22 +1070,22 @@ const DEF = {
   badge: 'pin', badgeSize: 150, badgeH: 150, ring: '#ffffff', ringW: 7, leader: true, wave: .5,
   layout: 'lado', kicker: 'Provincia de', upper: true, subTpl: 'Capital: {capital}', font: 'Outfit', weight: '800',
   textSize: 78, textColor: '#111111', subColor: '#3d434d', kickerColor: '#CF0A2C', accent: '#CF0A2C',
-  plate: 'auto', plateColor: '#ffffff', textAnim: 'deslizar', textShadow: false, dataOn: true,
-  tilt: 36, slab: 12, fill: '#e8e9ea', stroke: '#ffffff', strokeW: 1.6, slabColor: '#b0b4b8',
-  dim: .35, dimColor: '#ffffff', labels: false, labelColor: '#5f6670', labelSize: 15,
+  plate: 'solida', plateColor: '#ffffff', textAnim: 'deslizar', textShadow: false, dataOn: true,
+  tilt: 36, slab: 12, fill: '#ffffff', stroke: '#b0b4b8', strokeW: 1.6, slabColor: '#84898F',
+  dim: .35, dimColor: '#e8e9ea', labels: true, labelColor: '#374151', labelSize: 15,
   gal: true, galFrame: true, galGap: 450, galScale: 1, pad: .07, focusX: .5, focusY: .6,
-  bgMode: 'solido', bg: '#ffffff', bg2: '#e8e9ea', vignette: 0, title: '', titleColor: '#111111',
+  bgMode: 'degradado', bg: '#f5f5f6', bg2: '#d4d6d8', vignette: 0, title: '', titleColor: '#111111',
   logoPos: 'inf-der', logoSize: 120, logoAlpha: 1,
   cardIn: false, cardOut: false, cardDur: 2.6, cardBg: 'bitono', cardTitle: 'Ejército Ecuatoriano', cardLema: 'El Ejército de los ecuatorianos',
   sound: true, vol: .8, sWhoosh: .8, sImpact: .9, sClick: .7,
   expMode: 'cuadro', res: '1920x1080', fps: '60', mbps: 16, fmt: 'auto', pngAlpha: true,
   textDX: 0, textDY: 0, badgeDX: 0, badgeDY: 0, dataDX: 0, dataDY: 0, source: '', srcPos: 'inf-izq',
-  mosca: false, moscaText: '#EjércitoEcuatoriano', moscaPos: 'sup-der', moscaSize: 72, moscaAlpha: .9, moscaShield: true,
+  mosca: true, moscaText: '#EjércitoEcuatoriano', moscaPos: 'sup-der', moscaSize: 72, moscaAlpha: .9, moscaShield: true,
   scOn: false, scenes: [], scCur: 0, scXF: .5,
   titlePos: 'sup-izq', cardC1: '#00395f', cardC2: '#CF0A2C', cardAutoInk: true, cardInk: '#ffffff', cardAcc: '#CF0A2C', cardMark: 'escudo', cardMarkSize: .34,
   heatText: '', heatRadius: 60, heatAlpha: .8, heatPal: 'rojo', heatClip: true, subs: '', subStyle: 'caja', subPos: 'inf', subSize: 40,
-  reliefExag: 2.5, reliefDetail: true, lightPreset: 'clasica', lightAz: 315, lightAlt: 40, lightWarm: 0, waves: false, borderGlow: false, glowColor: '#CF0A2C',
-  locator: false, locPos: 'inf-der', locSize: 230, compass: false, scaleBar: false, compassPos: 'inf-izq', galTrip: false, cantonLabels: 'ninguno', coverAuto: true,
+  reliefExag: 2.8, reliefDetail: true, lightPreset: 'clasica', lightAz: 315, lightAlt: 40, lightWarm: 0, waves: true, borderGlow: true, glowColor: '#CF0A2C',
+  locator: true, locPos: 'inf-der', locSize: 230, compass: true, scaleBar: true, compassPos: 'inf-izq', galTrip: false, cantonLabels: 'ninguno', coverAuto: true,
   pinShape: 'gota', pinColor: 'contraste', pinFill: '#CF0A2C', pinStroke: '#ffffff', pinDot: '#ffffff', pinStrokeW: 0, pinSize: 1, pinHeight: 34, pinShadow: .6,
   pinIcon: 'punto', pinNum: '', pinLabel: 'pildora', pinText: '', pinKicker: '', pinLabelPos: 'der', pinLabelSize: 22, pinIn: 'cae', pinLoop: 'quieto', pinDelay: .35,
   markers: [], titles: [], titOn: true, kf: {}, kfs: {}, locks: {}, io: [], useIO: false, voiceOn: false, voiceAt: 0, voiceVol: 1, voiceDuck: true,
@@ -1924,6 +1924,7 @@ async function loadDEM(meta) {
   };
   DEM = { main: read(a, meta.main, GEO.main), gal: read(b, meta.gal, GEO.gal), mpu: meta.mpu || 32, cell: 463 * (meta.arcsec || 15) / 15 };
   DEMK = ''; $('demNote').textContent = 'Relieve calculado en el navegador con el modelo de elevación de Jonathan de Ferranti (viewfinderpanoramas.org, 15″ ≈ 460 m). La luz cambia las sombras del relieve y la sombra de la provincia elevada.';
+  if (!playing) render(T);
 }
 function shadeDEM(g) {
   const { z, w, h } = g, c = document.createElement('canvas'); c.width = w; c.height = h;
@@ -3772,7 +3773,7 @@ function loadLib(name, global) {
   if (window[global]) return Promise.resolve(window[global]);
   return LIBS[name] ||= new Promise((res, rej) => {
     const tryLoad = (srcs) => { if (!srcs.length) { delete LIBS[name]; return rej(new Error('lib')); } const s = document.createElement('script'); s.src = srcs[0]; s.onload = () => window[global] ? res(window[global]) : tryLoad(srcs.slice(1)); s.onerror = () => { s.remove(); tryLoad(srcs.slice(1)); }; document.head.append(s); };
-    tryLoad([name === 'mp4-muxer' ? 'https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.2/build/mp4-muxer.js' : 'https://cdn.jsdelivr.net/npm/webm-muxer@5.1.4/build/webm-muxer.js']);
+    tryLoad([`vendor/${name}.js`, name === 'mp4-muxer' ? 'https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.2/build/mp4-muxer.js' : 'https://cdn.jsdelivr.net/npm/webm-muxer@5.1.4/build/webm-muxer.js']);
   });
 }
 const fileBase = () => {
@@ -3942,7 +3943,7 @@ async function exportWhatsApp() {
 async function exportGIF() {
   await fontsReady(); busy(true, 'Preparando el GIF…');
   try {
-    const G = await import('https://cdn.jsdelivr.net/npm/gifenc@1.0.3/dist/gifenc.esm.js');
+    const G = await import('./vendor/gifenc.esm.js').catch(() => import('https://cdn.jsdelivr.net/npm/gifenc@1.0.3/dist/gifenc.esm.js'));
     const fps = +cfg.gifFps, n = Math.max(1, Math.round(DUR() * fps)), gw = Math.min(+cfg.gifW, W), gh = Math.round(gw * H / W / 2) * 2;
     const small = document.createElement('canvas'); small.width = gw; small.height = gh; const sx = small.getContext('2d', { willReadFrequently: true });
     const grab = i => { render(i / fps); sx.fillStyle = cfg.bgMode === 'transparente' || cfg.bgMode === 'croma' ? (cfg.bgMode === 'croma' ? cfg.bg : '#ffffff') : '#ffffff'; sx.fillRect(0, 0, gw, gh); sx.drawImage(cv, 0, 0, gw, gh); return sx.getImageData(0, 0, gw, gh).data; };
@@ -4248,7 +4249,7 @@ function openProj(i) {
   OVR = clone(p.OVR || {}); setRes(); buildWorld(); syncUI(); changed(true, 'font'); $('projDlg').close(); T = 0; if (!BUSY) setPlay(true);
   toast(`Proyecto «${p.n}» abierto`);
 }
-let UIST = { tab: 'contenido', adv: false, review: true, ...(store.get('ecuMapaUI') || {}) };
+let UIST = { tab: 'contenido', adv: true, review: true, ...(store.get('ecuMapaUI') || {}) };
 const saveUIST = () => store.set('ecuMapaUI', UIST);
 const TABN = { contenido: 'Contenido', estilo: 'Estilo', tiempo: 'Tiempo y sonido', exportar: 'Exportar' };
 function applyVis() {
@@ -6009,6 +6010,13 @@ async function start(hotData) {
   if (PLAYER) document.body.classList.add('player');
   const saved = PLAYER ? PLAYER.cfg : store.get('ecuMapaCfg'), src = !PLAYER && hotData && hotData.sel ? hotData : saved;
   if (src) for (const k in DEF) if (k in src && typeof src[k] === typeof DEF[k]) cfg[k] = src[k];
+  const CFG_VER = 2;
+  if (!PLAYER && store.get('ecuMapaCfgVer') !== CFG_VER) {
+    const upgradeKeys = ['bgMode', 'bg', 'bg2', 'fill', 'stroke', 'slabColor', 'dimColor', 'plate', 'plateColor', 'landColor', 'neighbors', 'countryLabels', 'oceanLabel', 'relief', 'reliefTop', 'reliefDetail', 'reliefExag', 'labels', 'labelColor', 'volcanoes', 'rivers', 'riverLabels', 'road', 'cities', 'waves', 'borderGlow', 'locator', 'compass', 'scaleBar', 'mosca', 'moscaShield', 'capPin', 'cantonLines', 'dataOn'];
+    for (const k of upgradeKeys) cfg[k] = clone(DEF[k]);
+    UIST.adv = true; saveUIST();
+    store.set('ecuMapaCfg', cfg); store.set('ecuMapaCfgVer', CFG_VER);
+  }
   if (!BYID[cfg.sel]?.sel) cfg.sel = DEF.sel;
   cfg.queue = (cfg.queue || []).filter(id => BYID[id]?.sel);
   OVR = PLAYER ? PLAYER.OVR || {} : store.get('ecuMapaOvr') || {};
@@ -6031,22 +6039,19 @@ async function start(hotData) {
   setPlay(true); pushHist();
   setTimeout(() => $('hint').style.opacity = 0, 7000);
   if (!PLAYER && !IS_EMBED && !UIST.tour) setTimeout(() => { if (!document.querySelector('dialog[open]')) startTour(); }, 1400);
-  if (URL_PARAMS.get('extras') === '1') {
-    fetch('mundo.json').then(r => r.ok ? r.json() : null).then(async d => {
-      if (!d) throw 0;
-      MUNDO = d; if (d.dem) loadDEM(d.dem).catch(() => {});
+  fetch('mundo.json').then(r => r.ok ? r.json() : null).then(async d => {
+    if (!d) return;
+    MUNDO = d; if (d.dem) loadDEM(d.dem).catch(() => {});
+    if (d.relief) {
       const [rm, rg] = await Promise.all([loadImg(d.relief.main), loadImg(d.relief.gal)]);
       RELIEF = rm ? { main: rm, mainBox: d.relief.mainBox, gal: rg, galBox: d.relief.galBox } : null;
-      buildWorld(); buildTimeline();
-    }).catch(() => {});
-    fetch('cant.json').then(r => r.ok ? r.json() : null).then(d => {
-      if (!d) throw 0;
-      CANT = d; buildWorld(); buildTimeline(); syncProv();
-    }).catch(() => { $('cantNote').textContent = 'Mapa oficial activo con las 24 provincias, Galápagos, banderas y pin de capital.'; syncProv(); });
-  } else {
-    $('cantNote').textContent = 'Mapa oficial activo con las 24 provincias, Galápagos, banderas y pin de capital.';
-    syncProv();
-  }
+    }
+    buildWorld(); buildTimeline(); if (!playing) render(T);
+  }).catch(() => {});
+  fetch('cant.json').then(r => r.ok ? r.json() : null).then(d => {
+    if (!d) throw 0;
+    CANT = d; buildWorld(); buildTimeline(); syncProv(); if (!playing) render(T);
+  }).catch(() => { $('cantNote').textContent = 'Mapa oficial activo con las 24 provincias, Galápagos, banderas y pin de capital.'; syncProv(); });
 }
 start({});
 }

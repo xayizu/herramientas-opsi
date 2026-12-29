@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Estudio de Mapa 3D del Ecuador | Ejército Ecuatoriano</title>
-<meta name="description" content="Estudio audiovisual 3D del mapa del Ecuador por provincias: relieve real, banderas, datos multi-año, columnas 3D, subtítulos bilingües, lengua de señas, corrección de color y exportación MP4, WebM, GIF, capas Premiere y mapa en vivo.">
+<meta name="description" content="Estudio audiovisual 3D del mapa del Ecuador por provincias y cantones: relieve real, vuelo tipo dron, ranking animado, mapa dividido, zonas seguras para redes, vista móvil, lengua de señas y exportación MP4, WebM, GIF, capas Premiere y mapa en vivo.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23CF0A2C'/%3E%3Cpath d='M0 70 L100 70 L100 100 L0 100 Z' fill='%2342783C'/%3E%3Cpath d='M0 60 L100 60 L100 70 L0 70 Z' fill='%230068AD'/%3E%3Ctext x='50' y='46' font-size='38' font-family='Arial,sans-serif' font-weight='900' fill='white' text-anchor='middle'%3EFF.AA%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,6 +32,21 @@ button,input,select,textarea{font:inherit;color:inherit}
 .cml li .chk{font-size:12.5px;white-space:nowrap;margin-top:4px}.cml li.empty{display:block;color:var(--muted);font-size:13px}.cmn{margin-left:auto;font-size:12.5px;color:var(--muted)}
 .cmpop{position:absolute;left:10px;top:10px;max-width:46%;background:#E5B822;color:#111;border-radius:8px;padding:6px 10px;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:5;pointer-events:none}.cmpop p{margin:2px 0}.cmpop b{font-variant-numeric:tabular-nums;margin-right:4px}
 .lb.sign{background:#4a4f57}
+.trh{position:relative}.trh .fd{width:16px!important;margin-left:-3px;color:#8a8a8a!important}.trh .fd svg{width:12px!important;height:12px!important;transition:transform .15s}
+.trh.fold .fd svg{transform:rotate(-90deg)}.trh.fold{gap:3px;overflow:hidden}.trh.fold>button:not(.fd){display:none}.trh.fold b{height:11px;font-size:8.5px;width:20px}.trh.fold span{font-size:10px}
+.trh.short>button:not(.fd){width:18px;height:18px}.trh.short b{height:15px}
+.trz{position:absolute;left:0;right:0;bottom:-3px;height:6px;cursor:row-resize;z-index:3}.trz:hover{background:rgba(207,10,44,.5)}
+.tl .lane.fold .lb{font-size:0!important;padding:0!important;top:2px!important;bottom:2px!important;height:auto!important;border-width:0}
+.tl .lane.fold .sfx{top:2px}.tl .lane.short .lb{font-size:10px}
+.tlz select{height:24px;background:#2a2a2a;color:#ddd;border:1px solid #3d3d3d;border-radius:4px;font-size:12px}
+.tlb#laneFold,.tlb#laneOpen{width:auto;padding:0 7px;font-size:11.5px}
+#safeSel{height:28px;max-width:190px;font-size:12px}.chip.phb{height:28px;padding:0 9px;font-size:12px}
+#phoneDlg{width:min(880px,96vw)}#phoneDlg .db.phb2{display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap}#phoneDlg .phone{width:max-content}
+.phone{padding:12px;background:#0b0b0b;border-radius:38px;box-shadow:0 0 0 2px #333,0 16px 40px rgba(0,0,0,.45);flex:none}
+.phscr{position:relative;border-radius:28px;overflow:hidden;background:#000}.phscr canvas{position:absolute;inset:0}
+.phside{flex:1;min-width:240px}.phh{margin:14px 0 6px;font-size:14px}
+.phl{list-style:none;padding:0;margin:0;display:grid;gap:5px}.phl li{display:flex;align-items:center;gap:8px;font-size:13px}.phl li span{flex:1}
+.phl li i{width:10px;height:10px;border-radius:50%;background:#42783C;flex:none}.phl li.mid i{background:#E5B822}.phl li.bad i{background:#CF0A2C}.phl li b{font-variant-numeric:tabular-nums}
 
 .top{display:flex;align-items:center}
 .top h1{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -280,7 +295,7 @@ dialog{background:#252525;color:#e6e6e6}
 .tl .lane.off{opacity:.35}
 .tl .lane.lmap{height:30px}
 .tl .lb{position:absolute;top:3px;bottom:3px;border-radius:3px;font-size:11px;font-weight:600;color:#fff;padding:0 6px;display:flex;align-items:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;border:1px solid rgba(255,255,255,.18);cursor:pointer}
-.tl .lane.tall .lb.r1{bottom:auto;height:19px}.tl .lane.tall .lb.r2{top:auto;height:19px}
+.tl .lane.tall .lb.r1{bottom:auto;height:calc(50% - 4px)}.tl .lane.tall .lb.r2{top:auto;height:calc(50% - 4px)}
 .lb.txt{background:#5a3fa0}.lb.subs{background:#1e6fa8}.lb.card{background:#830617}.lb.flag{background:#b8860b}.lb.pin{background:#a33a4c}.lb.lay{background:#42783C}.lb.mus{background:#1f6b5d}.lb.scn{background:#555}
 .tl .sfx{position:absolute;bottom:3px;width:3px;margin-left:-1px;background:#4fc08d;border-radius:1px;pointer-events:none}
 .tl .ph-k{z-index:6}
@@ -562,6 +577,8 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border:1px solid var(--l
       <button type="button" data-mi="key">Ir al cuadro completo<kbd>K</kbd></button>
       <button type="button" data-mi="maxf">Maximizar o restaurar el marco<kbd>`</kbd></button>
       <button type="button" data-mi="cmp">Comparar lado a lado</button>
+      <button type="button" data-mi="phone">Ver como en el celular</button>
+      <button type="button" data-mi="foldEmpty">Plegar las pistas vacías</button>
       <button type="button" data-mi="rend">Renderizar la previsualización<kbd>Intro</kbd></button>
       <hr>
       <button type="button" data-mi="ws-contenido">Controles: Contenido<kbd>1</kbd></button>
@@ -598,7 +615,7 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border:1px solid var(--l
   </div>
 </section>
 <section class="tlpanel pnl" aria-label="Línea de tiempo">
-  <div class="pnlh"><span class="pt">Línea de tiempo · <b id="seqName">Secuencia</b></span><input class="tc big" id="tcNow" value="00:00:00:00" aria-label="Tiempo actual" spellcheck="false"><span class="tltools"><button type="button" class="tlb" id="toolSel" aria-pressed="true" title="Herramienta de selección (V)" aria-label="Herramienta de selección"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6.5 1.8L9.5 19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="tlb" id="toolRaz" aria-pressed="false" title="Cuchilla (C): clic para cortar un rótulo o subtítulo" aria-label="Cuchilla"><svg viewBox="0 0 24 24"><path d="M6 7a2.5 2.5 0 1 0 0 .1M6 17a2.5 2.5 0 1 0 0 .1M8 8.5L20 18M8 15.5L20 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><i class="tlsep"></i><button type="button" class="tlb" id="snapBtn" aria-pressed="true" title="Ajuste magnético (S)" aria-label="Ajuste magnético"><svg viewBox="0 0 24 24"><path d="M6 4v8a6 6 0 0 0 12 0V4h-4v8a2 2 0 0 1-4 0V4zM6 8h4M14 8h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="tlb rb" id="rendBtn" title="Renderizar la previsualización (Enter): se reproduce fluida, con la calidad final" aria-label="Renderizar la previsualización">Render</button></span><span class="sp"></span><label class="tlz">Zoom <input type="range" id="tlZoom" min="1" max="8" step=".1" value="1" aria-label="Zoom de la línea de tiempo"></label></div>
+  <div class="pnlh"><span class="pt">Línea de tiempo · <b id="seqName">Secuencia</b></span><input class="tc big" id="tcNow" value="00:00:00:00" aria-label="Tiempo actual" spellcheck="false"><span class="tltools"><button type="button" class="tlb" id="toolSel" aria-pressed="true" title="Herramienta de selección (V)" aria-label="Herramienta de selección"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6.5 1.8L9.5 19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="tlb" id="toolRaz" aria-pressed="false" title="Cuchilla (C): clic para cortar un rótulo o subtítulo" aria-label="Cuchilla"><svg viewBox="0 0 24 24"><path d="M6 7a2.5 2.5 0 1 0 0 .1M6 17a2.5 2.5 0 1 0 0 .1M8 8.5L20 18M8 15.5L20 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><i class="tlsep"></i><button type="button" class="tlb" id="snapBtn" aria-pressed="true" title="Ajuste magnético (S)" aria-label="Ajuste magnético"><svg viewBox="0 0 24 24"><path d="M6 4v8a6 6 0 0 0 12 0V4h-4v8a2 2 0 0 1-4 0V4zM6 8h4M14 8h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="tlb rb" id="rendBtn" title="Renderizar la previsualización (Enter): se reproduce fluida, con la calidad final" aria-label="Renderizar la previsualización">Render</button></span><span class="sp"></span><label class="tlz">Pistas <select id="laneSize" aria-label="Altura de las pistas"><option value="s">Compactas</option><option value="m">Normales</option><option value="l">Grandes</option></select></label><button type="button" class="tlb" id="laneFold" title="Plegar las pistas vacías">Plegar vacías</button><button type="button" class="tlb" id="laneOpen" title="Desplegar todas las pistas">Desplegar</button><label class="tlz">Zoom <input type="range" id="tlZoom" min="1" max="8" step=".1" value="1" aria-label="Zoom de la línea de tiempo"></label></div>
   <div class="tlgrid">
     <div class="tlheads">
       <div class="trh rul"></div>
@@ -639,6 +656,8 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border:1px solid var(--l
     <button type="button" data-fa="4:5" aria-pressed="false" title="Retrato 4:5: Instagram y Facebook"><i class="ar" style="width:13px;height:16.5px"></i><b>4:5</b><small>Retrato</small></button>
     <select id="fmtQ" aria-label="Calidad del video horizontal"><option value="1280x720">HD 720p</option><option value="1920x1080">Full HD 1080p</option><option value="3840x2160">4K</option></select>
     <span class="fmtinfo" id="fmtInfo"></span>
+    <select id="safeSel" aria-label="Zonas seguras de las redes" title="Muestra qué partes tapan los botones de cada red (formato vertical)"><option value="no">Sin zonas de redes</option><option value="tiktok">Zonas de TikTok</option><option value="reels">Zonas de Instagram Reels</option><option value="shorts">Zonas de YouTube Shorts</option><option value="facebook">Zonas de Facebook Reels</option></select>
+    <button type="button" class="chip phb" id="phoneBtn" title="Ver la pieza en el tamaño de un teléfono">📱 Celular</button>
   </div>
   <div class="stagewrap" id="wrap">
     <div class="stagebox" id="box">
@@ -966,6 +985,20 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border:1px solid var(--l
     <ul class="plist" id="projList"></ul>
   </div>
 </dialog>
+<dialog id="phoneDlg" aria-labelledby="phoneT">
+  <div class="dh"><h3 id="phoneT">Vista como en el celular</h3><button class="ib" data-close aria-label="Cerrar"><svg><use href="#i-x"/></svg></button></div>
+  <div class="db phb2">
+    <div class="phone"><div class="phscr" id="phScr"><canvas id="phCv"></canvas><canvas id="phOv"></canvas></div></div>
+    <div class="phside">
+      <div class="btns"><button type="button" class="pill red" id="phPlay" style="height:34px">Reproducir</button><button type="button" class="chip" id="phRot">Girar el teléfono</button></div>
+      <label class="f"><span>Tamaño</span><select id="phSize"><option value="real">Real aproximado (pantalla de 6,1″)</option><option value="grande">Más grande</option></select></label>
+      <label class="f"><span>Interfaz de la red</span><select id="phSafe"><option value="no">Ninguna</option><option value="tiktok">TikTok</option><option value="reels">Instagram Reels</option><option value="shorts">YouTube Shorts</option><option value="facebook">Facebook Reels</option></select></label>
+      <h4 class="phh">¿Se lee en el teléfono?</h4>
+      <ul class="phl" id="phList"></ul>
+      <p class="note">Tamaño de la letra en el teléfono. Menos de 8 px casi no se lee; de 8 a 11 px se lee de cerca. El tamaño en pantalla es aproximado: depende de tu monitor. Las zonas de las redes son aproximadas porque las aplicaciones cambian su diseño.</p>
+    </div>
+  </div>
+</dialog>
 <dialog id="helpDlg" aria-labelledby="helpT">
   <div class="dh"><h3 id="helpT">Ayuda y atajos de teclado</h3><button class="ib" data-close aria-label="Cerrar"><svg><use href="#i-x"/></svg></button></div>
   <div class="db">
@@ -990,6 +1023,7 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border:1px solid var(--l
       <tr><td><kbd>Ctrl</kbd>+<kbd>C</kbd> · <kbd>Ctrl</kbd>+<kbd>V</kbd></td><td>Copiar el rótulo elegido · pegar en el cabezal (también en otra pieza)</td></tr>
       <tr><td><kbd>I</kbd> · <kbd>O</kbd></td><td>Entrada y salida del tramo a exportar (<kbd>Ctrl</kbd>+<kbd>Mayús</kbd>+<kbd>X</kbd> las quita)</td></tr>
       <tr><td><kbd>Intro</kbd></td><td>Renderizar la previsualización para verla fluida</td></tr>
+      <tr><td>Doble clic en una pista</td><td>Plegarla o desplegarla (su borde inferior se arrastra para cambiar la altura)</td></tr>
       <tr><td><kbd>N</kbd></td><td>Agregar un comentario de revisión en el cabezal (no sale en el video)</td></tr>
       <tr><td><kbd>`</kbd> (tecla a la izquierda del 1)</td><td>Maximizar o restaurar la ventana bajo el ratón</td></tr>
       <tr><td><kbd>Mayús</kbd>+<kbd>1</kbd> <kbd>3</kbd> <kbd>4</kbd> <kbd>5</kbd> <kbd>6</kbd> <kbd>7</kbd> <kbd>8</kbd></td><td>Ir a Proyecto, Línea de tiempo, Programa, Controles de efectos, Mezclador de audio, Efectos, Medios</td></tr>
@@ -1118,11 +1152,13 @@ const DEF = {
   cardLayout: 'centro', cardOutSame: true, cardOutTitle: '#EjércitoEcuatoriano', cardOutLema: 'El Ejército de los ecuatorianos', cardTitleSize: 1,
   cardAnim: 'tricolor', cardOver: .55, scCardDur: 2.2, scCardNum: true, scFold: {}, colW: 1, yearStep: 1.6, yearBadge: true, flowW: 1, flowLabels: true,
   ccOn: false, ccPreset: 'ninguno', ccBright: 0, ccContrast: 0, ccSat: 0, ccTemp: 0, ccVig: 0, notes: [], subBi: 'ambos',
-  signOn: false, signPos: 'inf-der', signSize: .38, signShape: 'redondo', signAt: 0, signBorder: '#ffffff', cardV14: true
+  signOn: false, signPos: 'inf-der', signSize: .38, signShape: 'redondo', signAt: 0, signBorder: '#ffffff', cardV14: true,
+  dataLevel: 'provincia', cantLabN: 8, rankOn: false, rankN: 8, rankPos: 'der', rankTitle: '', splitOn: false, splitA: '', splitB: '',
+  droneOn: false, droneP: .6, droneTilt: 58, dronePath: 'cordillera', droneHaze: .5
 };
-const CONTENT_KEYS = ['notes', 'scFold', 'signOn', 'signAt', 'locks', 'io', 'useIO', 'voiceOn', 'voiceAt', 'markers', 'titles', 'kf', 'kfs', 'zones', 'heatText', 'subs', 'mode', 'sel', 'seq', 'queue', 'loop', 'group', 'groupPreset', 'sKick', 'sTitle', 'sSub', 'sData', 'dataText', 'points', 'routes', 'multi', 'music', 'batch', 'source', 'textDX', 'textDY', 'badgeDX', 'badgeDY', 'dataDX', 'dataDY', 'scOn', 'scenes', 'scCur'];
+const CONTENT_KEYS = ['notes', 'scFold', 'signOn', 'signAt', 'locks', 'io', 'useIO', 'voiceOn', 'voiceAt', 'markers', 'titles', 'kf', 'kfs', 'zones', 'heatText', 'subs', 'mode', 'sel', 'seq', 'queue', 'loop', 'group', 'groupPreset', 'sKick', 'sTitle', 'sSub', 'sData', 'dataText', 'dataLevel', 'rankTitle', 'splitA', 'splitB', 'points', 'routes', 'multi', 'music', 'batch', 'source', 'textDX', 'textDY', 'badgeDX', 'badgeDY', 'dataDX', 'dataDY', 'scOn', 'scenes', 'scCur'];
 /* Claves que guarda cada escena encadenada */
-const SCENE_KEYS = ['zones', 'heatText', 'mode', 'sel', 'seq', 'queue', 'group', 'groupPreset', 'sKick', 'sTitle', 'sSub', 'sData', 'dataText', 'points', 'routes', 'source', 'textDX', 'textDY', 'badgeDX', 'badgeDY', 'dataDX', 'dataDY'];
+const SCENE_KEYS = ['zones', 'heatText', 'mode', 'sel', 'seq', 'queue', 'group', 'groupPreset', 'sKick', 'sTitle', 'sSub', 'sData', 'dataText', 'dataLevel', 'rankOn', 'rankTitle', 'splitOn', 'splitA', 'splitB', 'points', 'routes', 'source', 'textDX', 'textDY', 'badgeDX', 'badgeDY', 'dataDX', 'dataDY'];
 const OVK = ['cardIn', 'cardOut', 'mapIntro', 'targetDur', 'atmos'];
 const CMPD = () => cfg.cmpDur;
 const clone = v => JSON.parse(JSON.stringify(v));
@@ -1168,6 +1204,12 @@ const UI = [
   ['anim', 'outroLast', 'Volver al mapa completo al final', 'c'],
   ['anim', 'pulse', 'Ondas en el mapa al elevarse', 'c'],
 
+  ['cam', null, 'Vuelo de dron', 'h'],
+  ['cam', 'droneOn', 'Vuelo de cámara tipo dron (vista baja en perspectiva)', 'c'],
+  ['cam', 'dronePath', 'Recorrido', 's', { cordillera: 'Por la cordillera, de sur a norte', directo: 'Directo a la provincia' }],
+  ['cam', 'droneP', 'Perspectiva', 'r', [.2, 1, .05, '%']],
+  ['cam', 'droneTilt', 'Inclinación del vuelo', 'r', [30, 72, 1, '°']],
+  ['cam', 'droneHaze', 'Bruma en el horizonte', 'r', [0, 1, .05, '%']],
   ['cam', 'zoom', 'Acercar la cámara a la provincia', 'c'],
   ['cam', 'zoomFit', 'Tamaño de la provincia al acercar', 'r', [.2, .9, .01, '%']],
   ['cam', 'zoomMax', 'Zoom máximo', 'r', [1, 10, .1, '×']],
@@ -1193,6 +1235,8 @@ const UI = [
   ['lift', 'shadow', 'Sombra sobre el mapa', 'r', [0, 1, .05, '%']],
   ['lift', ['socket'], ['Hueco que deja en el mapa'], 'cc'],
 
+  ['data', 'dataLevel', 'Nivel de la tabla', 's', { provincia: 'Provincias', canton: 'Cantones' }],
+  ['data', 'cantLabN', 'Cifras visibles sobre el mapa (cantones)', 'r', [0, 30, 1, '']],
   ['data', 'dataKind', 'Mostrar', 's', { ambos: 'Colores y provincias elevadas (barras 3D)', color: 'Solo colores', barras: 'Solo provincias elevadas', columnas: 'Colores y columnas 3D sobre cada provincia' }],
   ['data', 'colW', 'Grosor de las columnas', 'r', [.5, 2.5, .05, '×']],
   ['data', ['cLow', 'cHigh'], ['Valor bajo', 'Valor alto'], 'cc'],
@@ -1205,6 +1249,15 @@ const UI = [
   ['data', null, 'Varios años', 'h'],
   ['data', 'yearStep', 'Tiempo por año', 'r', [.6, 5, .1, 's']],
   ['data', 'yearBadge', 'Contador del año en pantalla', 'c'],
+  ['data', null, 'Ranking', 'h'],
+  ['data', 'rankOn', 'Ranking animado junto al mapa', 'c'],
+  ['data', 'rankN', 'Cuántos se muestran', 'r', [3, 15, 1, '']],
+  ['data', 'rankPos', 'Lado (en horizontal)', 's', { der: 'A la derecha', izq: 'A la izquierda' }],
+  ['data', 'rankTitle', 'Título del ranking', 't', 'Ej.: Efectivos por provincia'],
+  ['data', null, 'Antes y después', 'h'],
+  ['data', 'splitOn', 'Mapa dividido: dos años lado a lado', 'c'],
+  ['data', 'splitA', 'Año de la izquierda (o de arriba)', 't', 'El primero de la tabla'],
+  ['data', 'splitB', 'Año de la derecha (o de abajo)', 't', 'El último de la tabla'],
   ['layers', 'ptSize', 'Tamaño de los puntos', 'r', [.5, 2, .05, '×']],
   ['layers', 'ptStagger', 'Desfase entre puntos', 'r', [0, 1.5, .05, 's']],
   ['layers', 'ptLabels', 'Nombres de los puntos', 'c'],
@@ -1436,9 +1489,9 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const num = v => (+v).toFixed(1).replace('.', ',');
 
 /* Controles esenciales (vista básica) y modos en que aplica cada control */
-const BASIC = new Set(['cardAnim', 'cardOver', 'scCardDur', 'colW', 'yearStep', 'flowW', 'subBi', 'ccOn', 'ccPreset', 'signOn', 'signPos', 'signSize', 'signAt', 'useIO', 'sfxCard', 'sfxLift', 'sfxEnd', 'atmos', 'clouds', 'scTrans', 'rtRoad', 'zoneHatch', 'zoneLabels', 'countUp', 'pinShape', 'pinColor', 'pinFill', 'pinIcon', 'pinLabel', 'pinText', 'pinIn', 'pinLoop', 'lightPreset', 'relief', 'locator', 'compass', 'scaleBar', 'waves', 'borderGlow', 'galTrip', 'cantonLabels', 'subStyle', 'heatRadius', 'heatPal', 'titlePos', 'moscaPos', 'cardBg', 'cardC1', 'cardC2', 'cardMark', 'cardTitle', 'cardLema', 'cardOutSame', 'cardOutTitle', 'cardOutLema', 'targetDur', 'mapIntro', 'hold', 'lift', 'top', 'badge', 'badgeSize', 'layout', 'kicker', 'subTpl', 'source', 'font', 'textSize', 'plate', 'bgMode', 'bg', 'title', 'mosca', 'moscaText', 'cardIn', 'cardOut', 'sound', 'music', 'res', 'fps', 'fmt', 'dataKind', 'cLow', 'cHigh', 'tilt', 'rivers', 'road', 'cities', 'capPin', 'ptLabels', 'rtColor', 'scXF']);
+const BASIC = new Set(['dataLevel', 'rankOn', 'splitOn', 'splitA', 'splitB', 'droneOn', 'droneP', 'cardAnim', 'cardOver', 'scCardDur', 'colW', 'yearStep', 'flowW', 'subBi', 'ccOn', 'ccPreset', 'signOn', 'signPos', 'signSize', 'signAt', 'useIO', 'sfxCard', 'sfxLift', 'sfxEnd', 'atmos', 'clouds', 'scTrans', 'rtRoad', 'zoneHatch', 'zoneLabels', 'countUp', 'pinShape', 'pinColor', 'pinFill', 'pinIcon', 'pinLabel', 'pinText', 'pinIn', 'pinLoop', 'lightPreset', 'relief', 'locator', 'compass', 'scaleBar', 'waves', 'borderGlow', 'galTrip', 'cantonLabels', 'subStyle', 'heatRadius', 'heatPal', 'titlePos', 'moscaPos', 'cardBg', 'cardC1', 'cardC2', 'cardMark', 'cardTitle', 'cardLema', 'cardOutSame', 'cardOutTitle', 'cardOutLema', 'targetDur', 'mapIntro', 'hold', 'lift', 'top', 'badge', 'badgeSize', 'layout', 'kicker', 'subTpl', 'source', 'font', 'textSize', 'plate', 'bgMode', 'bg', 'title', 'mosca', 'moscaText', 'cardIn', 'cardOut', 'sound', 'music', 'res', 'fps', 'fmt', 'dataKind', 'cLow', 'cHigh', 'tilt', 'rivers', 'road', 'cities', 'capPin', 'ptLabels', 'rtColor', 'scXF']);
 const MODEK = { groupStagger: 'grupo', route: 'provincia', routeTrail: 'provincia', counter: 'provincia', backToMap: 'provincia', kicker: 'provincia', subTpl: 'provincia', zoomLayers: 'mapa', topMode: 'provincia,grupo' };
-const COND = { cardOver: () => cfg.cardBg === 'foto', scCardDur: () => cfg.scTrans === 'cortinilla', scCardNum: () => cfg.scTrans === 'cortinilla', colW: () => cfg.dataKind === 'columnas', ccPreset: () => cfg.ccOn, ccBright: () => cfg.ccOn, ccContrast: () => cfg.ccOn, ccSat: () => cfg.ccOn, ccTemp: () => cfg.ccOn, ccVig: () => cfg.ccOn, signPos: () => cfg.signOn, signSize: () => cfg.signOn, signShape: () => cfg.signOn, signAt: () => cfg.signOn, signBorder: () => cfg.signOn, scXF: () => cfg.scTrans === 'fundido', cmpDur: () => cfg.scTrans === 'cortina', cmpLabels: () => cfg.scTrans === 'cortina', atmosDur: () => cfg.atmos !== 'ninguna', cloudSpeed: () => cfg.clouds > 0, countDur: () => cfg.countUp,  pinFill: () => cfg.pinColor === 'propio', pinNum: () => cfg.pinIcon === 'numero', pinText: () => cfg.pinLabel !== 'ninguna', pinKicker: () => cfg.pinLabel !== 'ninguna', pinLabelPos: () => cfg.pinLabel !== 'ninguna', pinLabelSize: () => cfg.pinLabel !== 'ninguna', pinHeight: () => cfg.pinShape !== 'punto',  lightAz: () => cfg.lightPreset === 'personal', lightAlt: () => cfg.lightPreset === 'personal', lightWarm: () => cfg.lightPreset === 'personal', reliefExag: () => cfg.reliefDetail, locPos: () => cfg.locator, locSize: () => cfg.locator, compassPos: () => cfg.compass || cfg.scaleBar, glowColor: () => cfg.borderGlow,  cardC1: () => ['color', 'degradado'].includes(cfg.cardBg), cardInk: () => !cfg.cardAutoInk, cardOutTitle: () => !cfg.cardOutSame, cardOutLema: () => !cfg.cardOutSame, moscaText: () => cfg.mosca, moscaPos: () => cfg.mosca, moscaShield: () => cfg.mosca, moscaSize: () => cfg.mosca, moscaAlpha: () => cfg.mosca, titlePos: () => !!cfg.title.trim(), srcPos: () => !!cfg.source.trim(), cardMarkSize: () => cfg.cardMark !== 'ninguno' };
+const COND = { cantLabN: () => cfg.dataLevel === 'canton', rankN: () => cfg.rankOn, rankPos: () => cfg.rankOn, rankTitle: () => cfg.rankOn, splitA: () => cfg.splitOn, splitB: () => cfg.splitOn, dronePath: () => cfg.droneOn, droneP: () => cfg.droneOn, droneTilt: () => cfg.droneOn, droneHaze: () => cfg.droneOn, cardOver: () => cfg.cardBg === 'foto', scCardDur: () => cfg.scTrans === 'cortinilla', scCardNum: () => cfg.scTrans === 'cortinilla', colW: () => cfg.dataKind === 'columnas', ccPreset: () => cfg.ccOn, ccBright: () => cfg.ccOn, ccContrast: () => cfg.ccOn, ccSat: () => cfg.ccOn, ccTemp: () => cfg.ccOn, ccVig: () => cfg.ccOn, signPos: () => cfg.signOn, signSize: () => cfg.signOn, signShape: () => cfg.signOn, signAt: () => cfg.signOn, signBorder: () => cfg.signOn, scXF: () => cfg.scTrans === 'fundido', cmpDur: () => cfg.scTrans === 'cortina', cmpLabels: () => cfg.scTrans === 'cortina', atmosDur: () => cfg.atmos !== 'ninguna', cloudSpeed: () => cfg.clouds > 0, countDur: () => cfg.countUp,  pinFill: () => cfg.pinColor === 'propio', pinNum: () => cfg.pinIcon === 'numero', pinText: () => cfg.pinLabel !== 'ninguna', pinKicker: () => cfg.pinLabel !== 'ninguna', pinLabelPos: () => cfg.pinLabel !== 'ninguna', pinLabelSize: () => cfg.pinLabel !== 'ninguna', pinHeight: () => cfg.pinShape !== 'punto',  lightAz: () => cfg.lightPreset === 'personal', lightAlt: () => cfg.lightPreset === 'personal', lightWarm: () => cfg.lightPreset === 'personal', reliefExag: () => cfg.reliefDetail, locPos: () => cfg.locator, locSize: () => cfg.locator, compassPos: () => cfg.compass || cfg.scaleBar, glowColor: () => cfg.borderGlow,  cardC1: () => ['color', 'degradado'].includes(cfg.cardBg), cardInk: () => !cfg.cardAutoInk, cardOutTitle: () => !cfg.cardOutSame, cardOutLema: () => !cfg.cardOutSame, moscaText: () => cfg.mosca, moscaPos: () => cfg.mosca, moscaShield: () => cfg.mosca, moscaSize: () => cfg.mosca, moscaAlpha: () => cfg.mosca, titlePos: () => !!cfg.title.trim(), srcPos: () => !!cfg.source.trim(), cardMarkSize: () => cfg.cardMark !== 'ninguno' };
 const SWATCH = [['#CF0A2C', 'Rojo institucional'], ['#84898F', 'Gris institucional'], ['#42783C', 'Verde institucional'], ['#0068AD', 'Azul institucional']];
 const SECOF = sec => sec === 'music' ? 'snd' : sec;
 const SECK = { zones: ['zones'], heat: ['heatText'], subs: ['subs'], qa: ['mode', 'sel', 'seq', 'queue', 'group', 'groupPreset', 'sKick', 'sTitle', 'sSub', 'sData', 'dataText'], layers: ['points', 'routes'], text: ['textDX', 'textDY', 'badgeDX', 'badgeDY', 'dataDX', 'dataDY'], scenes: ['scOn'] };
@@ -1707,7 +1760,7 @@ function groupIds() { const set = new Set(cfg.group.filter(id => WORLD.byId[id])
 function regionOf(ids) { for (const k in REGIONS) { const r = REGIONS[k][1].filter(id => WORLD.byId[id]); if (r.length && r.length === ids.length && r.every(id => ids.includes(id))) return REGIONS[k][0]; } return ''; }
 function durs() {
   return { card: cfg.cardIn ? cfg.cardDur : 0, intro: cfg.mapIntro !== 'ninguna' ? cfg.introDur : 0, wait: cfg.tIntro, zoom: cfg.zoomDur, lift: cfg.liftDur, text: cfg.textDur, canton: cfg.cantonDur, hold: cfg.hold, out: cfg.outDur, tail: cfg.tTail, cardOut: cfg.cardOut ? cfg.cardDur : 0,
-    stagger: cfg.groupStagger, bstag: cfg.barStagger, rt: cfg.rtDur, pst: cfg.ptStagger };
+    stagger: cfg.groupStagger, bstag: DATA && DATA.order.length > 24 ? Math.min(cfg.barStagger, 2.4 / DATA.order.length) : cfg.barStagger, rt: cfg.rtDur, pst: cfg.ptStagger };
 }
 function layersDur(D, f) {
   const np = LAYERS.pts.length, nr = LAYERS.rts.length;
@@ -1725,7 +1778,7 @@ function layout(D, ids, f) {
   if (mode === 'provincia') {
     segs = ids.map((id, i) => {
       const s = { kind: 'provincia', id, ids: [id], i, last: i === ids.length - 1 };
-      const fz = cfg.galTrip && (id === 'galapagos' || ids[i - 1] === 'galapagos') ? 2 : 1;
+      const fz = (cfg.galTrip && (id === 'galapagos' || ids[i - 1] === 'galapagos') ? 2 : 1) * (cfg.droneOn ? 1.8 : 1);
       s.zS = t; s.zE = t + D.zoom * fz;
       s.lS = t + D.zoom * fz * .55; s.lE = s.lS + D.lift;
       s.bS = s.lS + D.lift * .45; s.bE = s.bS + .65 * f;
@@ -1751,7 +1804,7 @@ function layout(D, ids, f) {
       s.zE = t + D.zoom; s.colS = t + D.zoom * .3; s.colE = s.colS + 1.2 * f;
       s.lS = bars ? s.colE - .4 * f : s.colE; s.lE = bars ? s.lS + D.lift + D.bstag * Math.max(0, n - 1) : s.lS;
       s.tS = t + .3 * f; s.tE = s.tS + D.text;
-      if (ny > 1) { s.yS = Math.max(s.lE, s.colE) + .4 * f; s.yE = s.yS + (ny - 1) * cfg.yearStep * f; }
+      if (ny > 1 && !cfg.splitOn) { s.yS = Math.max(s.lE, s.colE) + .4 * f; s.yE = s.yS + (ny - 1) * cfg.yearStep * f; }
     } else {
       s.zE = t + (LD && cfg.zoomLayers ? D.zoom : 0); s.lS = s.lE = t;
       s.tS = t + .3 * f; s.tE = s.tS + D.text;
@@ -1821,13 +1874,13 @@ function buildTL1() {
 function tlNotes() {
   const info = TL.info;
   $('durNote').textContent = SCN ? 'Con escenas encadenadas, cada escena dura la suma de sus fases y la «Duración total objetivo» no se aplica.' : info || 'Con «Duración total objetivo» en 0, el video dura la suma de las fases.';
-  $('dataNote').textContent = cfg.dataText.trim() ? `${DATA.order.length} provincia${DATA.order.length === 1 ? '' : 's'} reconocida${DATA.order.length === 1 ? '' : 's'}` + (DATA.order.length ? ` (de ${fmtNum(DATA.min)} a ${fmtNum(DATA.max)})` : '') + (DATA.bad.length ? `. Sin reconocer: ${DATA.bad.join(' · ')}` : '.') : 'Acepta tabulador, punto y coma o coma como separador, y los nombres con o sin tildes.';
+  $('dataNote').textContent = cfg.dataText.trim() ? `${DATA.order.length} ${DATA.lvl === 'canton' ? (DATA.order.length === 1 ? 'cantón reconocido' : 'cantones reconocidos') : (DATA.order.length === 1 ? 'provincia reconocida' : 'provincias reconocidas')}` + (DATA.order.length ? ` (de ${fmtNum(DATA.min)} a ${fmtNum(DATA.max)})` : '') + (DATA.bad.length ? `. Sin reconocer: ${DATA.bad.join(' · ')}` : '.') : 'Acepta tabulador, punto y coma o coma como separador, y los nombres con o sin tildes.';
   $('ptNote').textContent = LAYERS.badP.length ? `Sin ubicar (revisa las coordenadas): ${LAYERS.badP.join(', ')}.` : (LAYERS.pts.length ? `${LAYERS.pts.length} punto${LAYERS.pts.length === 1 ? '' : 's'} en el mapa. ` : '') + 'Tipos: operativo, emergencia, ceremonia, base (cambian el color). Las coordenadas se copian de Google Maps («-0.18, -78.47»). En «Solo mapa» también puedes hacer clic en el mapa para agregar un punto.';
   $('rtNote').textContent = LAYERS.badR.length ? `No reconocidos: ${LAYERS.badR.join(', ')}. Usa capitales, lugares conocidos, nombres de tus puntos o «lat, lng».` : 'Vehículos: camión, helicóptero, avión, barco. Con una cifra en vez de vehículo («Quito > Guayaquil; 1 200 efectivos») la ruta es una flecha de cantidad. Origen y destino pueden ser capitales provinciales, lugares conocidos (Manta, Salinas, Baltra, Puerto Ayora, Coca, Shell, Huaquillas…), el nombre de un punto de la lista de arriba o coordenadas «lat, lng». Se pueden encadenar: «Quito > Latacunga > Ambato».';
 }
 
 /* ================= cámara ================= */
-function camOverview() {
+function camOverview0() {
   const b = WORLD.bb, ww = b[2] - b[0], wh = b[3] - b[1], pad = cfg.pad, k = Math.cos(cfg.tilt * D2R), slabPx = cfg.slab * U;
   const s = Math.min(W * (1 - 2 * pad) / ww, (H * (1 - 2 * pad) - slabPx) / (wh * k));
   return { s, cx: (b[0] + b[2]) / 2, cy: (b[1] + b[3]) / 2, ax: W / 2, ay: H / 2 - slabPx / 2, r: 0, tilt: cfg.tilt };
@@ -1847,7 +1900,7 @@ function camBox(b, seg, t, ovr, fit = cfg.zoomFit, maxMul = cfg.zoomMax) {
 function textAtBottom() { const l = cfg.layout; if (l === 'ninguno') return false; if (cfg.mode === 'datos' || cfg.mode === 'mapa') return true; return l === 'abajo' || l === 'tercio' || (l === 'lado' && cfg.mode === 'provincia' && H > W * 1.1); }
 function bottomShift() { return textAtBottom() ? Math.min(H * .2, (bottomH() + cfg.textSize * U * 2.2) * .38) : 0;
 }
-function focusAt(seg, t, ovr) {
+function focusAt0(seg, t, ovr) {
   const k = seg.kind;
   if (k === 'mapa') return TL.lbox && cfg.zoomLayers ? { ...camBox(TL.lbox, seg, t, ovr, .58, 8), ax: W / 2, ay: H * .42 } : ovr;
   if (!cfg.zoom) return ovr;
@@ -1878,7 +1931,7 @@ function stateAt(t) {
   for (const s of segs) if (t >= s.zS) seg = s;
   const prev = segs[seg.i - 1];
   const from = seg.i === 0 || cfg.backToMap ? ovr : focusAt(prev, prev.oS, ovr);
-  let cam = flyLerp(from, focusAt(seg, t, ovr), eIO(prog(t, seg.zS, seg.zE)));
+  let cam = cfg.droneOn ? droneFly(from, focusAt(seg, t, ovr), prog(t, seg.zS, seg.zE), seg) : flyLerp(from, focusAt(seg, t, ovr), eIO(prog(t, seg.zS, seg.zE)));
   const outP = eIO(prog(t, seg.oS, seg.oE));
   const toMap = (seg.last && cfg.outroLast) || (!seg.last && cfg.backToMap);
   if (outP > 0 && toMap) cam = flyLerp(focusAt(seg, t, ovr), ovr, outP);
@@ -1891,6 +1944,7 @@ function stateAt(t) {
   const kind = seg.kind, prov = kind === 'provincia', q = 1 - outP, lp = prog(t, seg.lS, seg.lE), ct = prov ? cantonOf(seg.id) : null;
   const cS = seg.cS + .25 * f;
   cam = kfCam(cam);
+  if (cfg.droneOn) cam = droneAdj(cam);
   return {
     t, seg, kind, id: seg.id, cam, m: matOf(cam), q, outP, mi, ct,
     lift: prov ? eBack(lp, cfg.overshoot) * q : 0,
@@ -1906,7 +1960,7 @@ function stateAt(t) {
 
 /* ================= dibujo ================= */
 const M = (st, dx = 0, dy = 0) => { const m = st.m; ctx.setTransform(m.a, m.b, m.c, m.d, m.e + dx, m.f + dy); };
-const toScreen = (st, x, y) => { const m = st.m; return [m.a * x + m.c * y + m.e, m.b * x + m.d * y + m.f]; };
+const toScreen = (st, x, y) => { const m = st.m, sx = m.a * x + m.c * y + m.e, sy = m.b * x + m.d * y + m.f; return WARP ? warpPt(WARP, sx, sy) : [sx, sy]; };
 const lw = (st, px) => px * U / (st.cam.s * (1 + st.m.k) / 2);
 const F = () => `"${cfg.font}", Outfit, sans-serif`;
 const reset = () => ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -1935,7 +1989,7 @@ function liftedList(st) {
     TL.ids.forEach((id, k) => {
       const a = seg.lS + k * TL.D.bstag, lp = prog(st.t, a, a + TL.D.lift); if (lp <= 0) return;
       const v = dval(id, st.t), rel = DATA.max > 0 ? Math.max(0, v) / DATA.max : 0, top = cfg.dataKind === 'ambos' ? choro(v) : cfg.top;
-      out.push({ o: WORLD.byId[id], id, v, L: (cfg.barMax * rel * eBack(lp, .5) + 3 * eOut(lp)) * U * st.q, lin: eOut(lp) * st.q, top, mode: 'color', wall: mix(top, '#000000', .38), bar: true });
+      out.push({ o: entOf(id), id, v, L: (cfg.barMax * rel * eBack(lp, .5) + 3 * eOut(lp)) * U * st.q, lin: eOut(lp) * st.q, top, mode: 'color', wall: mix(top, '#000000', .38), bar: true });
     });
   }
   for (const x of out) { const [sx, sy] = toScreen(st, x.o.c[0], x.o.c[1]); x.sx = sx; x.sy = sy; }
@@ -2072,12 +2126,12 @@ function withScene(s, fn) {
   Object.assign(cfg, s.c.v, s.ov); if (s.TL) TL = s.TL; if (s.DATA) DATA = s.DATA; if (s.LAYERS) LAYERS = s.LAYERS; PLATE = s.PLATE;
   try { return fn(); } finally { Object.assign(cfg, keep); [TL, DATA, LAYERS, PLATE] = g; }
 }
-function renderOne(t, opt = {}) {
+function renderOneBase(t, opt = {}) {
   const kx = kfAny() ? kfv('textX') : 0, ky = kfAny() ? kfv('textY') : 0;
   const origDX = cfg.textDX, origDY = cfg.textDY;
   if (kx || ky) { cfg.textDX = origDX + kx; cfg.textDY = origDY + ky; }
   try {
-  HITS = {};
+  HITS = {}; WARP = null;
   const st = stateAt(t), prov = st.kind === 'provincia', sel = WORLD.byId[st.id] || WORLD.byId.pichincha;
   drawBg(opt.alpha);
   const dimT = cfg.dim * st.lin;
@@ -2121,8 +2175,9 @@ function renderOne(t, opt = {}) {
   warmTint();
   drawClouds(st);
   drawAtmos(st);
+  droneWarp(st, lifted, opt);
   reset();
-  if (st.kind === 'datos') { const cols = drawColumns(st); drawBarLabels(st, cols.length ? cols : lifted); drawLegend(st); drawYear(st); }
+  if (st.kind === 'datos') { const cols = drawColumns(st); drawBarLabels(st, cols.length ? cols : lifted); drawLegend(st); drawYear(st); drawRank(st); }
   drawVolcanoes(st, lifted);
   drawGeoLabels(st, lifted);
   drawLayers(st, lifted, 'encima');
@@ -2199,6 +2254,7 @@ function drawMap(st, C, lifted) {
     if (liftLin.has(id)) fl = mix(fl, cfg.socket, clamp(liftLin.get(id) * 1.4));
     ctx.fillStyle = fl; ctx.fill(WORLD.byId[id].path);
   }
+  if (dv && DATA.lvl === 'canton') cantFill(st, liftLin);
   if (cfg.relief > 0) drawRelief(st, 0, WORLD.all, cfg.relief * fa);
   drawGeoLines(st, 0, nbA > 0 && WORLD.nb.length ? WORLD.land : WORLD.all, fa);
   M(st);
@@ -2302,7 +2358,7 @@ function endZone(ok) {
   renderZones(); changed(true); toast('Zona agregada: cámbiale el nombre y el tipo en «Zonas dibujadas»');
 }
 function zonePt(e) {
-  if (!lastSt) return; const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) * W / r.width, y = (e.clientY - r.top) * H / r.height, m = lastSt.m, det = m.a * m.d - m.b * m.c;
+  if (!lastSt) return; const r = cv.getBoundingClientRect(), [x, y] = UW((e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height), m = lastSt.m, det = m.a * m.d - m.b * m.c;
   const wx = (m.d * (x - m.e) - m.c * (y - m.f)) / det, wy = (-m.b * (x - m.e) + m.a * (y - m.f)) / det, ll = w2ll(wx, wy);
   if (!validLL(ll[0], ll[1])) return toast('Ese punto queda fuera del Ecuador');
   ZDRAW.p.push(ll); drawGuides();
@@ -2545,7 +2601,7 @@ function drawCanton(st, sel, L) {
     ctx.lineWidth = lw(st, 2.2); ctx.strokeStyle = cfg.top === cfg.cantonColor ? '#ffffff' : cfg.top; ctx.stroke(ct.path);
   }
 }
-function drawBarLabels(st, lifted) {
+function drawBarLabels0(st, lifted) {
   if (!cfg.barLabels) return;
   const fs = Math.max(18, cfg.labelSize + 5) * U;
   ctx.font = `700 ${fs}px ${F()}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -3080,7 +3136,7 @@ function sceneText(st) {
     const list = n <= 3 ? names.join(', ') : `${names.slice(0, 3).join(', ')} y ${n - 3} más`;
     return { kick: cfg.sKick || (reg ? 'Región' : 'Provincias'), name: cfg.sTitle || reg || `${n} provincia${n === 1 ? '' : 's'}`, sub: cfg.sSub || (reg ? `${n} provincia${n === 1 ? '' : 's'}` : list) };
   }
-  if (st.kind === 'datos') return { kick: cfg.sKick, name: cfg.sTitle || (DATA.order.length ? 'Datos por provincia' : 'Pega una tabla de datos'), sub: cfg.sSub };
+  if (st.kind === 'datos') return { kick: cfg.sKick, name: cfg.sTitle || (DATA.order.length ? (DATA.lvl === 'canton' ? 'Datos por cantón' : 'Datos por provincia') : 'Pega una tabla de datos'), sub: cfg.sSub };
   return { kick: cfg.sKick, name: cfg.sTitle, sub: cfg.sSub };
 }
 function layoutOf(st) {
@@ -3329,11 +3385,13 @@ function drawGuides() {
     }
     octx.restore();
   }
-  if ($('guides').getAttribute('aria-pressed') !== 'true') return;
-  octx.strokeStyle = 'rgba(207,10,44,.8)'; octx.lineWidth = 2 * U; octx.setLineDash([10 * U, 8 * U]);
-  octx.strokeRect(W * .05, H * .05, W * .9, H * .9);
-  octx.strokeStyle = 'rgba(0,104,173,.7)'; octx.strokeRect(W * .1, H * .1, W * .8, H * .8);
-  octx.setLineDash([]); octx.beginPath(); octx.moveTo(W / 2 - 14 * U, H / 2); octx.lineTo(W / 2 + 14 * U, H / 2); octx.moveTo(W / 2, H / 2 - 14 * U); octx.lineTo(W / 2, H / 2 + 14 * U); octx.stroke();
+  if ($('guides').getAttribute('aria-pressed') === 'true') {
+    octx.strokeStyle = 'rgba(207,10,44,.8)'; octx.lineWidth = 2 * U; octx.setLineDash([10 * U, 8 * U]);
+    octx.strokeRect(W * .05, H * .05, W * .9, H * .9);
+    octx.strokeStyle = 'rgba(0,104,173,.7)'; octx.strokeRect(W * .1, H * .1, W * .8, H * .8);
+    octx.setLineDash([]); octx.beginPath(); octx.moveTo(W / 2 - 14 * U, H / 2); octx.lineTo(W / 2 + 14 * U, H / 2); octx.moveTo(W / 2, H / 2 - 14 * U); octx.lineTo(W / 2, H / 2 + 14 * U); octx.stroke();
+  }
+  if (UIST.safe && UIST.safe !== 'no' && vertical()) paintSafe(octx, UIST.safe, 0, 0, W, H, U);
 }
 
 /* ================= sonido ================= */
@@ -3359,7 +3417,7 @@ function sfxEvents() {
     } else if (s.kind === 'datos') {
       if (cfg.zoom) ev.push({ k: 'whoosh', t: s.zS, d: D.zoom, g: .7 });
       if (cfg.dataKind !== 'barras') ev.push({ k: 'whoosh', t: s.colS, d: 1.2 * f, g: .35 });
-      if (cfg.dataKind !== 'color') TL.ids.forEach((id, k) => ev.push({ k: 'tick', t: s.lS + k * D.bstag + D.lift * .35, g: .5 }));
+      if (cfg.dataKind !== 'color' && TL.ids.length <= 30) TL.ids.forEach((id, k) => ev.push({ k: 'tick', t: s.lS + k * D.bstag + D.lift * .35, g: .5 }));
     } else if (s.zE > s.zS) ev.push({ k: 'whoosh', t: s.zS, d: D.zoom, g: .8 });
     const toMap = (s.last && cfg.outroLast) || (!s.last && cfg.backToMap);
     if (s.oE > s.oS && toMap) ev.push({ k: 'whoosh', t: s.oS, d: D.out, g: .7 });
@@ -3552,6 +3610,7 @@ function frame(now) {
   }
   for (const m of Object.values(MED14)) if (m && m.kind === 'video' && !m.el.paused && (now - m.drawn > 160 || (BUSY && !BUSY.rt))) m.el.pause();
   notePop();
+  if (PHN.on) phoneTick();
   requestAnimationFrame(frame);
 }
 function showTime() {
@@ -3942,7 +4001,7 @@ function fichaText() {
   const hoy = new Date().toLocaleDateString('es-EC', { day: 'numeric', month: 'long', year: 'numeric' });
   const ids = SCN ? [...new Set(SCN.list.flatMap(x => x.TL.ids || []))] : TL.ids || [], names = ids.filter(id => BYID[id]).map(id => nameOf(id, false));
   const m = cfg.mode, reg = m === 'grupo' ? regionOf(TL.ids) : '';
-  let tit = m === 'provincia' ? (ids.length > 1 ? `Recorrido por ${names.length} provincias` : `${(cfg.kicker || '').trim()} ${names[0] || ''}`.trim()) : (cfg.sTitle || reg || (m === 'datos' ? 'Datos por provincia' : 'Mapa del Ecuador')).trim();
+  let tit = m === 'provincia' ? (ids.length > 1 ? `Recorrido por ${names.length} provincias` : `${(cfg.kicker || '').trim()} ${names[0] || ''}`.trim()) : (cfg.sTitle || reg || (m === 'datos' ? (DATA.lvl === 'canton' ? 'Datos por cantón' : 'Datos por provincia') : 'Mapa del Ecuador')).trim();
   const tipo = SCN ? `Video con ${SCN.list.length} escenas` : { provincia: ids.length > 1 ? 'Recorrido por provincias' : 'Provincia destacada', grupo: 'Región o grupo de provincias', datos: 'Cifras por provincia', mapa: 'Mapa con puntos, rutas o zonas' }[m];
   const src = (cfg.source || '').trim(), data = (m === 'provincia' ? dataOf(ids[0] || cfg.sel) : sceneData()).join('. ');
   const tags = ['#EjércitoEcuatoriano', ...names.slice(0, 4).map(n => '#' + n.replace(/[^\p{L}\p{N}]/gu, ''))].join(' ');
@@ -4267,7 +4326,7 @@ function updSum() {
   const ids = TL.ids || [], m = cfg.mode; let a, b;
   if (m === 'provincia') { a = ids.length > 1 ? 'Recorrido' : 'Provincia'; b = ids.length > 1 ? `${ids.length} provincias` : nameOf(BYID[ids[0]] ? ids[0] : cfg.sel, false); }
   else if (m === 'grupo') { a = 'Grupo'; b = regionOf(ids) || `${ids.length} provincia${ids.length === 1 ? '' : 's'}`; }
-  else if (m === 'datos') { a = 'Datos'; b = `${DATA.order.length} provincias con cifra`; }
+  else if (m === 'datos') { a = 'Datos'; b = `${DATA.order.length} ${DATA.lvl === 'canton' ? 'cantones' : 'provincias'} con cifra`; }
   else { a = 'Solo mapa'; b = `${LAYERS.pts.length} punto${LAYERS.pts.length === 1 ? '' : 's'} · ${LAYERS.rts.length} ruta${LAYERS.rts.length === 1 ? '' : 's'}${LAYERS.heat.length ? ` · ${LAYERS.heat.length} en el mapa de calor` : ''}`; }
   const sc = SCN ? `<b>${SCN.list.length} escenas</b> · editando la ${cfg.scCur + 1}: ` : '';
   $('monName').textContent = $('seqName').textContent = SCN ? `${SCN.list.length} escenas` : `${a} · ${b}`;
@@ -4293,7 +4352,7 @@ async function review(ctx = 'video') {
   const check = (pre, sc) => {
     const m = cfg.mode;
     if (m === 'datos') {
-      if (!DATA.order.length) add('err', pre + 'La tabla de datos está vacía o no se reconoció ninguna provincia.', 'qa', sc);
+      if (!DATA.order.length) add('err', pre + `La tabla de datos está vacía o no se reconoció ${cfg.dataLevel === 'canton' ? 'ningún cantón' : 'ninguna provincia'}.`, 'qa', sc);
       else if (DATA.bad.length) add('warn', pre + `Filas sin reconocer en la tabla: ${DATA.bad.slice(0, 4).join(' · ')}${DATA.bad.length > 4 ? '…' : ''}.`, 'qa', sc);
       if (cfg.dataText.trim() === sampleText() || /ficticia|reemplaza la tabla/i.test(cfg.sTitle + ' ' + cfg.sSub)) add('err', pre + 'Sigue el ejemplo con cifras ficticias: cambia la tabla, el título y el subtítulo.', 'qa', sc);
       if (!(cfg.source || '').trim()) add('err', pre + 'Falta la fuente de los datos («Fuente: …»): es obligatoria en piezas con cifras.', 'text', sc);
@@ -4346,6 +4405,13 @@ async function review(ctx = 'video') {
   const pend = (cfg.notes || []).filter(c => !c.ok).length;
   if (pend) add('warn', `Hay ${pend} comentario${pend === 1 ? '' : 's'} de revisión sin resolver (no salen en el video).`, 'com');
   if (cfg.scTrans === 'cortinilla' && cfg.scOn && cfg.scenes.some((x, i) => i && !String(x.n || '').trim())) add('warn', 'Hay escenas sin nombre: la cortinilla entre escenas mostrará «Escena N».', 'esc');
+  if (UIST.safe && UIST.safe !== 'no' && vertical()) {
+    const t0 = T, kt = keyTime(); render(kt); const hs = safeHits(); render(t0);
+    for (const [a, b] of hs) add('warn', `${a}: en el cuadro completo queda bajo «${b}» de ${SAFE[UIST.safe].n}; muévelo o achícalo.`, 'bg');
+  }
+  if (cfg.mode === 'datos' && /ficticia/i.test(cfg.dataText)) add('err', 'La tabla tiene cifras ficticias de ejemplo: reemplázalas por las reales.', 'qa');
+  if (cfg.mode === 'datos' && cfg.splitOn && !(DATA.years && DATA.years.length > 1)) add('warn', 'El mapa dividido necesita una tabla con al menos dos años en la primera fila.', 'qa');
+  if (cfg.mode === 'datos' && DATA.lvl === 'canton' && DATA.bad.some(b => /qué provincia/.test(b))) add('warn', 'Hay cantones con el mismo nombre en dos provincias (Bolívar, Olmedo): agrega la provincia en la segunda columna.', 'qa');
   return out;
 }
 function showReview(items, fn) {
@@ -4377,7 +4443,7 @@ function layoutPP() {
     <div class="med"><span class="th">♪</span><b>Música</b><small id="mMusN"></small><div class="btns"><button class="chip" type="button" data-px="musicFile">Cargar…</button><button class="chip" type="button" data-px="musicClear">Quitar</button></div></div>
     <div class="med"><span class="th">🎺</span><b>Sonidos institucionales</b><small>Toca uno para escucharlo; elige dónde suena en «Tiempo → Sonido».</small><div class="btns sndl" id="sndLib"></div></div>
     <div class="med"><span class="th">⤓</span><b>Sonido propio</b><small id="mSndN">Para la cortinilla (con permiso de uso)</small><div class="btns"><span class="chip fileb">Cargar…<input type="file" id="sndCustom" accept="audio/*" aria-label="Cargar sonido propio"></span><button class="chip" type="button" id="sndCustomX">Quitar</button></div></div>`;
-  buildPanels(); buildPanels12(); buildPanels13(); buildPanels14();
+  buildPanels(); buildPanels12(); buildPanels13(); buildPanels14(); buildPanels15();
 }
 function renderMedia() {
   if ($('mFlagN')) {
@@ -4413,7 +4479,8 @@ function bindPP() {
     undo, redo, find: () => $('q').focus(), zone: () => startZone(), compare: () => makeCompare(),
     fast: () => $('fastBtn').click(), guides: () => $('guides').click(), edit: () => $('editBtn').click(), full: () => $('fullBtn').click(), key: () => $('keyBtn').click(),
     maxf: () => toggleMax(ACTF || frameOf('prog')), mark: () => addMarker(), cmp: () => setCmp(!CMP.on), cut: () => cutAtPlayhead(), ioin: () => setIO('i'), ioout: () => setIO('o'), ioclr: () => clearIO(), rend: () => renderPreview(), keys: () => { renderKeys(); $('keysDlg').showModal(); }, tour: () => startTour(), help: () => $('helpDlg').showModal(),
-    layers: () => guarded(exportLayers, 'video'), xls: () => $('xlsFile').click(), note: () => addNote(), notes: () => showPanel('com'), group: () => { showPanel('esc'); if (!cfg.scOn) toast('Activa «Video con varias escenas» y marca las escenas que quieres agrupar'); else groupSelected(); }
+    layers: () => guarded(exportLayers, 'video'), xls: () => $('xlsFile').click(), note: () => addNote(), notes: () => showPanel('com'), group: () => { showPanel('esc'); if (!cfg.scOn) toast('Activa «Video con varias escenas» y marca las escenas que quieres agrupar'); else groupSelected(); },
+    phone: () => openPhone(), foldEmpty: () => foldEmpty()
   };
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-mi]'); if (!b) return; closeMenus(); const k = b.dataset.mi;
@@ -4439,7 +4506,7 @@ function bindPP() {
   document.querySelectorAll('[data-tt]').forEach(b => b.addEventListener('click', () => { const k = b.dataset.tt; cfg[k] = !cfg[k]; syncUI(); changed(true, k); renderLanes(); }));
   $('tlZoom').addEventListener('input', e => { $('tl').style.width = (+e.target.value * 100) + '%'; renderLanes(); });
   new ResizeObserver(() => renderLanes()).observe($('tlScroll'));
-  bindDock(); bind12(); bind13(); bind14();
+  bindDock(); bind12(); bind13(); bind14(); bind15();
 }
 function playerUI() {
   const b = document.createElement('div'); b.className = 'plctl';
@@ -4801,7 +4868,7 @@ function bindDock() {
   PN.mix.el.addEventListener('input', e => { const i = e.target.closest('[data-mx]'); if (!i) return; const k = i.dataset.mx, v = +i.value; cfg[k] = v; const el = $('c-' + k); if (el) { el.value = v; $('o-' + k) && ($('o-' + k).textContent = fmtVal(v, el.dataset.u)); } PN.mix.el.querySelector(`[data-mo="${k}"]`).textContent = Math.round(v * 100) + '%'; changed(false, k); });
   PN.mix.el.addEventListener('click', e => { const b = e.target.closest('[data-mm]'); if (!b) return; const k = b.dataset.mm; cfg[k] = !cfg[k]; syncUI(); changed(true, k); });
   PN.hist.el.addEventListener('click', e => { const b = e.target.closest('[data-hi]'); if (!b) return; const i = +b.dataset.hi; if (i === HI) return; HI = i; applySnap(HIST[i]); undoBtns(); });
-  cv.addEventListener('pointermove', e => { if (!lastSt) return; const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) * W / r.width, y = (e.clientY - r.top) * H / r.height, m = lastSt.m, det = m.a * m.d - m.b * m.c; if (!det) return; const ll = w2ll((m.d * (x - m.e) - m.c * (y - m.f)) / det, (-m.b * (x - m.e) + m.a * (y - m.f)) / det); CURLL = validLL(ll[0], ll[1]) ? ll : null; renderInfo(); });
+  cv.addEventListener('pointermove', e => { if (!lastSt) return; const r = cv.getBoundingClientRect(), [x, y] = UW((e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height), m = lastSt.m, det = m.a * m.d - m.b * m.c; if (!det) return; const ll = w2ll((m.d * (x - m.e) - m.c * (y - m.f)) / det, (-m.b * (x - m.e) + m.a * (y - m.f)) / det); CURLL = validLL(ll[0], ll[1]) ? ll : null; renderInfo(); });
   cv.addEventListener('pointerleave', () => { CURLL = null; renderInfo(true); });
 }
 /* ================= v12: fotogramas clave, marcadores, rótulos, monitor de origen, comparación, cola, vúmetro y atajos ================= */
@@ -5692,7 +5759,7 @@ function drawColumns(st) {
   const seg = st.seg, out = [];
   TL.ids.forEach((id, k) => {
     const a = seg.lS + k * TL.D.bstag, lp = prog(st.t, a, a + TL.D.lift); if (lp <= 0) return;
-    const o = WORLD.byId[id]; if (!o) return;
+    const o = entOf(id); if (!o) return;
     const v = dval(id, st.t), rel = DATA.max > 0 ? Math.max(0, v) / DATA.max : 0, [sx, sy] = toScreen(st, o.c[0], o.c[1]);
     out.push({ o, id, v, sx, sy, L: (cfg.barMax * rel * eBack(lp, .5) + 2 * eOut(lp)) * U * st.q, lin: eOut(lp) * st.q, bar: true, col: choro(v) });
   });
@@ -5711,7 +5778,7 @@ function drawColumns(st) {
 }
 
 /* ---- varios años: el mapa cambia año por año ---- */
-function parseData() {
+function parseData14() {
   const vals = {}, bad = [], series = {}; let years = null;
   for (const line of (cfg.dataText || '').split('\n')) {
     const l = line.trim(); if (!l) continue;
@@ -5742,13 +5809,13 @@ function parseData() {
   const yr = years && ids.some(id => series[id]) ? years : null;
   return { vals, order, min: ids.length ? Math.min(...all) : 0, max: ids.length ? Math.max(...all) : 1, bad, years: yr, series: yr ? series : null };
 }
-function yearPos(t) { const n = DATA.years ? DATA.years.length : 0, g = TL.segs[0]; if (n < 2 || !g || g.yS == null) return Math.max(0, n - 1); return clamp((t - g.yS) / Math.max(.001, g.yE - g.yS)) * (n - 1); }
+function yearPos(t) { if (SPLIT) return SPLIT.yi; const n = DATA.years ? DATA.years.length : 0, g = TL.segs[0]; if (n < 2 || !g || g.yS == null) return Math.max(0, n - 1); return clamp((t - g.yS) / Math.max(.001, g.yE - g.yS)) * (n - 1); }
 function dval(id, t) {
   const se = DATA.series?.[id]; if (!se || !DATA.years) return DATA.vals[id];
   const u = yearPos(t), i = Math.floor(u), f = u - i; return lerp(se[i], se[Math.min(se.length - 1, i + 1)], eIO(f));
 }
 function drawYear(st) {
-  if (st.kind !== 'datos' || !DATA.years || DATA.years.length < 2 || !cfg.yearBadge || !cfg.textOn) return;
+  if (st.kind !== 'datos' || !DATA.years || DATA.years.length < 2 || !cfg.yearBadge || !cfg.textOn || SPLIT) return;
   const a = clamp(st.colP) * eIO(st.q); if (a <= 0) return;
   const Y = DATA.years, n = Y.length, u = yearPos(st.t), m = 48 * U;
   let top = m;
@@ -6027,7 +6094,7 @@ async function readXLSX(buf) {
   return rows.filter(r => r.some(Boolean));
 }
 let XTAB = null;
-function tableToData(rows, col) {
+function tableToData14(rows, col) {
   const nc = Math.max(...rows.map(r => r.length)); let pc = -1, best = 0;
   for (let c = 0; c < nc; c++) { const k = rows.filter(r => r[c] && matchProv(r[c])).length; if (k > best) { best = k; pc = c; } }
   if (pc < 0) throw new Error('noprov');
@@ -6043,7 +6110,7 @@ function tableToData(rows, col) {
 }
 function applyTable(rows, col) {
   const r = tableToData(rows, col); XTAB = { rows, r };
-  cfg.dataText = r.text; cfg.mode = 'datos'; $('dataText').value = r.text; syncUI(); changed(true, 'dataText');
+  cfg.dataLevel = r.lvl || 'provincia'; cfg.dataText = r.text; cfg.mode = 'datos'; $('dataText').value = r.text; syncUI(); changed(true, 'dataText');
   const box = $('xlsColBox'), sel = $('xlsCol');
   if (r.cols.length > 1) { sel.innerHTML = (r.yc.length >= 2 ? `<option value="">Todos los años (${r.yc.length})</option>` : '') + r.cols.map(([c, l]) => `<option value="${c}">${esc(l)}</option>`).join(''); sel.value = r.col == null ? '' : String(r.col); box.hidden = false; }
   else box.hidden = true;
@@ -6055,10 +6122,10 @@ async function importTable(file) {
     if (/\.xls$/.test(nm)) return toast('Ese es el formato antiguo de Excel (.xls): guárdalo como .xlsx o .csv y vuelve a cargarlo.');
     if (/\.(xlsx|xlsm)$/.test(nm)) rows = await readXLSX(await file.arrayBuffer()); else rows = parseCSV(await file.text());
     const r = applyTable(rows);
-    toast(r.years ? `${r.n} provincias con ${r.years} años: el mapa cambiará año por año` : `${r.n} provincias importadas de «${file.name}»${r.cols.length > 1 ? ': elige la columna de valores debajo de la tabla' : ''}`);
+    toast(r.years ? `${r.n} ${r.lvl === 'canton' ? 'cantones' : 'provincias'} con ${r.years} años: el mapa cambiará año por año` : `${r.n} ${r.lvl === 'canton' ? 'cantones' : 'provincias'} importados de «${file.name}»${r.cols.length > 1 ? ': elige la columna de valores debajo de la tabla' : ''}`);
   } catch (e) {
     console.error(e);
-    toast(e.message === 'noprov' ? 'No encontré una columna con nombres de provincias en esa tabla.' : e.message === 'nonum' ? 'No encontré una columna con cifras junto a las provincias.' : 'No se pudo leer ese archivo. Prueba guardarlo como .xlsx o .csv.');
+    toast(e.message === 'noprov' ? 'No encontré una columna con nombres de provincias o cantones en esa tabla.' : e.message === 'nonum' ? 'No encontré una columna con cifras junto a las provincias o cantones.' : 'No se pudo leer ese archivo. Prueba guardarlo como .xlsx o .csv.');
   }
 }
 
@@ -6186,6 +6253,405 @@ function bind14() {
 async function loadMed14() {
   for (const k of ['card', 'sign']) { const v = await IDB.get('m14:' + k); if (v?.blob) { try { await setMed(k, v.blob, v.name, false); } catch {} } }
   renderMedia(); buildTimeline();
+}
+/* ================= v15 ================= */
+
+/* ---- datos por cantón ---- */
+let CENT = null, CENTW = null, CIDX = null;
+function cantEnts() {
+  if (CENTW === WORLD && CENT) return CENT;
+  CENT = {}; CIDX = new Map();
+  for (const pid in WORLD.byId) for (const c of WORLD.byId[pid].cants || []) {
+    const k = pid + '/' + c.id; CENT[k] = { ...c, pid, key: k };
+    const n = normS(c.n); if (!CIDX.has(n)) CIDX.set(n, []); CIDX.get(n).push(k);
+  }
+  CENTW = WORLD; return CENT;
+}
+const entOf = k => WORLD.byId[k] || cantEnts()[k] || null;
+const nameEnt = k => WORLD.byId[k] ? nameOf(k, false) : (cantEnts()[k]?.n || k);
+function matchCant(name, hint) {
+  cantEnts(); let n = normS(name).replace(/^(canton|distrito metropolitano)( de)?\s+/, '');
+  const m = n.match(/^(.*?)\s*(?:\((.+?)\)|\s-\s(.+))$/);
+  if (m) { n = m[1].trim(); hint = hint || matchProv(m[2] || m[3]); }
+  const L = CIDX.get(n) || [];
+  if (!L.length) return { k: null };
+  if (L.length === 1) return { k: L[0] };
+  if (hint) { const f = L.find(x => x.startsWith(hint + '/')); if (f) return { k: f }; }
+  return { k: null, amb: true };
+}
+const YRX = /^(1[89]|20)\d{2}$/;
+function parseCantData() {
+  const vals = {}, bad = [], series = {}; let years = null, ys = 1;
+  for (const line of (cfg.dataText || '').split('\n')) {
+    const l = line.trim(); if (!l || l.startsWith('#')) continue;
+    const raw = l.split(/\t|;/).map(x => x.trim());
+    if (!years) { const j = raw.findIndex((x, i) => i > 0 && YRX.test(x)); if (j > 0) { const rest = raw.slice(j).filter(Boolean); if (rest.length >= 2 && rest.every(y => YRX.test(y))) { years = rest; ys = j; continue; } } }
+    if (/^(canton|nombre|provincia)\b/.test(normS(raw[0])) && !raw.slice(1).some(x => /\d/.test(x) && !YRX.test(x))) continue;
+    let hint = null, vs = 1;
+    if (raw.length >= 3 && raw[1] && !/\d/.test(raw[1])) { hint = matchProv(raw[1]); vs = 2; }
+    if (years) vs = ys;
+    const m = matchCant(raw[0], hint);
+    if (!m.k) { bad.push((m.amb ? raw[0] + ' (¿de qué provincia?)' : raw[0]).slice(0, 34)); continue; }
+    if (years) {
+      const multi = raw.slice(vs, vs + years.length).map(parseNum);
+      if (!multi.some(isFinite)) { bad.push(raw[0].slice(0, 28)); continue; }
+      for (let i = 1; i < multi.length; i++) if (!isFinite(multi[i])) multi[i] = multi[i - 1];
+      const fb = multi.find(isFinite); for (let i = 0; i < multi.length; i++) if (!isFinite(multi[i])) multi[i] = fb;
+      while (multi.length < years.length) multi.push(multi[multi.length - 1]);
+      series[m.k] = multi; vals[m.k] = multi[multi.length - 1];
+    } else {
+      const v = parseNum(raw.slice(vs).filter(Boolean).join(''));
+      if (!isFinite(v)) { bad.push(raw[0].slice(0, 28)); continue; }
+      vals[m.k] = v;
+    }
+  }
+  const ids = Object.keys(vals).filter(k => entOf(k)), all = ids.flatMap(k => series[k] || [vals[k]]), order = [...ids];
+  if (cfg.barOrder === 'valor') order.sort((a, b) => vals[b] - vals[a]);
+  else if (cfg.barOrder === 'menor') order.sort((a, b) => vals[a] - vals[b]);
+  else order.sort((a, b) => entOf(a).c[1] - entOf(b).c[1]);
+  const yr = years && ids.some(k => series[k]) ? years : null;
+  return { lvl: 'canton', vals, order, min: ids.length ? Math.min(...all) : 0, max: ids.length ? Math.max(...all) : 1, bad, years: yr, series: yr ? series : null };
+}
+function parseData() { return cfg.dataLevel === 'canton' ? parseCantData() : { ...parseData14(), lvl: 'provincia' }; }
+function dataBox() { const bs = DATA.order.map(k => entOf(k)?.b).filter(Boolean); return bs.length ? unionBox(bs) : null; }
+function cantFill(st, liftLin) {
+  M(st); const pids = new Set();
+  for (const k of DATA.order) {
+    const e = entOf(k); if (!e) continue; pids.add(e.pid);
+    let fl = mix(cfg.fill, choro(dval(k, st.t)), st.colP);
+    if (liftLin.has(k)) fl = mix(fl, cfg.socket, clamp(liftLin.get(k) * 1.4));
+    ctx.fillStyle = fl; ctx.fill(e.path);
+  }
+  ctx.lineWidth = lw(st, .8); ctx.lineJoin = 'round'; ctx.strokeStyle = `rgba(255,255,255,${(.6 * st.colP).toFixed(3)})`;
+  for (const pid of pids) for (const c of WORLD.byId[pid]?.cants || []) ctx.stroke(c.path);
+}
+function drawBarLabels(st, list) {
+  if (DATA.lvl !== 'canton') return drawBarLabels0(st, list);
+  if (!cfg.cantLabN || !cfg.barLabels) return;
+  const top = list.filter(x => x.bar).sort((a, b) => b.v - a.v).slice(0, cfg.cantLabN); drawBarLabels0(st, top);
+  const fs = Math.max(18, cfg.labelSize + 5) * U, ph = fs * 1.5;
+  ctx.save(); ctx.font = `600 ${fs * .78}px ${F()}`; ctx.textAlign = 'center'; ctx.fillStyle = cfg.textColor; ctx.shadowColor = lightText() ? 'rgba(0,0,0,.7)' : 'rgba(255,255,255,.9)'; ctx.shadowBlur = 6 * U;
+  for (const x of top) { const a = clamp((x.lin - .3) / .5); if (a <= 0) continue; ctx.globalAlpha = a; ctx.fillText(nameEnt(x.id), x.sx, x.sy - x.L - ph * 1.75); }
+  ctx.restore();
+}
+const CANT_SAMPLE = '# Cifras ficticias de ejemplo: reemplázalas por las reales y pon la fuente\nCantón\tProvincia\tValor\nQuito\tPichincha\t2300\nCayambe\tPichincha\t420\nMejía\tPichincha\t390\nRumiñahui\tPichincha\t610\nPedro Moncayo\tPichincha\t180\nSan Miguel de los Bancos\tPichincha\t95\nPedro Vicente Maldonado\tPichincha\t80\nPuerto Quito\tPichincha\t110';
+function tableToData(rows, col) {
+  cantEnts();
+  const nc = Math.max(...rows.map(r => r.length)), P = [], C = [];
+  for (let c = 0; c < nc; c++) {
+    P[c] = rows.filter(r => r[c] && LIST.some(p => normS(p.n) === normS(r[c]))).length;
+    C[c] = rows.filter(r => { if (!r[c] || /\d/.test(r[c])) return false; const m = matchCant(r[c]); return m.k || m.amb; }).length;
+  }
+  let cc = -1; for (let c = 0; c < nc; c++) if (C[c] >= 2 && C[c] > P[c] && (cc < 0 || C[c] > C[cc])) cc = c;
+  if (cc < 0) return { ...tableToData14(rows, col), lvl: 'provincia' };
+  let pc = -1; for (let c = 0; c < nc; c++) if (c !== cc && P[c] > 0 && (pc < 0 || P[c] > P[pc])) pc = c;
+  const data = rows.filter(r => { const m = r[cc] && matchCant(r[cc], pc >= 0 ? matchProv(r[pc] || '') : null); return m && (m.k || m.amb); });
+  const head = rows[0] && !data.includes(rows[0]) ? rows[0] : [];
+  const numc = []; for (let c = 0; c < nc; c++) if (c !== cc && c !== pc && data.filter(r => isFinite(parseNum(r[c] ?? ''))).length >= Math.max(1, data.length * .6)) numc.push(c);
+  if (!numc.length) throw new Error('nonum');
+  const yc = numc.filter(c => YRX.test(String(head[c] || '').trim())), lab = c => String(head[c] || '').trim() || `Columna ${String.fromCharCode(65 + c)}`;
+  const nm = r => [r[cc], ...(pc >= 0 ? [r[pc] || ''] : [])];
+  let text;
+  if (yc.length >= 2 && col == null) text = [['Cantón', ...(pc >= 0 ? ['Provincia'] : []), ...yc.map(c => String(head[c]).trim())].join('\t'), ...data.map(r => [...nm(r), ...yc.map(c => r[c] ?? '')].join('\t'))].join('\n');
+  else { const c = col != null && numc.includes(col) ? col : numc[0]; text = data.map(r => [...nm(r), r[c] ?? ''].join('\t')).join('\n'); col = c; }
+  return { text, n: data.length, years: yc.length >= 2 && col == null ? yc.length : 0, cols: numc.map(c => [c, lab(c)]), col, yc, lvl: 'canton' };
+}
+
+/* ---- zona disponible para el mapa (ranking al costado o mapa dividido) ---- */
+let SPLIT = null;
+const splitActive = () => cfg.mode === 'datos' && cfg.splitOn && DATA.years && DATA.years.length > 1;
+const rankActive = () => cfg.mode === 'datos' && cfg.rankOn && !SPLIT && DATA.order.length > 0;
+function rankRect() {
+  const m = 48 * U, portrait = H > W * 1.1, n = Math.min(cfg.rankN, Math.max(1, DATA.order.length)), leg = cfg.legend && cfg.dataKind !== 'barras' ? 108 * U : 0;
+  if (portrait) { const txt = cfg.layout !== 'ninguno' && cfg.textOn ? cfg.textSize * U * 2.6 : 0, h = Math.min(H * .3, (n * 40 + 70) * U), y = H - m - Math.max(leg, cornerH('inf-izq'), cornerH('inf-der'), bottomH()) - txt - h; return { side: 'abajo', x: m, y: Math.max(H * .42, y), w: W - 2 * m, h }; }
+  const w = Math.min(W * .34, 640 * U), top = m + Math.max(cornerH('sup-der'), cornerH('sup-izq')) + (DATA.years && cfg.yearBadge && cfg.rankPos === 'der' ? 160 * U : 20 * U) + (cfg.title.trim() ? 20 * U : 0), bot = H - m - (cfg.rankPos === 'der' ? leg : 0);
+  return { side: cfg.rankPos, x: cfg.rankPos === 'der' ? W - m - w : m, y: top, w, h: Math.max(160 * U, bot - top) };
+}
+function dataRegion() {
+  let x0 = 0, x1 = W, y0 = 0, y1 = H;
+  if (SPLIT) { if (SPLIT.hor) { if (SPLIT.side) x0 = W / 2; else x1 = W / 2; } else { if (SPLIT.side) y0 = H / 2; else y1 = H / 2; } }
+  else if (rankActive()) { const p = rankRect(); if (p.side === 'der') x1 = p.x - 12 * U; else if (p.side === 'izq') x0 = p.x + p.w + 12 * U; else y1 = p.y - 12 * U; }
+  return { x0, x1, y0, y1, full: x0 === 0 && x1 === W && y0 === 0 && y1 === H };
+}
+function regionCam(c, box) {
+  const R = dataRegion(); if (R.full) return c;
+  const b = box || WORLD.bb, k = Math.cos(c.tilt * D2R), rw = R.x1 - R.x0, rh = R.y1 - R.y0;
+  const s = Math.min(c.s, rw * .86 / Math.max(1, b[2] - b[0]), rh * .86 / Math.max(1, (b[3] - b[1]) * k));
+  return { ...c, s, ax: (R.x0 + R.x1) / 2 + (c.ax - W / 2) * rw / W, ay: (R.y0 + R.y1) / 2 + (c.ay - H / 2) * rh / H };
+}
+function camOverview() { const c = camOverview0(); return cfg.mode === 'datos' ? regionCam(c) : c; }
+function focusAt(seg, t, ovr) {
+  if (seg.kind !== 'datos' || DATA.lvl !== 'canton' || !cfg.zoom) return focusAt0(seg, t, ovr);
+  const b = dataBox(); if (!b) return focusAt0(seg, t, ovr);
+  const R = dataRegion(), c = camBox(b, seg, t, ovr, .62, 12);
+  return regionCam({ ...c, ax: W / 2, ay: H / 2 - Math.max(H * .05, bottomShift() * .6) * (R.full ? 1 : .5) }, b);
+}
+
+/* ---- ranking animado ---- */
+function rankItems(st) {
+  const ids = DATA.order; if (!ids.length) return [];
+  const Y = DATA.years, u = Y ? yearPos(st.t) : 0, i0 = Math.floor(u), i1 = Y ? Math.min(Y.length - 1, i0 + 1) : 0, e = eIO(u - i0);
+  const va = (id, i) => DATA.series?.[id] ? DATA.series[id][i] : DATA.vals[id];
+  const rk = i => new Map([...ids].sort((a, b) => va(b, i) - va(a, i)).map((id, k) => [id, k]));
+  const r0 = rk(i0), r1 = Y ? rk(i1) : r0;
+  return ids.map(id => ({ id, v: dval(id, st.t), pos: lerp(r0.get(id), r1.get(id), e) })).sort((a, b) => a.pos - b.pos);
+}
+function ellip(t, w) { if (ctx.measureText(t).width <= w) return t; while (t.length > 2 && ctx.measureText(t + '…').width > w) t = t.slice(0, -1); return t + '…'; }
+function drawRank(st) {
+  if (!rankActive() || st.kind !== 'datos') return;
+  const a = clamp(st.colP) * eIO(st.q); if (a <= 0) return;
+  const R = rankRect(), N = Math.min(cfg.rankN, DATA.order.length), items = rankItems(st), mx = Math.max(1e-9, ...items.map(x => Math.abs(x.v))), grow = eOut(clamp(st.colP * 1.2));
+  const dark = lightText(), head = 58 * U, rowH = (R.h - head - 14 * U) / N, fs = clamp(rowH * .42, 12 * U, 22 * U), bh = Math.min(rowH * .6, 30 * U);
+  reset(); ctx.save(); ctx.globalAlpha = a;
+  rr(ctx, R.x, R.y, R.w, R.h, 14 * U); ctx.fillStyle = dark ? 'rgba(0,0,0,.5)' : 'rgba(255,255,255,.92)'; ctx.shadowColor = 'rgba(0,0,0,.18)'; ctx.shadowBlur = 20 * U; ctx.fill(); ctx.shadowColor = 'transparent';
+  ctx.fillStyle = cfg.accent; ctx.fillRect(R.x + 18 * U, R.y + 18 * U, 5 * U, 26 * U);
+  ctx.font = `800 ${22 * U}px ${F()}`; ctx.fillStyle = cfg.textColor; ctx.textBaseline = 'middle';
+  const tt = cfg.rankTitle.trim() || (DATA.lvl === 'canton' ? 'Cantones' : 'Provincias') + (cfg.dUnit.trim() ? ` · ${cfg.dUnit.trim()}` : '');
+  ctx.fillText(ellip(tt, R.w - 50 * U), R.x + 32 * U, R.y + 31 * U);
+  if (DATA.years && !cfg.yearBadge) { const Y = DATA.years; ctx.textAlign = 'right'; ctx.fillStyle = cfg.accent; ctx.fillText(Y[Math.round(yearPos(st.t))], R.x + R.w - 18 * U, R.y + 31 * U); ctx.textAlign = 'start'; }
+  const numW = 30 * U, nameW = R.w * .34, x0 = R.x + 18 * U + numW + nameW + 10 * U, valW = 96 * U, bw = Math.max(20 * U, R.x + R.w - 18 * U - valW - x0);
+  ctx.beginPath(); ctx.rect(R.x, R.y + head - 4 * U, R.w, R.h - head); ctx.clip();
+  for (const x of items) {
+    if (x.pos > N) continue;
+    const ra = clamp(N - x.pos), y = R.y + head + x.pos * rowH + rowH / 2, w = bw * Math.abs(x.v) / mx * grow;
+    ctx.globalAlpha = a * ra;
+    ctx.font = `600 ${fs * .8}px ${F()}`; ctx.fillStyle = cfg.subColor; ctx.textAlign = 'left'; ctx.fillText(String(Math.round(x.pos) + 1), R.x + 18 * U, y);
+    ctx.font = `600 ${fs}px ${F()}`; ctx.fillStyle = cfg.textColor; ctx.textAlign = 'right'; ctx.fillText(ellip(nameEnt(x.id), nameW), x0 - 10 * U, y);
+    rr(ctx, x0, y - bh / 2, Math.max(2 * U, w), bh, Math.min(6 * U, bh / 2)); ctx.fillStyle = choro(x.v); ctx.fill();
+    ctx.textAlign = 'left'; ctx.font = `700 ${fs * .92}px ${F()}`; ctx.fillStyle = cfg.textColor; ctx.fillText(fmtNum(cfg.countUp ? x.v * grow : x.v), x0 + w + 8 * U, y);
+  }
+  ctx.restore(); ctx.textAlign = 'start'; ctx.textBaseline = 'alphabetic';
+}
+
+/* ---- mapa dividido: dos años lado a lado con la misma escala ---- */
+function splitYears() { const Y = DATA.years || [], f = (v, d) => { const i = Y.indexOf(String(v || '').trim()); return i >= 0 ? i : d; }; return [f(cfg.splitA, 0), f(cfg.splitB, Y.length - 1)]; }
+function renderOne(t, opt = {}) {
+  if (SPLIT || !splitActive()) return renderOneBase(t, opt);
+  const hor = W >= H * 1.05, [ya, yb] = splitYears(); let st;
+  for (const side of [0, 1]) {
+    SPLIT = { side, hor, yi: side ? yb : ya };
+    reset(); ctx.save(); ctx.beginPath(); if (hor) ctx.rect(side ? W / 2 : 0, 0, W / 2, H); else ctx.rect(0, side ? H / 2 : 0, W, H / 2); ctx.clip();
+    try { st = renderOneBase(t, opt); } finally { ctx.restore(); SPLIT = null; }
+  }
+  const a = clamp(st.colP) * eIO(st.q);
+  if (a > 0) {
+    const Y = DATA.years; reset(); ctx.save(); ctx.globalAlpha = a;
+    ctx.shadowColor = 'rgba(0,0,0,.4)'; ctx.shadowBlur = 12 * U; ctx.fillStyle = '#ffffff';
+    if (hor) ctx.fillRect(W / 2 - 2.5 * U, 0, 5 * U, H); else ctx.fillRect(0, H / 2 - 2.5 * U, W, 5 * U);
+    ctx.shadowColor = 'transparent';
+    const pill = (txt, cx, cy, acc) => { ctx.font = `800 ${44 * U}px ${F()}`; const w = ctx.measureText(txt).width + 44 * U, h = 66 * U; ctx.shadowColor = 'rgba(0,0,0,.3)'; ctx.shadowBlur = 16 * U; rr(ctx, cx - w / 2, cy - h / 2, w, h, h / 2); ctx.fillStyle = acc ? cfg.accent : '#111111'; ctx.fill(); ctx.shadowColor = 'transparent'; ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(txt, cx, cy + 2 * U); };
+    const py = Math.max(150 * U, 48 * U + cornerH('sup-izq') + 40 * U);
+    if (hor) { pill(Y[ya], W * .25, py, false); pill(Y[yb], W * .75, py, true); }
+    else { pill(Y[ya], W / 2, 48 * U + 40 * U + cornerH('sup-centro'), false); pill(Y[yb], W / 2, H / 2 + 60 * U, true); }
+    ctx.restore(); ctx.textAlign = 'start'; ctx.textBaseline = 'alphabetic';
+  }
+  return st;
+}
+
+/* ---- vuelo de cámara tipo dron ---- */
+const SPINE_LL = [[-4.45, -79.55], [-4.0, -79.2], [-3.62, -79.24], [-2.9, -79.0], [-2.56, -78.94], [-2.2, -78.85], [-1.67, -78.65], [-1.24, -78.62], [-0.93, -78.62], [-0.51, -78.57], [-0.22, -78.51], [0.04, -78.15], [0.35, -78.12], [0.81, -77.72]];
+let SPINE = null, SPINEW = null;
+function spineW() { if (SPINEW !== WORLD) { SPINE = spline(SPINE_LL.map(([a, b]) => ll2w(a, b)), 6); SPINEW = WORLD; } return SPINE; }
+function dronePath(seg, a, b) {
+  const A = [a.cx, a.cy], B = [b.cx, b.cy], S = cfg.dronePath === 'cordillera' ? spineW() : null;
+  if (!S || seg.id === 'galapagos') return [A, B];
+  const first = seg.i === 0 || cfg.backToMap; let mid;
+  if (first) { mid = S.filter(p => p[1] >= B[1]); if (!mid.length) mid = [[B[0], B[1] + 700]]; }
+  else { const lo = Math.min(A[1], B[1]), hi = Math.max(A[1], B[1]); mid = S.filter(p => p[1] > lo && p[1] < hi); if (A[1] < B[1]) mid = mid.reverse(); }
+  return [A, ...mid, B];
+}
+function along(P, u) {
+  const L = [0]; for (let i = 1; i < P.length; i++) L.push(L[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]));
+  const d = u * L[L.length - 1]; let i = 1; while (i < P.length - 1 && L[i] < d) i++;
+  const f = (d - L[i - 1]) / Math.max(1e-9, L[i] - L[i - 1]); return [lerp(P[i - 1][0], P[i][0], f), lerp(P[i - 1][1], P[i][1], f)];
+}
+function droneFly(a, b, p, seg) {
+  if (seg.id === 'galapagos' || (seg.i > 0 && TL.ids[seg.i - 1] === 'galapagos')) return flyLerp(a, b, eIO(p));
+  const P = dronePath(seg, a, b), e = eIO(p), [cx, cy] = along(P, e), cs = Math.max(a.s, b.s * .72);
+  const ll = (x, y, q) => Math.exp(lerp(Math.log(x), Math.log(y), q));
+  const s = p < .3 ? ll(a.s, cs, eIO(p / .3)) : p > .78 ? ll(cs, b.s, eIO((p - .78) / .22)) : cs;
+  return { s, cx, cy, ax: lerp(a.ax, b.ax, e), ay: lerp(a.ay, b.ay, e), r: lerp(a.r, b.r, e) + Math.sin(p * Math.PI * 2) * .045, tilt: lerp(a.tilt, b.tilt, e) };
+}
+const droneAdj = c => ({ ...c, tilt: Math.max(c.tilt, cfg.droneTilt), s: c.s * (1 + Math.max(0, cfg.droneTilt - c.tilt) / 200) });
+/* Perspectiva: lo de arriba queda lejos (más chico) y lo de abajo cerca */
+let WARP = null, WARPL = null;
+const WC = document.createElement('canvas');
+function warpParams() { const k = clamp(1 - .62 * cfg.droneP, .3, .95), yh = -k * H / (1 - k), a = Math.log(1 / k) / H; return { k, yh, a, cx: W / 2 }; }
+const wS = (P, y) => P.a * (y - P.yh);
+const warpY = (P, ys) => P.yh + (H - P.yh) * Math.exp(-P.a * (H - ys));
+const srcY = (P, yo) => H - Math.log((H - P.yh) / Math.max(1e-6, yo - P.yh)) / P.a;
+function warpPt(P, x, y) { const yo = warpY(P, y); return [P.cx + (x - P.cx) * wS(P, yo), yo]; }
+function unwarpPt(x, y) { const P = WARPL; if (!P) return [x, y]; return [P.cx + (x - P.cx) / wS(P, y), srcY(P, y)]; }
+const UW = (x, y) => cfg.droneOn && WARPL ? unwarpPt(x, y) : [x, y];
+function droneWarp(st, lifted, opt) {
+  WARP = null; if (!cfg.droneOn) { WARPL = null; return; }
+  const P = warpParams();
+  if (WC.width !== W || WC.height !== H) { WC.width = W; WC.height = H; }
+  const g = WC.getContext('2d'); g.clearRect(0, 0, W, H); g.drawImage(ctx.canvas, 0, 0);
+  drawBg(opt.alpha); reset();
+  const step = Math.max(1, Math.round(2 * H / 1080));
+  for (let yo = 0; yo < H; yo += step) {
+    const y0 = srcY(P, yo), y1 = srcY(P, Math.min(H, yo + step)), s = wS(P, yo + step / 2);
+    if (y1 <= 0 || y0 >= H) continue;
+    ctx.drawImage(WC, 0, Math.max(0, y0), W, Math.max(.5, Math.min(H, y1) - Math.max(0, y0)), P.cx - P.cx * s, yo, W * s, step + .6);
+  }
+  const transp = opt.alpha || cfg.bgMode === 'transparente';
+  if (cfg.droneHaze > 0 && !transp) {
+    const hz = cfg.bgMode === 'croma' ? cfg.bg : mix(cfg.bg, '#ffffff', lightText() ? .08 : .35), gr = ctx.createLinearGradient(0, 0, 0, H * .42);
+    gr.addColorStop(0, rgba(hz, cfg.droneHaze)); gr.addColorStop(.55, rgba(hz, cfg.droneHaze * .35)); gr.addColorStop(1, rgba(hz, 0)); ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H * .42);
+  }
+  WARP = WARPL = P;
+  for (const x of lifted) { const tp = warpPt(P, x.sx, x.sy - x.L); [x.sx, x.sy] = warpPt(P, x.sx, x.sy); x.L = x.sy - tp[1]; }
+}
+
+/* ---- zonas seguras de las redes (formato vertical) ---- */
+const SAFE = {
+  tiktok: { n: 'TikTok', top: .08, bot: .2, right: .14, rTop: .38 },
+  reels: { n: 'Instagram Reels', top: .09, bot: .22, right: .14, rTop: .45 },
+  shorts: { n: 'YouTube Shorts', top: .08, bot: .24, right: .15, rTop: .42 },
+  facebook: { n: 'Facebook Reels', top: .08, bot: .21, right: .14, rTop: .42 }
+};
+const vertical = () => H > W * 1.4;
+function safeRects(key, w = W, h = H) {
+  const z = SAFE[key]; if (!z) return [];
+  return [
+    { x: 0, y: 0, w, h: h * z.top, lab: 'Barra superior' },
+    { x: 0, y: h * (1 - z.bot), w: w * (1 - z.right), h: h * z.bot, lab: 'Cuenta y descripción' },
+    { x: w * (1 - z.right), y: h * z.rTop, w: w * z.right, h: h * (1 - z.rTop), lab: 'Botones' }
+  ];
+}
+function paintSafe(c, key, ox, oy, w, h, sc) {
+  const R = safeRects(key, w, h); if (!R.length) return;
+  c.save(); c.translate(ox, oy);
+  for (const r of R) {
+    c.fillStyle = 'rgba(207,10,44,.2)'; c.fillRect(r.x, r.y, r.w, r.h);
+    c.setLineDash([8 * sc, 6 * sc]); c.lineWidth = 2 * sc; c.strokeStyle = 'rgba(207,10,44,.9)'; c.strokeRect(r.x + sc, r.y + sc, r.w - 2 * sc, r.h - 2 * sc); c.setLineDash([]);
+  }
+  const z = SAFE[key], bx = w * (1 - z.right / 2), rr0 = w * z.right * .28;
+  c.strokeStyle = 'rgba(255,255,255,.85)'; c.lineWidth = 2.5 * sc;
+  for (let i = 0; i < 4; i++) { c.beginPath(); c.arc(bx, h * (z.rTop + .06 + i * .085), rr0, 0, Math.PI * 2); c.stroke(); }
+  c.fillStyle = 'rgba(255,255,255,.75)'; c.beginPath(); c.arc(w * .07, h * (1 - z.bot + .05), w * .035, 0, Math.PI * 2); c.fill();
+  c.fillRect(w * .13, h * (1 - z.bot + .035), w * .3, h * .012); c.fillRect(w * .04, h * (1 - z.bot + .08), w * .62, h * .01); c.fillRect(w * .04, h * (1 - z.bot + .1), w * .48, h * .01);
+  c.font = `700 ${Math.max(10, 15 * sc)}px Outfit, sans-serif`; c.fillStyle = '#ffffff'; c.shadowColor = 'rgba(0,0,0,.8)'; c.shadowBlur = 4 * sc;
+  c.fillText(`${z.n}: lo que quede en rojo puede taparse`, 12 * sc, h * z.top - 10 * sc);
+  c.restore();
+}
+function safeHits() {
+  if (!UIST.safe || UIST.safe === 'no' || !vertical()) return [];
+  const R = safeRects(UIST.safe), out = [];
+  for (const k in HITS) {
+    const b = HITS[k]; if (!b || !(b.w > 0) || k === 'locator') continue;
+    for (const r of R) { const ix = Math.max(0, Math.min(b.x + b.w, r.x + r.w) - Math.max(b.x, r.x)), iy = Math.max(0, Math.min(b.y + b.h, r.y + r.h) - Math.max(b.y, r.y)); if (ix * iy > b.w * b.h * .12) { out.push([EDLAB[k] || k, r.lab]); break; } }
+  }
+  return out;
+}
+
+/* ---- vista como en el celular ---- */
+const PHN = { on: false, rot: false };
+function phoneSizes() {
+  // ~64 mm de ancho de pantalla (6,1″) a 96 px por pulgada
+  const k = $('phSize').value === 'grande' ? 1.5 : 1, sw = Math.round(242 * k), sh = Math.round(525 * k);
+  return PHN.rot ? { sw: sh, sh: sw } : { sw, sh };
+}
+function phoneLayout() {
+  const { sw, sh } = phoneSizes(), vr = W / H; let vw = sw, vh = sw / vr;
+  if (vh > sh) { vh = sh; vw = sh * vr; }
+  return { sw, sh, vw, vh, vx: (sw - vw) / 2, vy: vertical() || PHN.rot ? (sh - vh) / 2 : sh * .22 };
+}
+function phoneList(L) {
+  const sc = L.vw / W, rows = [];
+  const add = (n, px, on = true) => { if (!on) return; const p = px * sc; rows.push(`<li class="${p < 8 ? 'bad' : p < 11 ? 'mid' : 'ok'}"><i></i><span>${n}</span><b>${p.toFixed(1).replace('.', ',')} px</b></li>`); };
+  add('Nombre o título principal', cfg.textSize * U * .72, cfg.layout !== 'ninguno' && cfg.textOn);
+  add('Subtítulos', cfg.subSize * U * .72, cfg.subsOn && SUBS.length > 0);
+  add('Nombres en el mapa', Math.max(16, cfg.labelSize) * U * .72, cfg.labels);
+  add('Cifras sobre las barras', Math.max(18, cfg.labelSize + 5) * U * .72, cfg.mode === 'datos' && cfg.barLabels);
+  add('Ranking', 18 * U * .72, rankActive());
+  add('Fuente al pie', 18 * U * .72, !!(cfg.source || '').trim());
+  add('Rótulos (2.ª línea)', 26 * U * .72, cfg.titOn && cfg.titles.length > 0);
+  $('phList').innerHTML = rows.join('') || '<li>No hay textos activos.</li>';
+}
+function phoneTick() {
+  if (!PHN.on) return;
+  const L = phoneLayout(), d = devicePixelRatio || 1, c = $('phCv'), o = $('phOv'), scr = $('phScr');
+  const pw = Math.round(L.sw * d), ph = Math.round(L.sh * d);
+  scr.style.width = L.sw + 'px'; scr.style.height = L.sh + 'px';
+  for (const x of [c, o]) { if (x.width !== pw || x.height !== ph) { x.width = pw; x.height = ph; x.style.width = L.sw + 'px'; x.style.height = L.sh + 'px'; } }
+  const g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); g.fillStyle = '#000000'; g.fillRect(0, 0, L.sw, L.sh); g.imageSmoothingQuality = 'high';
+  g.drawImage(cv, L.vx, L.vy, L.vw, L.vh);
+  const og = o.getContext('2d'); og.setTransform(d, 0, 0, d, 0, 0); og.clearRect(0, 0, L.sw, L.sh);
+  const sk = $('phSafe').value;
+  if (sk !== 'no' && !PHN.rot && vertical()) paintSafe(og, sk, L.vx, L.vy, L.vw, L.vh, L.vw / 1080);
+  $('phPlay').textContent = playing ? 'Pausa' : 'Reproducir';
+  if (!PHN.n || PHN.n++ % 20 === 0) { PHN.n = 1; phoneList(L); }
+}
+function openPhone() {
+  PHN.on = true; PHN.n = 0; $('phSafe').value = UIST.safe && UIST.safe !== 'no' ? UIST.safe : (vertical() ? 'tiktok' : 'no');
+  $('phoneDlg').showModal(); phoneTick();
+}
+
+/* ---- pistas plegables y de altura ajustable ---- */
+const LANES = [['subs', 'lnSubs', 0], ['tit', 'lnTit', 1], ['txt', 'lnTxt', 0], ['gfx', 'lnGfx', 1], ['map', 'tlph', 0], ['sfx', 'lnSfx', 0], ['mus', 'lnMus', 0], ['voz', 'lnVoz', 0]];
+const LHP = { s: [22, 32], m: [30, 46], l: [42, 64] };
+function laneSt() { const L = UIST.lanes && typeof UIST.lanes === 'object' ? UIST.lanes : {}; L.p = LHP[L.p] ? L.p : 'm'; L.f ||= {}; L.h ||= {}; UIST.lanes = L; return L; }
+function applyLanes() {
+  const L = laneSt();
+  for (const [k, id, tall] of LANES) {
+    const hd = document.querySelector(`.trh[data-tr="${k}"]`), ln = $(id); if (!hd || !ln) continue;
+    const f = !!L.f[k], h = f ? 14 : clamp(L.h[k] || LHP[L.p][tall], 16, 120);
+    hd.style.height = ln.style.height = h + 'px';
+    hd.classList.toggle('fold', f); ln.classList.toggle('fold', f); ln.classList.toggle('short', !f && h < 27); hd.classList.toggle('short', !f && h < 27);
+    const b = hd.querySelector('.fd'); if (b) { b.setAttribute('aria-expanded', String(!f)); b.setAttribute('aria-label', `${f ? 'Desplegar' : 'Plegar'} la pista ${hd.querySelector('span')?.textContent || ''}`); }
+  }
+  if ($('laneSize')) $('laneSize').value = L.p;
+}
+function foldEmpty() {
+  const L = laneSt(); let n = 0;
+  for (const [k, id] of LANES) { if (k === 'map') continue; const ln = $(id), empty = !ln.querySelector('.lb,.sfx'); L.f[k] = empty; if (empty) n++; }
+  saveUIST(); applyLanes(); toast(n ? `${n} pista${n === 1 ? '' : 's'} vacía${n === 1 ? '' : 's'} plegada${n === 1 ? '' : 's'}` : 'No hay pistas vacías');
+}
+
+/* ---- paneles y enlaces ---- */
+function buildPanels15() {
+  document.querySelectorAll('.trh[data-tr]').forEach(h => {
+    h.insertAdjacentHTML('afterbegin', `<button type="button" class="fd" data-fd="${h.dataset.tr}" aria-expanded="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`);
+    h.insertAdjacentHTML('beforeend', `<i class="trz" data-rz="${h.dataset.tr}" title="Arrastra para cambiar la altura de la pista"></i>`);
+  });
+  applyLanes();
+}
+function bind15() {
+  // pistas
+  $('laneSize').addEventListener('change', e => { const L = laneSt(); L.p = e.target.value; L.h = {}; saveUIST(); applyLanes(); });
+  $('laneFold').addEventListener('click', foldEmpty);
+  $('laneOpen').addEventListener('click', () => { const L = laneSt(); L.f = {}; L.h = {}; saveUIST(); applyLanes(); });
+  document.querySelector('.tlheads').addEventListener('click', e => {
+    const b = e.target.closest('[data-fd]'); if (!b) return; const L = laneSt(), k = b.dataset.fd; L.f[k] = !L.f[k]; saveUIST(); applyLanes();
+  });
+  document.querySelector('.tlheads').addEventListener('dblclick', e => {
+    const h = e.target.closest('.trh[data-tr]'); if (!h || e.target.closest('button')) return; const L = laneSt(), k = h.dataset.tr; L.f[k] = !L.f[k]; saveUIST(); applyLanes();
+  });
+  document.querySelector('.tlheads').addEventListener('pointerdown', e => {
+    const z = e.target.closest('[data-rz]'); if (!z) return; e.preventDefault();
+    const k = z.dataset.rz, L = laneSt(), hd = z.parentElement, y0 = e.clientY, h0 = hd.getBoundingClientRect().height;
+    L.f[k] = false;
+    const mv = ev => { L.h[k] = Math.round(clamp(h0 + ev.clientY - y0, 16, 120)); applyLanes(); };
+    const up = () => { removeEventListener('pointermove', mv); saveUIST(); };
+    addEventListener('pointermove', mv); addEventListener('pointerup', up, { once: true });
+  });
+  // zonas seguras
+  $('safeSel').value = UIST.safe || 'no';
+  $('safeSel').addEventListener('change', e => { UIST.safe = e.target.value; saveUIST(); drawGuides(); if (UIST.safe !== 'no' && !vertical()) toast('Las zonas de las redes se ven en el formato vertical 9:16: cámbialo con los botones de «Formato»'); else if (UIST.safe !== 'no') toast(`Zonas de ${SAFE[UIST.safe].n}: lo que quede en rojo puede quedar tapado por la aplicación`); });
+  // celular
+  $('phoneBtn').addEventListener('click', openPhone);
+  $('phoneDlg').addEventListener('close', () => { PHN.on = false; });
+  $('phPlay').addEventListener('click', () => setPlay(!playing));
+  $('phRot').addEventListener('click', () => { PHN.rot = !PHN.rot; PHN.n = 0; });
+  $('phSize').addEventListener('change', () => { PHN.n = 0; });
+  $('phSafe').addEventListener('change', e => { UIST.safe = e.target.value; saveUIST(); $('safeSel').value = UIST.safe; drawGuides(); });
+  // ejemplo de cantones
+  $('dataSample').parentElement.addEventListener('click', e => {
+    if (!e.target.closest('#dataSample') || cfg.dataLevel !== 'canton') return; e.stopPropagation();
+    cfg.dataText = CANT_SAMPLE; $('dataText').value = CANT_SAMPLE; changed(true, 'dataText'); toast('Ejemplo de cantones de Pichincha con cifras ficticias');
+  }, true);
 }
 /* Recorrido guiado */
 const TOUR = [
@@ -6446,7 +6912,7 @@ function bind() {
   // clic y cursor sobre el mapa
   const hit = e => {
     if (!lastSt) return null;
-    const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) * W / r.width, y = (e.clientY - r.top) * H / r.height;
+    const r = cv.getBoundingClientRect(), [x, y] = UW((e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height);
     M(lastSt); let found = null;
     for (const id in WORLD.byId) if (WORLD.byId[id].p.sel && ctx.isPointInPath(WORLD.byId[id].path, x, y)) found = id;
     reset(); return found ? { id: found, px: e.clientX - r.left, py: e.clientY - r.top } : null;
@@ -6472,7 +6938,7 @@ function bind() {
     if (!DRAG.moved && Math.hypot(e.clientX - DRAG.cx, e.clientY - DRAG.cy) < 5) return;
     if (!DRAG.moved) { DRAG.moved = true; setPlay(false); }
     if (DRAG.k === 'pin' && lastSt) {
-      const [x, y] = cpos(e), m = lastSt.m, det = m.a * m.d - m.b * m.c, yy = y + (HITS.pin?.L || 0) + DRAG.oy;
+      const [x, y] = UW(...cpos(e)), m = lastSt.m, det = m.a * m.d - m.b * m.c, yy = y + (HITS.pin?.L || 0) + DRAG.oy;
       const wx = (m.d * (x - m.e) - m.c * (yy - m.f)) / det, wy = (-m.b * (x - m.e) + m.a * (yy - m.f)) / det, [lat, lng] = w2ll(wx, wy);
       if (validLL(lat, lng)) { editOvr('pin', `${lat.toFixed(4)}, ${lng.toFixed(4)}`); $('ovPin').value = OVR[cfg.sel]?.pin || ''; }
       return;
@@ -6502,7 +6968,7 @@ function bind() {
     if (BUSY || SUPPRESS) return;
     if (cfg.mode === 'mapa' && lastSt) {
       // agrega un punto donde se hizo clic (sobre el plano del mapa)
-      const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) * W / r.width, y = (e.clientY - r.top) * H / r.height, m = lastSt.m, det = m.a * m.d - m.b * m.c;
+      const r = cv.getBoundingClientRect(), [x, y] = UW((e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height), m = lastSt.m, det = m.a * m.d - m.b * m.c;
       const wx = (m.d * (x - m.e) - m.c * (y - m.f)) / det, wy = (-m.b * (x - m.e) + m.a * (y - m.f)) / det, [lat, lng] = w2ll(wx, wy);
       if (!validLL(lat, lng)) return toast('Ese punto queda fuera del Ecuador');
       const n = (cfg.points.trim() ? cfg.points.trim().split('\n').length : 0) + 1;
@@ -6646,7 +7112,7 @@ function bind() {
   addEventListener('resize', () => { if (!$('tour').hidden) tourStep(); });
   $('fmtQ').addEventListener('change', e => setFormat(e.target.value));
   $('rendBtn')?.addEventListener('click', () => renderPreview());
-  $('btnOpenFullSuite')?.addEventListener('click', () => window.open('mapa-estudio.html?v=4.3.0', '_blank', 'noopener'));
+  $('btnOpenFullSuite')?.addEventListener('click', () => window.open('mapa-estudio.html?v=4.4.0', '_blank', 'noopener'));
   $('btnSendCoverSuite')?.addEventListener('click', async () => {
     try {
       const f = FAST && !BUSY; if (f) { BUSY = { cancel: false }; setRes(); }
@@ -6715,7 +7181,7 @@ async function start(hotData) {
   loadMed14();
   const sc0 = await IDB.get('sndc'); if (sc0?.ab) { try { SNDC = { buf: await decodeAudio(sc0.ab), name: sc0.name }; renderMedia(); buildTimeline(); } catch {} }
   fontsReady().then(() => { if (!playing) render(T); });
-  window.__estudio = { hits: () => HITS, cfg: () => cfg, scn: () => SCN && SCN.list.map(x => [x.off, x.total]), dur: () => DUR(), wh: () => [W, H], review: c => review(c), t: () => T, med: () => MED14, layer: v => { LAYERX = v; }, notes: () => cfg.notes, data: () => DATA, subs: () => SUBS };
+  window.__estudio = { hits: () => HITS, cfg: () => cfg, scn: () => SCN && SCN.list.map(x => [x.off, x.total]), dur: () => DUR(), wh: () => [W, H], review: c => review(c), t: () => T, lanes: () => laneSt(), warp: () => WARPL, scr: id => { const o = WORLD.byId[id]; return o && lastSt ? toScreen(lastSt, o.c[0], o.c[1]) : null; }, rank: () => rankActive() && rankRect(), med: () => MED14, layer: v => { LAYERX = v; }, notes: () => cfg.notes, data: () => DATA, subs: () => SUBS };
   requestAnimationFrame(frame);
   setPlay(true); pushHist();
   setTimeout(() => $('hint').style.opacity = 0, 7000);

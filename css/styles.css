@@ -5661,3 +5661,12 @@ button.stepper-chip.is-done .step-dot {
         width: 100%;
     }
 }
+
+/* Puente con el Estudio de Mapa (v19) */
+.puente-aviso { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 14px; padding: 10px 40px 10px 14px; position: relative; border: 1px solid var(--border, #d8dadd); border-left: 4px solid #CF0A2C; border-radius: 10px; background: var(--surface-2, rgba(132, 137, 143, .08)); font-size: .86rem; }
+.puente-aviso code { font-size: .78rem; word-break: break-all; }
+.puente-aviso .puente-links { display: inline-flex; gap: 8px; flex-wrap: wrap; }
+.puente-aviso .puente-ruta { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+.puente-aviso .puente-ruta input { min-width: 220px; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--border, #d8dadd); font: inherit; }
+.puente-aviso .puente-cerrar { position: absolute; top: 6px; right: 8px; border: 0; background: none; font-size: 1.3rem; line-height: 1; cursor: pointer; color: inherit; opacity: .7; }
+.puente-aviso .puente-cerrar:hover, .puente-aviso .puente-cerrar:focus-visible { opacity: 1; }

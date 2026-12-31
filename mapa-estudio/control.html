@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<title>Control de la presentación · Estudio de mapa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap">
+<style>
+  :root { --rojo: #CF0A2C; --gris: #84898F; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; margin: 0; }
+  body { background: #0e0f12; color: #fff; font: 16px/1.4 Outfit, system-ui, sans-serif; display: grid; grid-template-rows: auto 1fr auto; }
+  header { background: linear-gradient(100deg, #000 30%, var(--rojo)); padding: 14px 18px; border-bottom: 3px solid var(--gris); }
+  header small { letter-spacing: .18em; font-size: 10px; font-weight: 600; opacity: .85; }
+  header b { display: block; font-size: 18px; font-weight: 800; }
+  main { display: grid; grid-template-rows: 2fr 1fr; gap: 12px; padding: 14px; }
+  button { font: 800 22px Outfit, system-ui, sans-serif; border: 0; border-radius: 18px; color: #fff; cursor: pointer; touch-action: manipulation; }
+  #sig { background: var(--rojo); font-size: 30px; }
+  .fila { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  .fila button { background: #24272d; font-size: 17px; }
+  button:active { transform: scale(.98); filter: brightness(1.15); }
+  button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  footer { padding: 10px 16px 16px; color: #a7adb6; font-size: 13px; text-align: center; }
+</style>
+</head>
+<body>
+<header><small>EJÉRCITO ECUATORIANO</small><b>Control de la presentación</b></header>
+<main>
+  <button id="sig" type="button" data-cmd="sig">Siguiente →</button>
+  <div class="fila">
+    <button type="button" data-cmd="ant">← Anterior</button>
+    <button type="button" data-cmd="inicio">Al inicio</button>
+    <button type="button" data-cmd="salir">Salir</button>
+  </div>
+</main>
+<footer id="estado" role="status">Conectando…</footer>
+<script>
+(() => {
+  const s = (new URLSearchParams(location.search).get('s') || '').toUpperCase(), est = document.getElementById('estado');
+  if (!/^[A-Z0-9]{6}$/.test(s)) { est.textContent = 'El código no es válido: vuelve a escanear el QR.'; return; }
+  est.textContent = 'Conectado a la sesión ' + s;
+  let n = 0;
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('[data-cmd]');
+    if (!b) return;
+    navigator.vibrate?.(25);
+    try {
+      const r = await fetch('/api/control', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ s, cmd: b.dataset.cmd }) });
+      const j = await r.json();
+      if (!j.ok) throw new Error(j.error);
+      est.textContent = `Sesión ${s} · ${++n} orden${n > 1 ? 'es' : ''} enviada${n > 1 ? 's' : ''}`;
+    } catch (err) { est.textContent = 'No se pudo enviar: ' + err.message; }
+  });
+})();
+</script>
+</body>
+</html>

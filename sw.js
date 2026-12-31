@@ -1,13 +1,14 @@
 // Service Worker para Sistema de Comunicación Social - Ejército Ecuatoriano
-const CACHE_NAME = 'opsic-ee-cache-v14';
+const CACHE_NAME = 'opsic-ee-cache-v15';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
-  './css/styles.css?v=4.1.0',
+  './css/styles.css?v=4.3.0',
   './js/core/utils.js?v=4.1.0',
   './js/core/storage.js?v=4.1.0',
   './js/app.js?v=4.2.0',
   './js/features/enhancements.js?v=4.2.0',
+  './js/features/puente-estudio.js?v=4.3.0',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',

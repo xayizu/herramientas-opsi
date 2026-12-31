@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Revisión · Estudio de mapa · Ejército Ecuatoriano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap">
+<style>
+  :root { --rojo: #CF0A2C; --gris: #84898F; --verde: #42783C; --azul: #0068AD; --fondo: #121417; --panel: #1b1e23; --borde: #2c3038; --tx: #eef0f3; --tx2: #a7adb6; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--tx); font: 15px/1.45 Outfit, system-ui, sans-serif; }
+  header { background: linear-gradient(100deg, #000 0%, #000 35%, var(--rojo) 100%); padding: 18px 22px; border-bottom: 4px solid var(--gris); }
+  header small { display: block; letter-spacing: .18em; font-size: 11px; font-weight: 600; opacity: .85; }
+  header h1 { margin: 2px 0 0; font-size: 22px; font-weight: 800; }
+  main { max-width: 1100px; margin: 0 auto; padding: 20px; display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 18px; }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+  video { width: 100%; background: #000; border-radius: 10px; display: block; }
+  .meta { color: var(--tx2); margin: 8px 0 0; font-size: 13px; }
+  aside { background: var(--panel); border: 1px solid var(--borde); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+  h2 { margin: 0; font-size: 16px; }
+  label { display: grid; gap: 4px; font-size: 12px; color: var(--tx2); }
+  input, textarea { font: inherit; color: var(--tx); background: #111317; border: 1px solid var(--borde); border-radius: 8px; padding: 8px 10px; }
+  textarea { min-height: 80px; resize: vertical; }
+  input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 2px solid var(--rojo); outline-offset: 2px; }
+  button { font: 600 14px Outfit, system-ui, sans-serif; border: 0; border-radius: 999px; padding: 9px 16px; cursor: pointer; background: var(--rojo); color: #fff; }
+  button.sec { background: transparent; border: 1px solid var(--borde); color: var(--tx); }
+  ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; max-height: 52vh; overflow: auto; }
+  li { background: #111317; border: 1px solid var(--borde); border-radius: 8px; padding: 8px 10px; }
+  li button { background: none; color: var(--rojo); padding: 0; font-weight: 800; margin-right: 6px; }
+  li b { font-weight: 600; }
+  .vacio, .estado { color: var(--tx2); font-size: 13px; }
+  .t { font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<header><small>EJÉRCITO ECUATORIANO · COMUNICACIÓN SOCIAL</small><h1 id="titulo">Revisión de la pieza</h1></header>
+<main>
+  <section>
+    <video id="vid" controls playsinline preload="metadata"></video>
+    <p class="meta" id="meta">Cargando…</p>
+  </section>
+  <aside aria-labelledby="hc">
+    <h2 id="hc">Comentarios</h2>
+    <ol id="lista" aria-live="polite"><li class="vacio">Todavía no hay comentarios.</li></ol>
+    <form id="form">
+      <label>Tu nombre<input id="nombre" maxlength="60" autocomplete="name" required></label>
+      <label>Comentario en <span class="t" id="tAhora">0,0 s</span><textarea id="texto" maxlength="500" required placeholder="Pausa el video en el momento y escribe aquí"></textarea></label>
+      <p><button type="submit">Comentar en este segundo</button></p>
+      <p class="estado" id="estado" role="status"></p>
+    </form>
+  </aside>
+</main>
+<script>
+(() => {
+  const $ = id => document.getElementById(id),
+    id = new URLSearchParams(location.search).get('id') || '',
+    num = s => (Math.round(s * 10) / 10).toFixed(1).replace('.', ','),
+    esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const vid = $('vid');
+  try { $('nombre').value = localStorage.getItem('revNombre') || ''; } catch {}
+  function pintar(L) {
+    $('lista').innerHTML = L.length
+      ? L.map(c => `<li><button type="button" data-t="${+c.t}" aria-label="Ir al segundo ${num(c.t)}">${num(c.t)} s</button><b>${esc(c.nombre || 'Revisor')}</b><br>${esc(c.texto)}</li>`).join('')
+      : '<li class="vacio">Todavía no hay comentarios.</li>';
+  }
+  async function cargar() {
+    if (!/^[a-z0-9]{10,40}$/i.test(id)) { $('meta').textContent = 'El enlace no es válido.'; return; }
+    try {
+      const r = await fetch('/api/revision?id=' + id), j = await r.json();
+      if (!j.ok) throw new Error(j.error || 'no encontrado');
+      $('titulo').textContent = j.titulo || 'Revisión de la pieza';
+      document.title = (j.titulo || 'Revisión') + ' · Revisión';
+      $('meta').textContent = `${num(j.dur || 0)} s · subido el ${new Date(j.creado).toLocaleString('es-EC')} · disponible hasta el ${new Date(j.expira).toLocaleDateString('es-EC')}`;
+      if (!vid.src) vid.src = '/api/revision/video?id=' + id;
+      pintar(j.comentarios || []);
+    } catch (e) { $('meta').textContent = 'No se encontró esta revisión (puede haber vencido): ' + e.message; }
+  }
+  vid.addEventListener('timeupdate', () => ($('tAhora').textContent = num(vid.currentTime) + ' s'));
+  $('lista').addEventListener('click', e => {
+    const b = e.target.closest('[data-t]');
+    if (b) { vid.currentTime = +b.dataset.t; vid.pause(); vid.focus(); }
+  });
+  $('form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const nombre = $('nombre').value.trim(), texto = $('texto').value.trim();
+    if (!nombre || !texto) return;
+    try { localStorage.setItem('revNombre', nombre); } catch {}
+    $('estado').textContent = 'Enviando…';
+    try {
+      const r = await fetch('/api/revision/comentario', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, t: +vid.currentTime.toFixed(2), nombre, texto }) });
+      const j = await r.json();
+      if (!j.ok) throw new Error(j.error);
+      $('texto').value = '';
+      $('estado').textContent = 'Comentario guardado.';
+      cargar();
+    } catch (err) { $('estado').textContent = 'No se pudo guardar: ' + err.message; }
+  });
+  cargar();
+  setInterval(() => !document.hidden && cargar(), 20000);
+})();
+</script>
+</body>
+</html>

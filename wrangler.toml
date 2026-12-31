@@ -1,2 +1,14 @@
 name = "herramientas-opsic"
 pages_build_output_dir = "."
+compatibility_date = "2026-12-01"
+
+# Base de datos del Estudio de Mapa: biblioteca del equipo, revisiones (comentarios) y control remoto
+[[d1_databases]]
+binding = "DB"
+database_name = "estudio-mapa"
+database_id = "17e95b60-e344-4453-a287-341c1e7c57cd"
+
+# Videos de las revisiones (vencen a los 30 días)
+[[kv_namespaces]]
+binding = "REVISION"
+id = "b9964ebf6f4f43d2b79d5b454c667241"

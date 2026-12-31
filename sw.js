@@ -1,21 +1,13 @@
 // Service Worker para Sistema de Comunicación Social - Ejército Ecuatoriano
-const CACHE_NAME = 'opsic-ee-cache-v13';
+const CACHE_NAME = 'opsic-ee-cache-v14';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
-  './mapa-estudio.html',
-  './mundo.json',
-  './cant.json',
-  './dem.png',
-  './demg.png',
-  './vendor/mp4-muxer.js',
-  './vendor/webm-muxer.js',
-  './vendor/gifenc.esm.js',
   './css/styles.css?v=4.1.0',
   './js/core/utils.js?v=4.1.0',
   './js/core/storage.js?v=4.1.0',
-  './js/app.js?v=4.1.0',
-  './js/features/enhancements.js?v=4.1.0',
+  './js/app.js?v=4.2.0',
+  './js/features/enhancements.js?v=4.2.0',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -46,7 +38,7 @@ self.addEventListener('message', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))))
+      .then((keys) => Promise.all(keys.filter((key) => key.startsWith('opsic-ee-cache-') && key !== CACHE_NAME).map((key) => caches.delete(key))))
       .then(() => self.clients.claim())
   );
 });
@@ -65,6 +57,8 @@ self.addEventListener('fetch', (event) => {
 
   if (!isLocal && !isAllowedCdn) return;
   if (isLocal && url.pathname.startsWith('/api/')) return;
+  // El Estudio de Mapa tiene su propio service worker dentro de /mapa-estudio/
+  if (isLocal && url.pathname.startsWith('/mapa-estudio/')) return;
 
   event.respondWith(
     fetch(event.request)

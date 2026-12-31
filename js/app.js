@@ -346,7 +346,7 @@
                     toolsWrapperEl.classList.toggle('is-mapstudio-wide', normalizedTool === 'mapstudio');
                 }
                 if (normalizedTool !== 'mapstudio' && mapStudioFrame && mapStudioFrame.contentWindow && mapStudioFrame.getAttribute('src')) {
-                    try { mapStudioFrame.contentWindow.postMessage({ type: 'opsic:pause' }, '*'); } catch (_) {}
+                    try { mapStudioFrame.contentWindow.postMessage({ type: 'opsic:pause' }, location.origin); } catch (_) {}
                 }
 
                 // Actualizar selección en drawer

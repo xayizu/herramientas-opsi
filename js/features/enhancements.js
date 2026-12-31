@@ -1114,7 +1114,7 @@
         { group: 'Herramientas', label: 'Descargador Universal de Video & Audio', kbd: 'Ctrl+Shift+6', run: () => api.switchTool('media') },
         { group: 'Herramientas', label: 'Gestor de Marca de Agua PDF (Quitar / Crear)', kbd: 'Ctrl+Shift+7', run: () => api.switchTool('pdfclean') },
         { group: 'Herramientas', label: 'Estudio de Mapa 3D del Ecuador (Video MP4/WebM)', kbd: 'Ctrl+Shift+8', run: () => api.switchTool('mapstudio') },
-        { group: 'Acciones', label: 'Abrir Estudio de Mapa 3D en pestaña independiente', kbd: '', run: () => global.open('mapa-estudio.html', '_blank', 'noopener') },
+        { group: 'Acciones', label: 'Abrir Estudio de Mapa 3D en pestaña independiente', kbd: '', run: () => global.open('mapa-estudio/', '_blank', 'noopener') },
         { group: 'Acciones', label: 'Ver Historial Reciente de Noticias', kbd: '', run: () => { api.switchTool('joomla', { silent: true }); openHistoryModal(); } },
         { group: 'Acciones', label: 'Insertar fecha de hoy en Publicador Joomla', kbd: '', run: () => { api.switchTool('joomla', { silent: true }); const b = document.getElementById('btnFechaHoy'); if (b) b.click(); } },
         { group: 'Acciones', label: 'Exportar Paquete de Noticia (.zip)', kbd: '', run: () => { api.switchTool('joomla', { silent: true }); if (btnJmExportZip && !btnJmExportZip.disabled) btnJmExportZip.click(); } },
@@ -1289,7 +1289,7 @@
     if (btnReloadMapStudio && mapStudioFrame) {
         btnReloadMapStudio.addEventListener('click', () => {
             if (mapStudioLoader) mapStudioLoader.classList.remove('is-hidden');
-            const targetSrc = mapStudioFrame.dataset.src || 'mapa-estudio.html?embed=1';
+            const targetSrc = mapStudioFrame.dataset.src || 'mapa-estudio/?embed=1';
             mapStudioFrame.setAttribute('src', targetSrc);
             api.showToast(ICO_INFO, 'Recargando Estudio de Mapa 3D…');
         });
@@ -1308,6 +1308,7 @@
     }
 
     global.addEventListener('message', async (e) => {
+        if (!e || e.origin !== global.location.origin) return;
         const msg = e && e.data;
         if (!msg || typeof msg !== 'object' || typeof msg.type !== 'string') return;
         if (!msg.type.startsWith('opsic:')) return;

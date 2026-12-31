@@ -22,10 +22,18 @@ jobs:
         run: echo "::warning::Falta el secreto CLOUDFLARE_API_TOKEN en Settings → Secrets and variables → Actions. No se desplegó."
       - uses: actions/checkout@v4
         if: env.HAY_TOKEN == 'true'
+      - name: Preparar el token (sin saltos de línea ni espacios pegados por error)
+        if: env.HAY_TOKEN == 'true'
+        env:
+          T: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          t=$(printf '%s\n' "$T" | tr -d '\r' | awk 'NF{print $1; exit}')
+          echo "::add-mask::$t"
+          echo "CF_TOKEN=$t" >> "$GITHUB_ENV"
       - name: Publicar en Cloudflare Pages
         if: env.HAY_TOKEN == 'true'
         uses: cloudflare/wrangler-action@v3
         with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          apiToken: ${{ env.CF_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy . --project-name=herramientas-opsic --branch=main --commit-dirty=true

@@ -61,5 +61,5 @@ export async function onRequestGet({ request }) {
     (h.match(/itemprop=["']articleBody["'][^>]*>([\s\S]*?)<\/div>\s*(?:<\/div>|<div[^>]+class=["'][^"']*(?:tags|article-info|pager))/i) || [])[1] ||
     (h.match(/class=["'][^"']*(?:com-content-article__body|article-body|item-page)[^"']*["'][^>]*>([\s\S]*?)<\/(?:article|section)>/i) || [])[1] ||
     '';
-  return json({ ok: true, url: fin.toString(), titulo, resumen, fecha: fecha ? fecha.slice(0, 10) : '', texto: (cuerpo0 || parrafos.join('\n\n') || texto(cuerpo)).slice(0, 20000) });
+  return json({ ok: true, url: fin.toString(), titulo, resumen, fecha: /^\d{4}-\d{2}-\d{2}/.test(fecha) ? fecha.slice(0, 10) : fecha.slice(0, 40), texto: (cuerpo0 || parrafos.join('\n\n') || texto(cuerpo)).slice(0, 20000) });
 }

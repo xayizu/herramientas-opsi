@@ -46,12 +46,20 @@ export async function onRequestGet({ request }) {
   const fin = new URL(r.url);
   if (!/^(www\.)?ejercitoecuatoriano\.mil\.ec$/i.test(fin.hostname)) return json({ ok: false, error: 'la noticia redirige fuera del sitio' }, 403);
   const h = (await r.text()).slice(0, 600000);
-  const titulo = meta(h, 'og:title') || texto((h.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [])[1] || '') || texto((h.match(/<title>([\s\S]*?)<\/title>/i) || [])[1] || '');
-  const resumen = meta(h, 'og:description') || meta(h, 'description');
-  const fecha = meta(h, 'article:published_time') || ((h.match(/<time[^>]+datetime=["']([^"']+)["']/i) || [])[1] || '');
+  // plantilla del sitio (noticia.js): campos ocultos data-ee="titulo|fecha|resumen|cuerpo"
+  const ee = k => {
+    const m = h.match(new RegExp(`data-ee=["']${k}["'][^>]*>([\\s\\S]*?)</div>\\s*(?=<div[^>]+data-ee=|</div>)`, 'i'));
+    return m ? texto(m[1]) : '';
+  };
+  const parrafos = [...h.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)].map(m => texto(m[1])).filter(t => t.length > 50 && !/^https?:\/\//.test(t));
+  const titulo0 = ee('titulo'),
+    cuerpo0 = ee('cuerpo');
+  const titulo = titulo0 || meta(h, 'og:title') || texto((h.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [])[1] || '') || texto((h.match(/<title>([\s\S]*?)<\/title>/i) || [])[1] || '');
+  const resumen = ee('resumen') || meta(h, 'og:description') || meta(h, 'description');
+  const fecha = ee('fecha') || meta(h, 'article:published_time') || ((h.match(/<time[^>]+datetime=["']([^"']+)["']/i) || [])[1] || '');
   const cuerpo =
     (h.match(/itemprop=["']articleBody["'][^>]*>([\s\S]*?)<\/div>\s*(?:<\/div>|<div[^>]+class=["'][^"']*(?:tags|article-info|pager))/i) || [])[1] ||
     (h.match(/class=["'][^"']*(?:com-content-article__body|article-body|item-page)[^"']*["'][^>]*>([\s\S]*?)<\/(?:article|section)>/i) || [])[1] ||
     '';
-  return json({ ok: true, url: fin.toString(), titulo, resumen, fecha: fecha ? fecha.slice(0, 10) : '', texto: texto(cuerpo).slice(0, 20000) });
+  return json({ ok: true, url: fin.toString(), titulo, resumen, fecha: fecha ? fecha.slice(0, 10) : '', texto: (cuerpo0 || parrafos.join('\n\n') || texto(cuerpo)).slice(0, 20000) });
 }

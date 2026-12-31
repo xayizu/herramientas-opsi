@@ -3452,7 +3452,7 @@ ${mk}</sequence></xmeml>
     <div class="db">${seguro(cuerpo)}</div>`;if(!d.open)d.showModal();return d}function bindNoticia(){const dlg=$("txtDlg");if(!dlg||$("notUrl"))return;const caja=document.createElement("div");caja.className="notbox";caja.innerHTML=html`<label class="f"
       ><span>O pega el enlace de una noticia del sitio</span
       ><input type="url" id="notUrl" placeholder="https://ejercitoecuatoriano.mil.ec/index.php/…" /></label
-    ><button type="button" class="chip" id="notLeer">Leer la noticia</button>`;dlg.querySelector(".db")?.prepend(caja);$("notLeer").addEventListener("click",()=>leerNoticia($("notUrl").value));$("notUrl").addEventListener("keydown",e=>e.key==="Enter"&&(e.preventDefault(),leerNoticia($("notUrl").value)))}function bibDialogo(msg=""){const d=dlgNube("Biblioteca del equipo",html`${msg?html`<p class="note ok">${msg}</p>`:""}
+    ><button type="button" class="chip" id="notLeer">Leer la noticia</button>`;const db=dlg.querySelector(".db"),nota=db?.querySelector("p");nota?nota.after(caja):db?.prepend(caja);$("notLeer").addEventListener("click",()=>leerNoticia($("notUrl").value));$("notUrl").addEventListener("keydown",e=>e.key==="Enter"&&(e.preventDefault(),leerNoticia($("notUrl").value)))}function bibDialogo(msg=""){const d=dlgNube("Biblioteca del equipo",html`${msg?html`<p class="note ok">${msg}</p>`:""}
       <p class="note">
         Una biblioteca guarda en la nube los estilos, los rótulos, las plantillas, el calendario, el logotipo y el escudo. Quien tenga el
         código puede traerlos y subir los suyos.
